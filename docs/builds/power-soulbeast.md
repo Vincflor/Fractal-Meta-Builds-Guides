@@ -5,7 +5,7 @@ title: Power Soulbeast
 
 <div class="build-header" markdown>
 
-:gw2-soulbeast:{ .build-icon }
+![](../../icons/soulbeast.svg){ .build-icon }
 
 # Power Soulbeast
 
