@@ -6,7 +6,7 @@
   vertical-align: -0.25em;
   flex-shrink: 0;
 }
- 
+
 .build-header {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -23,6 +23,12 @@
 .build-header .build-icon {
   width: 64px;
   height: 64px;
+  display: block;
+}
+.build-header .build-icon svg {
+  width: 100%;
+  height: 100%;
+  max-height: none;
 }
 .build-header h1 {
   grid-column: 2;
@@ -37,7 +43,7 @@
   margin: 0.2rem 0 0;
   font-weight: 700;
 }
- 
+
 .md-typeset h2.section-divider {
   display: flex;
   align-items: center;
@@ -55,4 +61,3 @@
   flex: 1;
   border-top: 1px solid var(--md-default-fg-color--lightest);
 }
- 
