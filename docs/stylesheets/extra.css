@@ -1,0 +1,8 @@
+.md-nav__link > svg {
+  width: 1.3em;
+  height: 1.3em;
+  min-width: 1.3em;
+  margin-right: 0.5em;
+  vertical-align: -0.25em;
+  flex-shrink: 0;
+}
