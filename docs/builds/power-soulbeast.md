@@ -1,5 +1,5 @@
 ---
-icon: gw2/Soulbeast_icon_(extract)
+icon: gw2/Soulbeast
 ---
 
 # Power Soulbeast
