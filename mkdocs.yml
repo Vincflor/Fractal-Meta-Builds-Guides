@@ -6,8 +6,9 @@ theme:
   features:
     - navigation.sections
 nav:
-  - Home: home.md
-  - New Player Guide: new player guide.md
+  - Home: index.md
+  - New Player Guide: new-player-guide.md
   - Guides: guides.md
   - Builds: builds.md
   - Fractals: fractals.md
+  
