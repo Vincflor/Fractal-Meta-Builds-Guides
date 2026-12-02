@@ -8,6 +8,4 @@ theme:
     - navigation.expand
 nav:
   - Builds:
-    - builds/index.md
-    - Ranger:
-      - Power Soulbeast: builds/ranger/power-soulbeast.md
+    - Power Soulbeast: builds/ranger/power-soulbeast.md
