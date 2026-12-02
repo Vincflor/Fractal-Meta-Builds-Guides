@@ -7,7 +7,7 @@ title: Power Soulbeast
 
 ![](../../icons/soulbeast.svg){ .build-icon }
 
-# Power Soulbeast
+Power Soulbeast
 
 Power Damage Build
 { .build-sub }
