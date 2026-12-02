@@ -1,11 +1,10 @@
-site_name: My Guides
+site_name: Fractal Meta Build Guides
 theme:
   name: material
   palette:
     scheme: slate
   features:
     - navigation.sections
-    - search.suggest
 nav:
   - Home: index.md
-  - Pre-casting: precasting.md
+  - Pre-casting: builds.md
