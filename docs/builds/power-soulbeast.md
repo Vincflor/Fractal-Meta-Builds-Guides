@@ -1,5 +1,5 @@
 ---
-icon: gw2/Soulbeast
+icon: gw2/soulbeast
 ---
 
 # Power Soulbeast
