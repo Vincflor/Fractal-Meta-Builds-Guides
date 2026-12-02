@@ -7,4 +7,7 @@ theme:
     - navigation.sections
 nav:
   - Home: index.md
-  - Pre-casting: builds.md
+  - New Player Guide:
+  - Guides: 
+  - Builds: builds.md
+  - Fractals: 
