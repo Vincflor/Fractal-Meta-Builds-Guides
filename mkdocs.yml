@@ -4,11 +4,13 @@ theme:
   palette:
     scheme: slate
   features:
-    - navigation.sections
+    - navigation.indexes
+    - navigation.expand
 nav:
-  - Home: index.md
-  - New Player Guide: new-player-guide.md
-  - Guides: guides.md
-  - Builds: builds.md
-  - Fractals: fractals.md
-  
+  - Builds:
+    - builds/index.md
+    - Ranger:
+      - Power Soulbeast: builds/ranger/power-soulbeast.md
+      - Condi Soulbeast: builds/ranger/condi-soulbeast.md
+    - Guardian:
+      - Power Firebrand: builds/guardian/power-firebrand.md
