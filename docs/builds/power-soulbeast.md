@@ -7,17 +7,25 @@ title: Power Soulbeast
 
 ![](../../icons/soulbeast.svg){ .build-icon }
 
-# Power Soulbeast
+Power Soulbeast
 
-Power Damage Build
+# Power Damage Build
 { .build-sub }
+
+<div class="lang-select">
+  <label for="lang">Language</label>
+  <select id="lang" onchange="window.location.href=this.value">
+    <option value="../power-soulbeast/" selected>English</option>
+    <option value="../power-soulbeast-es/">Español</option>
+  </select>
+</div>
 
 </div>
 
 ## Overview { .section-divider }
 
-Your overview text starts here.
+Your English text starts here.
 
 ## Equipment { .section-divider }
 
-Your equipment text starts here.
+Your English text starts here.
