@@ -150,3 +150,44 @@
 @media (max-width: 900px) {
   .gear-grid { grid-template-columns: 1fr; }
 }
+
+.gear-tabs > input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.gear-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.gear-tablist label {
+  cursor: pointer;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--md-default-fg-color--light);
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-bottom: 0;
+}
+.gear-tablist label small {
+  font-size: 0.65rem;
+  margin-left: 0.2rem;
+  opacity: 0.8;
+}
+.gear-tablist label:hover { color: var(--md-default-fg-color); }
+.gear-panel { display: none; }
+#gt1:checked ~ #gp1 { display: block; }
+#gt2:checked ~ #gp2 { display: block; }
+#gt3:checked ~ #gp3 { display: block; }
+#gt4:checked ~ #gp4 { display: block; }
+#gt1:checked ~ .gear-tablist label[for="gt1"],
+#gt2:checked ~ .gear-tablist label[for="gt2"],
+#gt3:checked ~ .gear-tablist label[for="gt3"],
+#gt4:checked ~ .gear-tablist label[for="gt4"] {
+  color: var(--md-default-fg-color);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 -2px 0 #f0a050;
+}
