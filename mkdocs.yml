@@ -1,6 +1,7 @@
 site_name: Fractal Meta Build Guides
 theme:
   name: material
+  custom_dir: overrides
   palette:
     scheme: slate
   features:
