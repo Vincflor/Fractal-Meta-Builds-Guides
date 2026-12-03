@@ -241,7 +241,7 @@
 .t-sigil { color: #f0a830; }
 
 /* ---- Hover tooltips ---- */
-.tt, [data-tt] { cursor: help; }
+.tt, [data-tt] { cursor: default; }
 .gw2-tip {
   position: absolute;
   z-index: 10000;
