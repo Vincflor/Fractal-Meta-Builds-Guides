@@ -62,15 +62,15 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-note">
 <div class="note-title">Weapon Notes</div>
 <div class="note-body">
-<ul>
 <li><strong>Hammer</strong> is the standard weapon choice for most encounters. It brings very strong damage skills with optional CC and Boon strip.</li>
-</ul>
 <p>Standard Hammer Skills:</p>
 <div class="skill-strip"><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-1.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-2.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-3.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-4.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-5.png" alt=""></div>
 <ul>
 <li>If you need some extra CC, swap Hammer 5 to <span class="tt" data-tt="thump"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/thump.png" alt=""><span class="t-skill">Thump</span></span>. This is particularly useful on Artsariiv and MAMA.</li>
 <li>If you do not need the CC or <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/twice-as-vicious.png" alt=""><span class="t-skill">Twice as Vicious</span></span> proc, swap Hammer 3 to <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/unleashed-overbearing-smash.png" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
 </ul>
+<li><strong>Longbow</strong> is taken on encounters where phase timings allow you to precast <span class="tt" data-tt="barrage"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/barrage.png" alt=""><span class="t-skill">Barrage</span></span> into the phase and there is enough time to swap back to your Longbow and reset your burst outside of active phases. If you find yourself stuck on Longbow at points in a fight where you need damage, there is probably a better option.</li>
+<li><strong>Sword/Axe</strong> is an alternative that comes with stronger auto attacks, temporary 120 Power from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/strider-strength.png" alt=""><span class="t-skill">Strider's Strength</span></span>, extra mobility, and access to an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/sword-3.png" alt=""><span class="t-skill">Serpent's Strike</span></span>. This comes at the cost of weaker skills, melee range and animation locks. It is not recommended to play mainhand Sword in low gravity.
 </div>
 </div>
 <div class="bld-note">
