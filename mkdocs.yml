@@ -6,13 +6,9 @@ theme:
     scheme: slate
   features:
     - navigation.indexes
-    - navigation.expand
     - toc.integrate
 extra_css:
   - stylesheets/extra.css
-extra_javascript:
-  - javascripts/tooltip-data.js
-  - javascripts/tooltips.js
 markdown_extensions:
   - attr_list
   - md_in_html
