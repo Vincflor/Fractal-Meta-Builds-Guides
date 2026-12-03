@@ -17,7 +17,7 @@ window.TIP_DATA = {
   'sigil-serpent-slaying': { item: 24658 },  // Superior Sigil of Serpent Slaying
 
   // ---- Equipment ----
-  'fractal-god': { item: 47222 },  // Fractal God
+  'fractal-god': { item: 85743 },  // Fractal God
   'jade-bot-core': { item: 96613 },  // Jade Bot Core: Tier 10
   'food-steak': { item: 91805 },  // Cilantro Lime Sous-Vide Steak
   'sharpening-stone': { item: 9443 },  // Superior Sharpening Stone
