@@ -53,7 +53,13 @@
     if (!prof) { return Promise.reject(new Error('profession')); }
     var specIds = d.specs.map(function (s) { return s.id; }).filter(Boolean);
     var pSpecs = specIds.length ? getJSON('specializations?ids=' + specIds.join(',')) : Promise.resolve([]);
-    var pProf = getJSON('professions/' + prof);
+    var pProf = Promise.all([
+      getJSON('professions/' + prof + '?v=latest').catch(function () { return {}; }),
+      getJSON('professions/' + prof).catch(function () { return {}; })
+    ]).then(function (r) {
+      var all = (r[0].skills_by_palette || []).concat(r[1].skills_by_palette || []);
+      return { skills_by_palette: all };
+    });
     var pPets = d.pets.length ? getJSON('pets?ids=' + d.pets.join(',')) : Promise.resolve([]);
 
     var pTraits = pSpecs.then(function (specs) {
@@ -82,7 +88,7 @@
     var h = '';
     var skillImgs = d.skillIds.map(function (id) {
       var s = lookup(data.skills, id);
-      return s ? img(s.icon, s.name) : '';
+      return s ? img(s.icon, s.name) : '<span class="bld-ph"></span>';
     }).join('');
     h += '<div class="bld-bar"><div class="bld-icons">' + skillImgs + '</div><div class="bld-label">Skills</div></div>';
 
@@ -108,11 +114,11 @@
       var majors = traits.filter(function (t) { return (spec.major_traits || []).indexOf(t.id) > -1; });
       var style = '';
       if (spec.background) {
-        style = ' style="background-image: linear-gradient(90deg, rgba(0,0,0,.8), rgba(0,0,0,.4) 55%, rgba(0,0,0,.2)), url(' +
-          esc(spec.background) + '); background-size: cover; background-position: center;"';
+        style = ' style="background-image: linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,0) 65%), url(' +
+          esc(spec.background) + '); background-size: cover; background-position: center; background-blend-mode: normal, screen;"';
       }
       h += '<div class="bld-line tl-' + (n + 1) + '"' + style + '>';
-      h += '<div class="bld-hex">' + img(spec.profession_icon_big || spec.icon, spec.name) + '</div>';
+      h += '<div class="bld-hex">' + img(spec.icon, spec.name) + '</div>';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
         h += '<div class="bld-minor light">' + (mi ? img(mi.icon, mi.name) : '') + '</div>';
