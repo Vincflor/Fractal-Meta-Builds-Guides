@@ -12,40 +12,40 @@ window.TIP_DATA = {
     desc: 'Command. Your pet rushes at your foe, revealing them and dealing increased damage.',
     facts: ["'Sic 'Em!'(10s): Focus on a target for increased damage.", 'Revealed(6s): You cannot stealth', 'Range: 2,000']
   } },
-  'one-wolf-pack': { id: 0 },  // One Wolf Pack
-  'whirling-defense': { id: 0 },  // Whirling Defense
+  'one-wolf-pack': { id: 45717 },  // One Wolf Pack
+  'whirling-defense': { id: 12639 },  // Whirling Defense
   'quickness': { skill: 1187 },  // Quickness (please verify this number)
-  'live-fast': { id: 0 },  // Live Fast
-  'essence-of-speed': { id: 0 },  // Essence of Speed
-  'we-heal-as-one': { id: 0 },  // “We Heal As One!”
-  'slaying-potion': { item: 0 },  // Powerful Potion of Slaying Scarlet’s Armies
-  'sigil-serpent-slaying': { item: 0 },  // Superior Sigil of Serpent Slaying
+  'live-fast': { id: 2071 },  // Live Fast
+  'essence-of-speed': { id: 2085 },  // Essence of Speed
+  'we-heal-as-one': { id: 31914 },  // “We Heal As One!”
+  'slaying-potion': { item: 50082 },  // Powerful Potion of Slaying Scarlet’s Armies
+  'sigil-serpent-slaying': { item: 24658 },  // Superior Sigil of Serpent Slaying
 
   // ---- Equipment ----
-  'fractal-god': { item: 0 },  // Fractal God
-  'jade-bot-core': { item: 0 },  // Jade Bot Core: Tier 9
-  'food-steak': { item: 0 },  // Cilantro Lime Sous-Vide Steak
-  'sharpening-stone': { item: 0 },  // Potent Superior Sharpening Stone
-  'sigil-force': { item: 0 },  // Superior Sigil of Force
-  'sigil-impact': { item: 0 },  // Superior Sigil of Impact
-  'infusion-mighty': { item: 0 },  // Mighty +9 Infusion
-  'hammer': { item: 0 },  // Berserker's Hammer Main Hand
-  'axe-main': { item: 0 },  // Berserker's Axe Main Hand
-  'axe-off': { item: 0 },  // Berserker's Axe Off Hand
-  'sigil-celerity-superior': { item: 0 },  // Superior Sigil of Celerity
-  'sword': { item: 0 },  // Diviner's Sword Main Hand
-  'sigil-celerity-major': { item: 0 },  // Major Sigil of Celerity
-  'warhorn': { item: 0 },  // Diviner's Warhorn Off Hand
-  'longbow': { item: 0 },  // Longbow Two Handed
-  'staff': { item: 0 },  // Staff Two Handed
-  'relic-firework': { item: 0 },  // Relic of the Firework Relic
-  'rune-scholar': { item: 0 },  // Superior Rune of the Scholar
-  'b-helm': { item: 0 },  // Berserker's Helm
-  'b-shoulders': { item: 0 },  // Berserker's Shoulders
-  'b-coat': { item: 0 },  // Berserker's Coat
-  'b-gloves': { item: 0 },  // Berserker's Gloves
-  'b-leggings': { item: 0 },  // Berserker's Leggings
-  'b-boots': { item: 0 },  // Berserker's Boots
+  'fractal-god': { item: 47222 },  // Fractal God
+  'jade-bot-core': { item: 96613 },  // Jade Bot Core: Tier 10
+  'food-steak': { item: 91805 },  // Cilantro Lime Sous-Vide Steak
+  'sharpening-stone': { item: 9443 },  // Superior Sharpening Stone
+  'sigil-force': { item: 24615 },  // Superior Sigil of Force
+  'sigil-impact': { item: 24868 },  // Superior Sigil of Impact
+  'infusion-mighty': { item: 37131 },  // Mighty +9 Infusion
+  'hammer': { item: 46763 },  // Berserker's Hammer Main Hand
+  'axe-main': { item: 46759 },  // Berserker's Axe Main Hand
+  'axe-off': { item: 46759 },  // Berserker's Axe Off Hand
+  'sigil-celerity-superior': { item: 24865 },  // Superior Sigil of Celerity
+  'sword': { item: 46774 },  // Diviner's Sword Main Hand
+  'sigil-celerity-major': { item: 24864 },  // Major Sigil of Celerity
+  'warhorn': { item: 46777 },  // Diviner's Warhorn Off Hand
+  'longbow': { item: 46765 },  // Longbow Two Handed
+  'staff': { item: 46773 },  // Staff Two Handed
+  'relic-firework': { item: 100947 },  // Relic of Firework
+  'rune-scholar': { item: 24836 },  // Superior Rune of the Scholar
+  'b-helm': { item: 48087 },  // Berserker's Helm
+  'b-shoulders': { item: 48089 },  // Berserker's Shoulders
+  'b-coat': { item: 48085 },  // Berserker's Coat
+  'b-gloves': { item: 48086 },  // Berserker's Gloves
+  'b-leggings': { item: 48088 },  // Berserker's Leggings
+  'b-boots': { item: 48084 },  // Berserker's Boots
   'b-backpiece': { item: 0 },  // Berserker's Backpiece
   'b-accessory-1': { item: 0 },  // Berserker's Accessory
   'b-accessory-2': { item: 0 },  // Berserker's Accessory
