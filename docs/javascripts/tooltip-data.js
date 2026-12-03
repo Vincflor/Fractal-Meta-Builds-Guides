@@ -13,6 +13,7 @@ window.TIP_DATA = {
   'live-fast': { id: 2071 },  // Live Fast
   'essence-of-speed': { id: 2085 },  // Essence of Speed
   'we-heal-as-one': { id: 31914 },  // “We Heal As One!”
+  'resounding-timbre': { id: 1606 },  // “Resounding Timbre”
   'slaying-potion': { item: 50082 },  // Powerful Potion of Slaying Scarlet’s Armies
   'sigil-serpent-slaying': { item: 24658 },  // Superior Sigil of Serpent Slaying
 
