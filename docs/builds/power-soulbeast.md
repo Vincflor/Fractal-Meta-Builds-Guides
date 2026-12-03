@@ -65,7 +65,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-notes">
 <div class="bld-note">
 <div class="note-title">Weapon Notes</div>
-<div class="note-body"><p>Write your weapon notes here.</p><ul><li>First point</li><li>Second point</li></ul></div>
+<div class="note-body"><p>**Hammer** is the standard weapon choice for most encounters. It brings very strong damage skills with optional CC and Boon strip.:</p><ul> Standard Hammer Skills<ul><li>First point</li><li>Second point</li></ul></div>
 </div>
 <div class="bld-note">
 <div class="note-title">Skills Notes</div>
