@@ -523,3 +523,26 @@
 .bld-minor.light { background: #cfd8a0; }
 .bld-minor.light img { filter: none; }
 .bld-swap { margin-left: 0.3rem; font-size: 1.2rem; color: var(--md-default-fg-color--light); }
+
+/* ---- Build polish ---- */
+.bld-icons img { width: 56px; height: 56px; background: #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.bld-pets .bld-icons img { width: 44px; height: 44px; box-shadow: none; }
+.bld-ph { width: 56px; height: 56px; border: 2px solid #000; background: rgba(255, 255, 255, 0.06); }
+.bld-bar { background-color: #131810; }
+.bld-line {
+  padding: 1rem 1.4rem;
+  background-color: #34421a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.bld-line.tl-1 { background-color: #34421a; }
+.bld-line.tl-2 { background-color: #4a5516; }
+.bld-line.tl-3 { background-color: #3f5a12; }
+.bld-hex { width: 100px; height: 114px; background: #d7e3a2; }
+.bld-minor { width: 42px; height: 48px; }
+.bld-minor img { width: 24px; height: 24px; }
+.bld-col { gap: 0.45rem; }
+.bld-col img { width: 40px; height: 40px; background: #000; opacity: 0.4; }
+.bld-col img.sel {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #e9f5b5, 0 0 10px rgba(233, 245, 181, 0.45);
+}
