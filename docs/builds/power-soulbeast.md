@@ -47,7 +47,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 
 <div class="bld-layout">
 <div class="bld-left">
-<div class="bld-auto" data-build="[&DQQgPx45Nzp5AHkApQGlAbUAtQCsAawBLhYuFi8GLwYAAAAAAAAAAAAAAAACMwAFAANn9wAAm/YAAOj2AAA=]">Loading build…</div>
+<div class="bld-auto" data-build="[&DQQgPx45Nzp5AHkApQGlAbYAtQC1AKwBLhYuFi8GLwYAAAAAAAAAAAAAAAACMwAFAANn9wAAm/YAAOj2AAA=]">Loading build…</div>
 <div class="bld-defiance">
 <div class="bld-def-title">Defiance Bar Damage</div>
 <table class="bld-def-table">
@@ -75,15 +75,24 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 <div class="bld-note">
 <div class="note-title">Skills Notes</div>
-<div class="note-body"><p>Write your skill notes here.</p></div>
+<div class="note-body">
+<li>Frost Trap can be replaced with Signet of the Wild if an encounter require you to kill adds (e.g. Arkk, MAMA)</li>
+<li>One Wolf Pack can be swapped with Strength of the Pack for extra dps after you done your pre-cast</li>
+</div>
 </div>
 <div class="bld-note">
 <div class="note-title">Gear Notes</div>
-<div class="note-body"><p>Write your gear notes here.</p></div>
+<div class="note-body">
+<li>Relic of the Dragonhunter can be used for fights where phases are short or you gain access to Exposed at start and you can cast Frost Trap at the start of every phase (e.g. Skorvald, Artsariiv, Siax, Ensolyss).</li>
+<li>Superior Sigil of Impact can be replaced with Superior Sigil of Serpent Slaying at Siax, Ensolyss or Superior Sigil of Severance for encounter that you don't benefit from Exposed (e.g. Artsariiv).</li>
+<li>For template #2, Relic of the Claw can be activated by Scepter of Thorn skill 2.</li>
+</div>
 </div>
 <div class="bld-note">
 <div class="note-title">Pet Notes</div>
-<div class="note-body"><p>Write your pet notes here.</p></div>
+<div class="note-body">
+<li>You can Leave Beastmode and Swap pet to Carrion Devourer to use its Poisonous Cloud F2 then merge back to your main pet for extra dps during encounter phasing (e.g. Ensolyss)</li>
+</div>
 </div>
 </div>
 </div>
