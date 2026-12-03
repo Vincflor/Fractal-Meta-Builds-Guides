@@ -65,7 +65,17 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-notes">
 <div class="bld-note">
 <div class="note-title">Weapon Notes</div>
-<div class="note-body"><p>**Hammer** is the standard weapon choice for most encounters. It brings very strong damage skills with optional CC and Boon strip.:</p><ul> Standard Hammer Skills<ul><li>First point</li><li>Second point</li></ul></div>
+<div class="note-body">
+<ul>
+<li><strong>Hammer</strong> is the standard weapon choice for most encounters. It brings very strong damage skills with optional CC and Boon strip.</li>
+</ul>
+<p>Standard Hammer Skills:</p>
+<div class="skill-strip"><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-1.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-2.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-3.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-4.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-5.png" alt=""></div>
+<ul>
+<li>If you need some extra CC, swap Hammer 5 to <span class="tt" data-tt="thump"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/thump.png" alt=""><span class="t-skill">Thump</span></span>. This is particularly useful on Artsariiv and MAMA.</li>
+<li>If you do not need the CC or <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/twice-as-vicious.png" alt=""><span class="t-skill">Twice as Vicious</span></span> proc, swap Hammer 3 to <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/unleashed-overbearing-smash.png" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
+</ul>
+</div>
 </div>
 <div class="bld-note">
 <div class="note-title">Skills Notes</div>
