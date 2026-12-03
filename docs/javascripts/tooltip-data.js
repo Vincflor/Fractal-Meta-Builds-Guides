@@ -9,7 +9,7 @@ window.TIP_DATA = {
   'sic-em': { id: 12633},  // "Sic'em!"
   'one-wolf-pack': { id: 45717 },  // One Wolf Pack
   'whirling-defense': { id: 12639 },  // Whirling Defense
-  'quickness': { skill: 1187 },  // Quickness (please verify this number)
+  'quickness': { skill: 1187 },  // Quickness
   'live-fast': { id: 2071 },  // Live Fast
   'essence-of-speed': { id: 2085 },  // Essence of Speed
   'we-heal-as-one': { id: 31914 },  // “We Heal As One!”
