@@ -485,3 +485,29 @@
   border: 3px solid #000;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
+
+/* ---- Prettier tabs ---- */
+.gear-tablist { gap: 0.4rem; }
+.gear-tablist label {
+  padding: 0.3rem 0.85rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  color: #8fb59a;
+  background: #1a2e21;
+  border: 1px solid #2c4a37;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.gear-tablist label:hover { color: #d9f5e0; background: #244131; }
+.gear-tablist label small { opacity: 0.8; }
+#gt1:checked ~ .gear-tablist label[for="gt1"],
+#gt2:checked ~ .gear-tablist label[for="gt2"],
+#gt3:checked ~ .gear-tablist label[for="gt3"],
+#gt4:checked ~ .gear-tablist label[for="gt4"] {
+  color: #04210f;
+  background: linear-gradient(180deg, #7ff0a0, #3fcf68);
+  border-color: #a7f3c0;
+  box-shadow: 0 0 0 1px #a7f3c0, 0 3px 12px rgba(63, 207, 104, 0.35);
+  font-weight: 700;
+}
+.gear-tablist label.inf-toggle { border-radius: 6px; }
