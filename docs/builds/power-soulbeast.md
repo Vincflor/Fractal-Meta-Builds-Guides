@@ -47,7 +47,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 
 <div class="bld-layout">
 <div class="bld-left">
-<div class="bld-auto" data-build="[&PASTE_YOUR_BUILD_CODE_HERE]">Loading build…</div>
+<div class="bld-auto" data-build="[&DQQgPx45Nzp5AHkApQGlAbUAtQCsAawBLhYuFi8GLwYAAAAAAAAAAAAAAAACMwAFAANn9wAAm/YAAOj2AAA=]">Loading build…</div>
 <div class="bld-defiance">
 <div class="bld-def-title">Defiance Bar Damage</div>
 <table class="bld-def-table">
