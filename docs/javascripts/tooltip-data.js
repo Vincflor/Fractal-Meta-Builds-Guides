@@ -35,32 +35,8 @@ window.TIP_DATA = {
   'staff': { item: 46773 },  // Staff Two Handed
   'relic-firework': { item: 100947 },  // Relic of Firework
   'rune-scholar': { item: 24836 },  // Superior Rune of the Scholar
-  'b-helm': { item: 48087 },  // Berserker's Helm
-  'b-shoulders': { item: 48089 },  // Berserker's Shoulders
-  'b-coat': { item: 48085 },  // Berserker's Coat
-  'b-gloves': { item: 48086 },  // Berserker's Gloves
-  'b-leggings': { item: 48088 },  // Berserker's Leggings
-  'b-boots': { item: 48084 },  // Berserker's Boots
-  'b-backpiece': { item: 0 },  // Berserker's Backpiece
-  'b-accessory-1': { item: 0 },  // Berserker's Accessory
-  'b-accessory-2': { item: 0 },  // Berserker's Accessory
-  'b-amulet': { item: 0 },  // Berserker's Amulet
-  'b-ring-1': { item: 0 },  // Berserker's Ring
-  'b-ring-2': { item: 0 },  // Berserker's Ring
   'relic-claw': { item: 0 },  // Relic of the Claw Relic
   'rune-fireworks': { item: 0 },  // Superior Rune of the Fireworks
-  'd-helm': { item: 0 },  // Diviner's Helm
-  'd-shoulders': { item: 0 },  // Diviner's Shoulders
-  'd-coat': { item: 0 },  // Diviner's Coat
-  'd-gloves': { item: 0 },  // Diviner's Gloves
-  'd-leggings': { item: 0 },  // Diviner's Leggings
-  'd-boots': { item: 0 },  // Diviner's Boots
-  'd-backpiece': { item: 0 },  // Diviner's Backpiece
-  'd-accessory-1': { item: 0 },  // Diviner's Accessory
-  'd-accessory-2': { item: 0 },  // Diviner's Accessory
-  'd-amulet': { item: 0 },  // Diviner's Amulet
-  'd-ring-1': { item: 0 },  // Diviner's Ring
-  'd-ring-2': { item: 0 },  // Diviner's Ring
   'relic-director': { item: 0 },  // Relic of the Director Relic
   'relic-brawler': { item: 0 },  // Relic of the Brawler Relic
 };
