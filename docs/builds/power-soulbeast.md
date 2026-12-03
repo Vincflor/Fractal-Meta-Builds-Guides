@@ -66,9 +66,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-note">
 <div class="note-title">Weapon Notes</div>
 <div class="note-body">
-<ul>
 <li><strong>Hammer</strong> is the standard weapon choice for most encounters. It brings very strong damage skills with optional CC and Boon strip.</li>
-</ul>
 <p>Standard Hammer Skills:</p>
 <div class="skill-strip"><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-1.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-2.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-3.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-4.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-5.png" alt=""></div>
 <ul>
