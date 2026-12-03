@@ -6,12 +6,7 @@
 window.TIP_DATA = {
 
   // ---- Overview ----
-  'sic-em': { manual: {
-    title: "Sic 'Em!",
-    recharge: 28,
-    desc: 'Command. Your pet rushes at your foe, revealing them and dealing increased damage.',
-    facts: ["'Sic 'Em!'(10s): Focus on a target for increased damage.", 'Revealed(6s): You cannot stealth', 'Range: 2,000']
-  } },
+  'sic-em': { id: 12633},  // "Sic'em!"
   'one-wolf-pack': { id: 45717 },  // One Wolf Pack
   'whirling-defense': { id: 12639 },  // Whirling Defense
   'quickness': { skill: 1187 },  // Quickness (please verify this number)
