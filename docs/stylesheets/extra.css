@@ -241,7 +241,7 @@
 .t-sigil { color: #f0a830; }
 
 /* ---- Hover tooltips ---- */
-.tt, [data-tt] { cursor: help; }
+.tt, [data-tt] { cursor: default; }
 .gw2-tip {
   position: absolute;
   z-index: 10000;
@@ -439,3 +439,4 @@
 /* ---- Infusions: hidden until "Show Infusions" is ticked ---- */
 .gear-sub[data-tt="infusion-mighty"] { display: none; }
 #show-inf:checked ~ .gear-panel .gear-sub[data-tt="infusion-mighty"] { display: flex; }
+.gear-tabs:has(#show-inf:checked) .gear-sub[data-tt="infusion-mighty"] { display: flex; }
