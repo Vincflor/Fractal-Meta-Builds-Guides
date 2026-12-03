@@ -511,3 +511,15 @@
   font-weight: 700;
 }
 .gear-tablist label.inf-toggle { border-radius: 6px; }
+
+/* ---- Automatic build (from your in-game build code) ---- */
+.bld-msg {
+  margin-bottom: 0.6rem;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--md-default-fg-color--light);
+  border: 1px dashed var(--md-default-fg-color--lightest);
+}
+.bld-minor.light { background: #cfd8a0; }
+.bld-minor.light img { filter: none; }
+.bld-swap { margin-left: 0.3rem; font-size: 1.2rem; color: var(--md-default-fg-color--light); }
