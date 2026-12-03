@@ -6,6 +6,7 @@ theme:
     scheme: slate
   features:
     - navigation.indexes
+    - navigation.expand
     - toc.integrate
 extra_css:
   - stylesheets/extra.css
