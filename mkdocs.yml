@@ -7,7 +7,6 @@ theme:
   features:
     - navigation.indexes
     - toc.integrate
-    - navigation.expand
 extra_css:
   - stylesheets/extra.css
 extra_javascript:
