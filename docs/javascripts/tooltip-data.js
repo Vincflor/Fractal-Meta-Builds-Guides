@@ -24,15 +24,9 @@ window.TIP_DATA = {
   'sigil-force': { item: 24615 },  // Superior Sigil of Force
   'sigil-impact': { item: 24868 },  // Superior Sigil of Impact
   'infusion-mighty': { item: 37131 },  // Mighty +9 Infusion
-  'hammer': { item: 46763 },  // Berserker's Hammer Main Hand
-  'axe-main': { item: 46759 },  // Berserker's Axe Main Hand
-  'axe-off': { item: 46759 },  // Berserker's Axe Off Hand
   'sigil-celerity-superior': { item: 24865 },  // Superior Sigil of Celerity
   'sword': { item: 46774 },  // Diviner's Sword Main Hand
   'sigil-celerity-major': { item: 24864 },  // Major Sigil of Celerity
-  'warhorn': { item: 46777 },  // Diviner's Warhorn Off Hand
-  'longbow': { item: 46765 },  // Longbow Two Handed
-  'staff': { item: 46773 },  // Staff Two Handed
   'relic-firework': { item: 100947 },  // Relic of Firework
   'rune-scholar': { item: 24836 },  // Superior Rune of the Scholar
   'relic-claw': { item: 0 },  // Relic of the Claw Relic
