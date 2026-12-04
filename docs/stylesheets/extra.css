@@ -568,3 +568,29 @@
   mix-blend-mode: overlay;
 }
 .bld-pets .bld-icons img { width: 52px; height: 52px; }
+
+/* ---- Easier-to-read tooltips and notes ---- */
+.gw2-tip {
+  min-width: 260px;
+  max-width: 420px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #e6eaf0;
+}
+.gw2-tip-title { font-size: 1rem; }
+.gw2-tip-rech { font-size: 0.85rem; }
+.gw2-tip-meta { font-size: 0.78rem; margin-top: 0.15rem; }
+.gw2-tip-desc { margin-top: 0.5rem; color: #f0f3f7; }
+.gw2-tip-facts { margin-top: 0.65rem !important; }
+.gw2-tip-facts li { gap: 0.6rem; margin: 0.4rem 0 !important; font-size: 0.85rem; color: #cfd6e0; }
+.gw2-tip-facts img { width: 32px; height: 32px; }
+.tt:hover > [class^="t-"] { text-decoration: underline dotted; text-underline-offset: 3px; }
+
+.bld-note .note-title { padding: 1rem 1.3rem 0.3rem; font-size: 1.05rem; }
+.bld-note .note-body { padding: 0.3rem 1.3rem 1.1rem; font-size: 0.95rem; line-height: 1.65; }
+.bld-note .note-body > li { display: list-item; list-style: disc outside; margin: 0.55rem 0 0.55rem 1.2rem; }
+.bld-note .note-body ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+.bld-note .note-body li { margin-bottom: 0.55rem; }
+.bld-note .note-body p { margin: 0.5rem 0; }
+.bld-note .note-body strong { color: #fff; }
