@@ -594,3 +594,26 @@
 .bld-note .note-body li { margin-bottom: 0.55rem; }
 .bld-note .note-body p { margin: 0.5rem 0; }
 .bld-note .note-body strong { color: #fff; }
+
+/* ---- Build: crisper banners, smaller minor hexagons, bigger pets ---- */
+.bld-line.has-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--art) var(--art-pos, 15% 35%) / cover no-repeat;
+  opacity: 0.9;
+  mix-blend-mode: normal;
+}
+.bld-line.has-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 12, 6, 0.78) 0%, rgba(8, 12, 6, 0.35) 45%, rgba(8, 12, 6, 0.5) 100%);
+}
+.bld-minor { width: 34px; height: 39px; }
+.bld-minor img { width: 20px; height: 20px; }
+.bld-pets { min-height: 92px; }
+.bld-pets .bld-icons img { width: 68px; height: 68px; }
+.skill-strip img { cursor: default; }
