@@ -5,7 +5,7 @@ title: Power Soulbeast (ES)
 
 <div class="build-header" markdown>
 
-![](../../icons/soulbeast.svg){ .build-icon }
+![](../icons/soulbeast.svg){ .build-icon }
 
 # Power Soulbeast
 
