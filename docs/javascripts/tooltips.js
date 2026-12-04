@@ -108,18 +108,22 @@
   function rangerIndex() {
     if (idxPromise) { return idxPromise; }
     try {
-      var saved = JSON.parse(localStorage.getItem('gw2-ranger-index-v1') || 'null');
+      var saved = JSON.parse(localStorage.getItem('gw2-ranger-index-v2') || 'null');
       if (saved && Date.now() - saved.t < 7 * 86400000) {
         idxPromise = Promise.resolve(saved.m);
         return idxPromise;
       }
     } catch (e) { /* ignore */ }
-    idxPromise = Promise.all([getJSON('professions/Ranger'), getJSON('specializations?ids=all')])
+    idxPromise = Promise.all([getJSON('professions/Ranger'), getJSON('specializations?ids=all'),
+      getJSON('pets?ids=all').catch(function () { return []; })])
       .then(function (r) {
         var skillIds = (r[0].skills || []).map(function (s) { return s.id; });
         var w = r[0].weapons || {};
         Object.keys(w).forEach(function (k) {
           (w[k].skills || []).forEach(function (s) { skillIds.push(s.id); });
+        });
+        r[2].forEach(function (p) {
+          (p.skills || []).forEach(function (s) { skillIds.push(typeof s === 'object' ? s.id : s); });
         });
         var traitIds = [];
         r[1].forEach(function (s) {
@@ -136,7 +140,7 @@
         }
         add(r[1], 'traits');
         add(r[0], 'skills');
-        try { localStorage.setItem('gw2-ranger-index-v1', JSON.stringify({ t: Date.now(), m: m })); } catch (e) { /* ignore */ }
+        try { localStorage.setItem('gw2-ranger-index-v2', JSON.stringify({ t: Date.now(), m: m })); } catch (e) { /* ignore */ }
         return m;
       });
     idxPromise.catch(function () { idxPromise = null; });
@@ -190,7 +194,7 @@
       if (g) { n = (g.firstChild && g.firstChild.nodeType === 3) ? g.firstChild.nodeValue : g.textContent; }
     } else {
       var s = el.querySelector('.t-skill, .t-boon, .t-item, .t-sigil');
-      n = (s || el).textContent;
+      n = (s || el).textContent || el.getAttribute('alt') || '';
     }
     return String(n || '').replace(/\s+/g, ' ').trim();
   }
@@ -298,35 +302,50 @@
       if (hasClass(im, 'auto-icon') || broken) { fixIcon(im); }
     }
   }
+  function stripImg(icon, alt, id) {
+    return '<img src="' + esc(icon) + '" alt="' + esc(alt) + '" data-tt="strip"' +
+      (id ? ' data-tt-id="skills:' + id + '"' : '') + '>';
+  }
   function fillStrips() {
-    var strips = document.querySelectorAll('.skill-strip[data-weapon]');
+    var strips = document.querySelectorAll('.skill-strip[data-weapon], .skill-strip[data-skills]');
     if (!strips.length) { return; }
-    getJSON('professions/Ranger').then(function (p) {
-      var weapons = p.weapons || {};
-      Array.prototype.forEach.call(strips, function (strip) {
-        var w = weapons[strip.getAttribute('data-weapon')];
+    Array.prototype.forEach.call(strips, function (strip) {
+      var names = strip.getAttribute('data-skills');
+      if (names) {
+        var list = names.split('|').map(function (n) { return n.trim(); });
+        Promise.all(list.map(findByName)).then(function (entries) {
+          strip.innerHTML = entries.map(function (e, i) {
+            return e && e.icon ? stripImg(e.icon, list[i], 0) : '';
+          }).join('');
+        });
+        return;
+      }
+      getJSON('professions/Ranger').then(function (p) {
+        var w = (p.weapons || {})[strip.getAttribute('data-weapon')];
         if (!w) { return; }
-        var bySlot = {};
+        var want = (strip.getAttribute('data-unleashed') || '').split(',').map(function (x) { return parseInt(x, 10); });
+        var bySlot = {}, all = [];
         (w.skills || []).forEach(function (s) {
           var m = /^Weapon_([1-5])$/.exec(s.slot || '');
-          if (m && !s.specialization && !bySlot[m[1]]) { bySlot[m[1]] = s.id; }
+          if (m) { (bySlot[m[1]] = bySlot[m[1]] || []).push(s.id); all.push(s.id); }
         });
-        var ids = [1, 2, 3, 4, 5].map(function (n) { return bySlot[n]; }).filter(Boolean);
-        if (!ids.length) { return; }
-        getJSON('skills?ids=' + ids.join(',') + '&lang=' + LANG).then(function (list) {
+        if (!all.length) { return; }
+        return allOf('skills', all).then(function (skills) {
+          var byId = {};
+          skills.forEach(function (o) { byId[o.id] = o; });
           var h = '';
-          ids.forEach(function (id) {
-            for (var i = 0; i < list.length; i++) {
-              if (list[i].id === id) {
-                h += '<img src="' + esc(list[i].icon) + '" alt="' + esc(list[i].name) +
-                  '" data-tt="strip" data-tt-id="skills:' + id + '">';
-              }
-            }
-          });
+          for (var n = 1; n <= 5; n++) {
+            var c = (bySlot[n] || []).map(function (id) { return byId[id]; }).filter(Boolean);
+            if (!c.length) { continue; }
+            var unl = c.filter(function (o) { return /^unleashed\b/i.test(o.name); });
+            var std = c.filter(function (o) { return !/^unleashed\b/i.test(o.name); });
+            var pool = want.indexOf(n) > -1 ? (unl.length ? unl : c) : (std.length ? std : c);
+            h += stripImg(pool[0].icon, pool[0].name, pool[0].id);
+          }
           strip.innerHTML = h;
         });
-      });
-    }).catch(function () { /* ignore */ });
+      }).catch(function () { /* ignore */ });
+    });
   }
   document.addEventListener('error', function (ev) {
     var t = ev.target;
