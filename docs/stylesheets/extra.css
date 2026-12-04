@@ -546,3 +546,25 @@
   opacity: 1;
   box-shadow: 0 0 0 2px #e9f5b5, 0 0 10px rgba(233, 245, 181, 0.45);
 }
+
+/* ---- Build banners (clean overlay) and hover cursor ---- */
+[data-bt] { cursor: default; }
+.bld-line {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 70%), #34421a;
+}
+.bld-line.tl-1 { background-color: #34421a; }
+.bld-line.tl-2 { background-color: #4a5516; }
+.bld-line.tl-3 { background-color: #3f5a12; }
+.bld-line.has-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--art) center / cover no-repeat;
+  opacity: 0.55;
+  mix-blend-mode: overlay;
+}
+.bld-pets .bld-icons img { width: 52px; height: 52px; }
