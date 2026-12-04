@@ -3,6 +3,8 @@
   var API = 'https://api.guildwars2.com/v2/';
   var PROF = { 1: 'Guardian', 2: 'Warrior', 3: 'Engineer', 4: 'Ranger', 5: 'Thief',
                6: 'Elementalist', 7: 'Mesmer', 8: 'Necromancer', 9: 'Revenant' };
+  var REG = {};          // tooltip data, keyed by data-bt
+  var counter = 0;
 
   function getJSON(path) {
     return fetch(API + path).then(function (r) {
@@ -14,12 +16,69 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function img(url, name, cls) {
-    if (!url) { return ''; }
-    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(url) + '" alt="' +
-      esc(name) + '" title="' + esc(name) + '">';
+  function clean(s) {
+    s = String(s == null ? '' : s).replace(/<\/?c(=[^>]*)?>/gi, '').replace(/<br\s*\/?>/gi, '\n');
+    return esc(s).replace(/\n/g, '<br>');
   }
 
+  /* ---------- tooltip content ---------- */
+  function factText(f) {
+    var t = f.text || '';
+    switch (f.type) {
+      case 'Range': return 'Range: ' + f.value;
+      case 'Recharge': return 'Recharge: ' + f.value + 's';
+      case 'Time':
+      case 'Duration': return t + ': ' + f.duration + 's';
+      case 'Number': return t + ': ' + f.value;
+      case 'Distance':
+      case 'Radius': return t + ': ' + f.distance;
+      case 'Percent': return t + ': ' + f.percent + '%';
+      case 'Damage': return t + ': ' + f.hit_count + '\u00d7';
+      case 'AttributeAdjust': return t + ': ' + f.value;
+      case 'ComboField': return 'Combo Field: ' + f.field_type;
+      case 'ComboFinisher': return 'Combo Finisher: ' + f.finisher_type;
+      case 'Buff':
+      case 'PrefixedBuff':
+        return (f.apply_count > 1 ? f.apply_count + 'x ' : '') + (f.status || t) +
+          (f.duration ? ' (' + f.duration + 's)' : '') + (f.description ? ': ' + f.description : '');
+      default: return t || f.type;
+    }
+  }
+  function norm(o) {
+    var recharge = null, facts = [];
+    (o.facts || []).forEach(function (f) {
+      if (f.type === 'Recharge' && recharge === null) { recharge = f.value; return; }
+      facts.push({ icon: f.icon, text: factText(f) });
+    });
+    return { title: o.name, desc: o.description, recharge: recharge, facts: facts };
+  }
+  function tipHtml(e) {
+    var h = '<div class="gw2-tip-head"><span class="gw2-tip-title">' + esc(e.title) + '</span>';
+    if (e.recharge !== null && e.recharge !== undefined) {
+      h += '<span class="gw2-tip-rech">' + esc(e.recharge) + '</span>';
+    }
+    h += '</div>';
+    if (e.meta) { h += '<div class="gw2-tip-meta">' + esc(e.meta) + '</div>'; }
+    if (e.desc) { h += '<div class="gw2-tip-desc">' + clean(e.desc) + '</div>'; }
+    if (e.facts && e.facts.length) {
+      h += '<ul class="gw2-tip-facts">';
+      e.facts.forEach(function (f) {
+        h += '<li>' + (f.icon ? '<img src="' + esc(f.icon) + '" alt="">' : '') +
+          '<span>' + clean(f.text) + '</span></li>';
+      });
+      h += '</ul>';
+    }
+    return h;
+  }
+  function img(url, entry, cls) {
+    if (!url) { return ''; }
+    var key = 'b' + (++counter);
+    REG[key] = entry;
+    return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(url) + '" alt="' +
+      esc(entry.title) + '" data-bt="' + key + '">';
+  }
+
+  /* ---------- build code ---------- */
   function decode(code) {
     var m = /\[&([A-Za-z0-9+\/=]+)\]/.exec(code) || /^\s*([A-Za-z0-9+\/=]+)\s*$/.exec(code);
     if (!m) { return null; }
@@ -47,6 +106,10 @@
     return list.filter(function (t) { return t.tier === tier; })
       .sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
   }
+  function lookup(list, id) {
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
+    return null;
+  }
 
   function loadAll(d) {
     var prof = PROF[d.prof];
@@ -57,11 +120,9 @@
       getJSON('professions/' + prof + '?v=latest').catch(function () { return {}; }),
       getJSON('professions/' + prof).catch(function () { return {}; })
     ]).then(function (r) {
-      var all = (r[0].skills_by_palette || []).concat(r[1].skills_by_palette || []);
-      return { skills_by_palette: all };
+      return { skills_by_palette: (r[0].skills_by_palette || []).concat(r[1].skills_by_palette || []) };
     });
     var pPets = d.pets.length ? getJSON('pets?ids=' + d.pets.join(',')) : Promise.resolve([]);
-
     var pTraits = pSpecs.then(function (specs) {
       var ids = [];
       specs.forEach(function (s) { ids = ids.concat(s.minor_traits || [], s.major_traits || []); });
@@ -69,7 +130,7 @@
     });
     var pSkills = pProf.then(function (p) {
       var map = {};
-      (p.skills_by_palette || []).forEach(function (pair) { map[pair[0]] = pair[1]; });
+      p.skills_by_palette.forEach(function (pair) { map[pair[0]] = pair[1]; });
       var ids = d.skills.map(function (pal) { return map[pal]; }).filter(Boolean);
       d.skillIds = d.skills.map(function (pal) { return map[pal] || 0; });
       return ids.length ? getJSON('skills?ids=' + ids.join(',')) : [];
@@ -79,23 +140,19 @@
     });
   }
 
-  function lookup(list, id) {
-    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { return list[i]; } }
-    return null;
-  }
-
+  /* ---------- rendering ---------- */
   function render(d, data) {
     var h = '';
     var skillImgs = d.skillIds.map(function (id) {
       var s = lookup(data.skills, id);
-      return s ? img(s.icon, s.name) : '<span class="bld-ph"></span>';
+      return s ? img(s.icon, norm(s)) : '<span class="bld-ph"></span>';
     }).join('');
     h += '<div class="bld-bar"><div class="bld-icons">' + skillImgs + '</div><div class="bld-label">Skills</div></div>';
 
     if (data.pets.length) {
       var petImgs = d.pets.map(function (id) {
         var p = lookup(data.pets, id);
-        return p ? img(p.icon, p.name) : '';
+        return p ? img(p.icon, { title: p.name, desc: p.description }) : '';
       }).join('');
       h += '<div class="bld-bar bld-pets"><div class="bld-icons">' + petImgs +
         '<span class="bld-swap">&#8644;</span></div><div class="bld-label">Pets</div></div>';
@@ -104,27 +161,22 @@
     d.specs.forEach(function (sel, n) {
       var spec = lookup(data.specs, sel.id);
       if (!spec) { return; }
-      var traits = [];
-      (spec.minor_traits || []).concat(spec.major_traits || []).forEach(function (id) {
-        var t = lookup(data.traits, id);
-        if (t) { traits.push(t); }
+      var minorIds = spec.minor_traits || [], majorIds = spec.major_traits || [];
+      var minors = [], majors = [];
+      data.traits.forEach(function (t) {
+        if (minorIds.indexOf(t.id) > -1) { minors.push(t); }
+        else if (majorIds.indexOf(t.id) > -1) { majors.push(t); }
       });
-      var minors = traits.filter(function (t) { return (spec.minor_traits || []).indexOf(t.id) > -1; })
-        .sort(function (a, b) { return a.tier - b.tier; });
-      var majors = traits.filter(function (t) { return (spec.major_traits || []).indexOf(t.id) > -1; });
-      var style = '';
-      if (spec.background) {
-        style = ' style="background-image: linear-gradient(90deg, rgba(0,0,0,.6), rgba(0,0,0,0) 65%), url(' +
-          esc(spec.background) + '); background-size: cover; background-position: center; background-blend-mode: normal, screen;"';
-      }
-      h += '<div class="bld-line tl-' + (n + 1) + '"' + style + '>';
-      h += '<div class="bld-hex">' + img(spec.icon, spec.name) + '</div>';
+      minors.sort(function (a, b) { return a.tier - b.tier; });
+      var style = spec.background ? ' style="--art: url(' + esc(spec.background) + ')"' : '';
+      h += '<div class="bld-line tl-' + (n + 1) + (spec.background ? ' has-art' : '') + '"' + style + '>';
+      h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
-        h += '<div class="bld-minor light">' + (mi ? img(mi.icon, mi.name) : '') + '</div>';
+        h += '<div class="bld-minor light">' + (mi ? img(mi.icon, norm(mi)) : '') + '</div>';
         h += '<div class="bld-col">';
         byTier(majors, tier).forEach(function (t, row) {
-          h += img(t.icon, t.name, sel.pick[tier - 1] === row + 1 ? 'sel' : '');
+          h += img(t.icon, norm(t), sel.pick[tier - 1] === row + 1 ? 'sel' : '');
         });
         h += '</div>';
       }
@@ -134,8 +186,7 @@
   }
 
   function run(el) {
-    var code = el.getAttribute('data-build') || '';
-    var d = decode(code);
+    var d = decode(el.getAttribute('data-build') || '');
     if (!d) {
       el.innerHTML = '<div class="bld-msg">Paste your in-game build code into <code>data-build</code> to show the build here.</div>';
       return;
@@ -147,6 +198,63 @@
       el.innerHTML = '<div class="bld-msg">Could not load the build from the game data.</div>';
     });
   }
+
+  /* ---------- hover tooltip ---------- */
+  var tip = null, current = null, lastX = 0, lastY = 0;
+  function ensureTip() {
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.className = 'gw2-tip';
+      tip.style.display = 'none';
+      document.body.appendChild(tip);
+    }
+  }
+  function place() {
+    if (!tip || tip.style.display === 'none') { return; }
+    var pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = lastX + pad, top = lastY + pad;
+    if (left + w > vw - 8) { left = lastX - w - pad; }
+    if (left < 8) { left = 8; }
+    if (top + h > vh - 8) { top = lastY - h - pad; }
+    if (top < 8) { top = 8; }
+    tip.style.left = (left + window.pageXOffset) + 'px';
+    tip.style.top = (top + window.pageYOffset) + 'px';
+  }
+  function hide() { current = null; if (tip) { tip.style.display = 'none'; } }
+  function find(node) {
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute('data-bt') && REG[node.getAttribute('data-bt')]) { return node; }
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function show(el, ev) {
+    ensureTip();
+    current = el;
+    lastX = ev.clientX; lastY = ev.clientY;
+    tip.innerHTML = tipHtml(REG[el.getAttribute('data-bt')]);
+    tip.style.display = 'block';
+    place();
+  }
+  document.addEventListener('mouseover', function (ev) {
+    var el = find(ev.target);
+    if (el && el !== current) { show(el, ev); }
+  });
+  document.addEventListener('mousemove', function (ev) {
+    if (current) { lastX = ev.clientX; lastY = ev.clientY; place(); }
+  });
+  document.addEventListener('mouseout', function (ev) {
+    if (!current) { return; }
+    var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
+    if (next !== current) { hide(); }
+  });
+  document.addEventListener('click', function (ev) {
+    if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) { return; }
+    var el = find(ev.target);
+    if (!el || el === current) { hide(); return; }
+    show(el, ev);
+  });
 
   function init() {
     var els = document.querySelectorAll('[data-build]');
