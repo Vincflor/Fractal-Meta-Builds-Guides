@@ -175,11 +175,13 @@
       h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
-        h += '<div class="bld-minor light">' + (mi ? img(mi.icon, norm(mi)) : '') + '</div>';
+        h += '<div class="bld-tier">';
+        h += '<div class="bld-minor">' + (mi ? img(mi.icon, norm(mi)) : '') + '</div>';
         h += '<div class="bld-col">';
         byTier(majors, tier).forEach(function (t, row) {
           h += img(t.icon, norm(t), sel.pick[tier - 1] === row + 1 ? 'sel' : '');
         });
+        h += '</div>';
         h += '</div>';
       }
       h += '</div>';
