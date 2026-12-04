@@ -13,6 +13,8 @@ extra_javascript:
   - javascripts/tooltip-data.js
   - javascripts/tooltips.js
   - javascripts/build.js
+hooks:
+  - hooks/gear.py
 markdown_extensions:
   - attr_list
   - md_in_html

@@ -1,0 +1,619 @@
+gear:
+  tabs:
+  - num: '#1'
+    label: Main
+    columns:
+    - blocks:
+      - items:
+        - name: Berserker's
+          slot: Helm
+          icon: icons/gear/helm.png
+          tt: b-helm
+          subs:
+          - tt: rune-scholar
+            icon: icons/gear/rune-scholar.png
+            text: Superior Rune of the Scholar
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Shoulders
+          icon: icons/gear/shoulders.png
+          tt: b-shoulders
+          subs:
+          - tt: rune-scholar
+            icon: icons/gear/rune-scholar.png
+            text: Superior Rune of the Scholar
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Coat
+          icon: icons/gear/coat.png
+          tt: b-coat
+          subs:
+          - tt: rune-scholar
+            icon: icons/gear/rune-scholar.png
+            text: Superior Rune of the Scholar
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Gloves
+          icon: icons/gear/gloves.png
+          tt: b-gloves
+          subs:
+          - tt: rune-scholar
+            icon: icons/gear/rune-scholar.png
+            text: Superior Rune of the Scholar
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Leggings
+          icon: icons/gear/leggings.png
+          tt: b-leggings
+          subs:
+          - tt: rune-scholar
+            icon: icons/gear/rune-scholar.png
+            text: Superior Rune of the Scholar
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Boots
+          icon: icons/gear/boots.png
+          tt: b-boots
+          subs:
+          - tt: rune-scholar
+            icon: icons/gear/rune-scholar.png
+            text: Superior Rune of the Scholar
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+    - blocks:
+      - items:
+        - name: Berserker's
+          slot: Backpiece
+          icon: icons/gear/backpiece.png
+          tt: b-backpiece
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Accessory
+          icon: icons/gear/accessory-1.png
+          tt: b-accessory-1
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Accessory
+          icon: icons/gear/accessory-2.png
+          tt: b-accessory-2
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Amulet
+          icon: icons/gear/amulet.png
+          tt: b-amulet
+          subs: []
+        - name: Berserker's
+          slot: Ring
+          icon: icons/gear/ring-1.png
+          tt: b-ring-1
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's
+          slot: Ring
+          icon: icons/gear/ring-2.png
+          tt: b-ring-2
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Relic of Firework
+          slot: Relic
+          icon: icons/gear/relic-firework.png
+          tt: relic-firework
+          subs: []
+    - blocks:
+      - heading: Primary Weapon Set
+      - items:
+        - name: Berserker's Hammer
+          slot: Main Hand
+          icon: icons/gear/hammer.png
+          tt: hammer
+          subs:
+          - tt: sigil-force
+            icon: icons/gear/sigil-force.png
+            text: Superior Sigil of Force
+          - tt: sigil-impact
+            icon: icons/gear/sigil-impact.png
+            text: Superior Sigil of Impact
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+      - heading: Secondary Weapon Set
+      - items:
+        - name: Berserker's Axe
+          slot: Main Hand
+          icon: icons/gear/axe.png
+          tt: axe-main
+          subs:
+          - tt: sigil-force
+            icon: icons/gear/sigil-force.png
+            text: Superior Sigil of Force
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Berserker's Axe
+          slot: Off Hand
+          icon: icons/gear/axe.png
+          tt: axe-off
+          subs:
+          - tt: sigil-impact
+            icon: icons/gear/sigil-impact.png
+            text: Superior Sigil of Impact
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+      - heading: Other Items
+      - items:
+        - name: Fractal God
+          slot: null
+          icon: icons/gear/fractal-god.png
+          tt: fractal-god
+          subs: []
+        - name: 'Jade Bot Core: Tier 10'
+          slot: null
+          icon: icons/gear/jade-bot-core.png
+          tt: jade-bot-core
+          subs: []
+        - name: Food
+          slot: null
+          icon: icons/gear/food-steak.png
+          tt: null
+          subs:
+          - tt: food-steak
+            icon: icons/gear/food-steak.png
+            text: Cilantro Lime Sous-Vide Steak
+        - name: Utility
+          slot: null
+          icon: icons/gear/sharpening-stone.png
+          tt: null
+          subs:
+          - tt: sharpening-stone
+            icon: icons/gear/sharpening-stone.png
+            text: Superior Sharpening Stone
+  - num: '#2'
+    label: Pre-cast
+    columns:
+    - blocks:
+      - items:
+        - name: Diviner's
+          slot: Helm
+          icon: icons/gear/helm.png
+          tt: d-helm
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of the Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Shoulders
+          icon: icons/gear/shoulders.png
+          tt: d-shoulders
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of the Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Coat
+          icon: icons/gear/coat.png
+          tt: d-coat
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of the Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Gloves
+          icon: icons/gear/gloves.png
+          tt: d-gloves
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of the Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Leggings
+          icon: icons/gear/leggings.png
+          tt: d-leggings
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of the Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Boots
+          icon: icons/gear/boots.png
+          tt: d-boots
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of the Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+    - blocks:
+      - items:
+        - name: Diviner's
+          slot: Backpiece
+          icon: icons/gear/backpiece.png
+          tt: d-backpiece
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Accessory
+          icon: icons/gear/accessory-1.png
+          tt: d-accessory-1
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Accessory
+          icon: icons/gear/accessory-2.png
+          tt: d-accessory-2
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Amulet
+          icon: icons/gear/amulet.png
+          tt: d-amulet
+          subs: []
+        - name: Diviner's
+          slot: Ring
+          icon: icons/gear/ring-1.png
+          tt: d-ring-1
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's
+          slot: Ring
+          icon: icons/gear/ring-2.png
+          tt: d-ring-2
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Relic of the Claw
+          slot: Relic
+          icon: icons/gear/relic-claw.png
+          tt: relic-claw
+          subs: []
+    - blocks:
+      - heading: Primary Weapon Set
+      - items:
+        - name: Diviner's Sword
+          slot: Main Hand
+          icon: icons/gear/sword.png
+          tt: sword
+          subs:
+          - tt: sigil-celerity-superior
+            icon: icons/gear/sigil-celerity.png
+            text: Superior Sigil of Celerity
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+        - name: Diviner's Warhorn
+          slot: Off Hand
+          icon: icons/gear/warhorn.png
+          tt: warhorn
+          subs:
+          - tt: sigil-celerity-major
+            icon: icons/gear/sigil-celerity.png
+            text: Major Sigil of Celerity
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Infusion
+      - heading: Other Items
+      - items:
+        - name: Fractal God
+          slot: null
+          icon: icons/gear/fractal-god.png
+          tt: fractal-god
+          subs: []
+        - name: 'Jade Bot Core: Tier 10'
+          slot: null
+          icon: icons/gear/jade-bot-core.png
+          tt: jade-bot-core
+          subs: []
+        - name: Food
+          slot: null
+          icon: icons/gear/food-steak.png
+          tt: null
+          subs:
+          - tt: food-steak
+            icon: icons/gear/food-steak.png
+            text: Cilantro Lime Sous-Vide Steak
+        - name: Utility
+          slot: null
+          icon: icons/gear/sharpening-stone.png
+          tt: null
+          subs:
+          - tt: sharpening-stone
+            icon: icons/gear/sharpening-stone.png
+            text: Superior Sharpening Stone
+  - num: '#3'
+    label: Pre-cast
+    columns:
+    - blocks:
+      - items:
+        - name: Helm
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Shoulders
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Coat
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Gloves
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Leggings
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Boots
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+    - blocks:
+      - items:
+        - name: Backpiece
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Accessory
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Accessory
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Amulet
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Ring
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Ring
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Relic of the Director
+          slot: Relic
+          icon: icons/gear/relic-director.png
+          tt: relic-director
+          subs: []
+    - blocks:
+      - heading: Primary Weapon Set
+      - items:
+        - name: Longbow
+          slot: Two Handed
+          icon: icons/gear/longbow.png
+          tt: longbow
+          subs: []
+      - heading: Other Items
+      - items:
+        - name: Fractal God
+          slot: null
+          icon: icons/gear/fractal-god.png
+          tt: fractal-god
+          subs: []
+        - name: 'Jade Bot Core: Tier 10'
+          slot: null
+          icon: icons/gear/jade-bot-core.png
+          tt: jade-bot-core
+          subs: []
+        - name: Food
+          slot: null
+          icon: icons/gear/food-steak.png
+          tt: null
+          subs:
+          - tt: food-steak
+            icon: icons/gear/food-steak.png
+            text: Cilantro Lime Sous-Vide Steak
+        - name: Utility
+          slot: null
+          icon: icons/gear/sharpening-stone.png
+          tt: null
+          subs:
+          - tt: sharpening-stone
+            icon: icons/gear/sharpening-stone.png
+            text: Superior Sharpening Stone
+  - num: '#4'
+    label: Pre-cast
+    columns:
+    - blocks:
+      - items:
+        - name: Helm
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Shoulders
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Coat
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Gloves
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Leggings
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Boots
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+    - blocks:
+      - items:
+        - name: Backpiece
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Accessory
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Accessory
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Amulet
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Ring
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Ring
+          slot: null
+          icon: null
+          tt: null
+          subs: []
+        - name: Relic of the Brawler
+          slot: Relic
+          icon: icons/gear/relic-brawler.png
+          tt: relic-brawler
+          subs: []
+    - blocks:
+      - heading: Primary Weapon Set
+      - items:
+        - name: Staff
+          slot: Two Handed
+          icon: icons/gear/staff.png
+          tt: staff
+          subs: []
+      - heading: Other Items
+      - items:
+        - name: Fractal God
+          slot: null
+          icon: icons/gear/fractal-god.png
+          tt: fractal-god
+          subs: []
+        - name: 'Jade Bot Core: Tier 10'
+          slot: null
+          icon: icons/gear/jade-bot-core.png
+          tt: jade-bot-core
+          subs: []
+        - name: Food
+          slot: null
+          icon: icons/gear/food-steak.png
+          tt: null
+          subs:
+          - tt: food-steak
+            icon: icons/gear/food-steak.png
+            text: Cilantro Lime Sous-Vide Steak
+        - name: Utility
+          slot: null
+          icon: icons/gear/sharpening-stone.png
+          tt: null
+          subs:
+          - tt: sharpening-stone
+            icon: icons/gear/sharpening-stone.png
+            text: Superior Sharpening Stone
