@@ -150,12 +150,14 @@
     h += '<div class="bld-bar"><div class="bld-icons">' + skillImgs + '</div><div class="bld-label">Skills</div></div>';
 
     if (data.pets.length) {
-      var petImgs = d.pets.map(function (id) {
+      var petImgs = '';
+      d.pets.forEach(function (id, idx) {
+        if (idx > 0) { petImgs += '<span class="bld-swap">&#8644;</span>'; }
         var p = lookup(data.pets, id);
-        return p ? img(p.icon, { title: p.name, desc: p.description }) : '';
-      }).join('');
+        if (p) { petImgs += img(p.icon, { title: p.name, desc: p.description }); }
+      });
       h += '<div class="bld-bar bld-pets"><div class="bld-icons">' + petImgs +
-        '<span class="bld-swap">&#8644;</span></div><div class="bld-label">Pets</div></div>';
+        '</div><div class="bld-label">Pets</div></div>';
     }
 
     d.specs.forEach(function (sel, n) {

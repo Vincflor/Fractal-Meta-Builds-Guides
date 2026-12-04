@@ -40,5 +40,6 @@ window.TIP_DATA = {
   'relic-dragonhunter': { item: 100090 },
   'sigil-severance': { item: 84505 },
   'call-lightning': { skill: 12598 },
+  'storm-spirit': { skill: 12493 },
   'unleashed-overbearing-smash': { skill: 63197 },
 };

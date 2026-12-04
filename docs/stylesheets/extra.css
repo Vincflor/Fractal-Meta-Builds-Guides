@@ -122,6 +122,8 @@ body::before {
 
 /* ---- Icons and colored names inside text ---- */
 .inline-icon { width: 1.15em; height: 1.15em; margin: 0 0.3em 0 0; vertical-align: -0.22em; }
+.status-icon { width: 1.05em; height: 1.05em; margin: 0 0.22em 0 0; vertical-align: -0.18em; }
+.bld-def-table .cc, .bld-def-table .cnd { white-space: nowrap; }
 .t-skill { color: #86c96b; }
 .t-boon  { color: #e8901f; }
 .t-item  { color: #5ea8e8; }
@@ -252,13 +254,13 @@ body::before {
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(60, 70, 30, 0.35)), #131810;
   border: 1px solid var(--md-default-fg-color--lightest);
 }
-.bld-pets { min-height: 4.182rem; }
+.bld-pets { min-height: 5.2rem; }
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
 .bld-icons img { width: 2.545rem; height: 2.545rem; margin: 0; background: #000; border: 2px solid #000; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
-.bld-pets .bld-icons img { width: 3.091rem; height: 3.091rem; box-shadow: none; }
+.bld-pets .bld-icons img { width: 4rem; height: 4rem; box-shadow: none; }
 .bld-ph { width: 2.545rem; height: 2.545rem; border: 2px solid #000; background: rgba(255, 255, 255, 0.06); }
 .bld-label { font-size: 1.4rem; font-weight: 300; color: #fff; }
-.bld-swap { margin-left: 0.3rem; font-size: 1.2rem; color: var(--md-default-fg-color--light); }
+.bld-swap { margin: 0 0.35rem; font-size: 1.4rem; color: var(--md-default-fg-color--light); }
 
 /* ---- Build: trait lines (banner art fades into the green) ---- */
 .bld-line {
