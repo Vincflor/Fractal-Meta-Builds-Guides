@@ -64,7 +64,7 @@
       if (f.type === 'Recharge' && recharge === null) { recharge = f.value; return; }
       facts.push({ icon: f.icon, text: factText(f) });
     });
-    return { title: o.name, desc: o.description, recharge: recharge, facts: facts };
+    return { title: o.name, desc: o.description, recharge: recharge, facts: facts, icon: o.icon };
   }
   function fromItem(o) {
     var d = o.details || {}, facts = [];
@@ -75,11 +75,11 @@
       if (u.buff && u.buff.description) { facts.push({ text: u.buff.description }); }
     }
     if (d.description) { facts.push({ text: d.description }); }
-    return { title: o.name, desc: o.description, rarity: o.rarity, meta: o.rarity, facts: facts };
+    return { title: o.name, desc: o.description, rarity: o.rarity, meta: o.rarity, facts: facts, icon: o.icon };
   }
   function fromManual(m) {
     return {
-      title: m.title, desc: m.desc, recharge: m.recharge, rarity: m.rarity, meta: m.meta,
+      title: m.title, desc: m.desc, recharge: m.recharge, rarity: m.rarity, meta: m.meta, icon: m.icon,
       facts: (m.facts || []).map(function (f) { return typeof f === 'string' ? { text: f } : f; })
     };
   }
@@ -212,6 +212,10 @@
     return { title: title, facts: facts };
   }
   function resolve(el) {
+    var direct = /^(skills|traits|items):(\d+)$/.exec(el.getAttribute('data-tt-id') || '');
+    if (direct) {
+      return fetchOne(direct[1], direct[2]).then(direct[1] === 'items' ? fromItem : fromSkill);
+    }
     var key = el.getAttribute('data-tt');
     if (hasData(DATA[key])) { return load(DATA[key]); }
     if (isGeneric(key)) { return Promise.resolve(fromDom(el)); }
@@ -277,6 +281,60 @@
       place();
     });
   }
+
+  /* ---------- pictures: fill in missing icons, weapon skill rows ---------- */
+  function fixIcon(img) {
+    if (img.getAttribute('data-auto-tried')) { return; }
+    img.setAttribute('data-auto-tried', '1');
+    var el = find(img);
+    if (!el) { return; }
+    resolve(el).then(function (e) { if (e && e.icon) { img.src = e.icon; } }).catch(function () { /* ignore */ });
+  }
+  function scanIcons() {
+    var imgs = document.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      var broken = im.complete && im.naturalWidth === 0 && im.getAttribute('src');
+      if (hasClass(im, 'auto-icon') || broken) { fixIcon(im); }
+    }
+  }
+  function fillStrips() {
+    var strips = document.querySelectorAll('.skill-strip[data-weapon]');
+    if (!strips.length) { return; }
+    getJSON('professions/Ranger').then(function (p) {
+      var weapons = p.weapons || {};
+      Array.prototype.forEach.call(strips, function (strip) {
+        var w = weapons[strip.getAttribute('data-weapon')];
+        if (!w) { return; }
+        var bySlot = {};
+        (w.skills || []).forEach(function (s) {
+          var m = /^Weapon_([1-5])$/.exec(s.slot || '');
+          if (m && !s.specialization && !bySlot[m[1]]) { bySlot[m[1]] = s.id; }
+        });
+        var ids = [1, 2, 3, 4, 5].map(function (n) { return bySlot[n]; }).filter(Boolean);
+        if (!ids.length) { return; }
+        getJSON('skills?ids=' + ids.join(',') + '&lang=' + LANG).then(function (list) {
+          var h = '';
+          ids.forEach(function (id) {
+            for (var i = 0; i < list.length; i++) {
+              if (list[i].id === id) {
+                h += '<img src="' + esc(list[i].icon) + '" alt="' + esc(list[i].name) +
+                  '" data-tt="strip" data-tt-id="skills:' + id + '">';
+              }
+            }
+          });
+          strip.innerHTML = h;
+        });
+      });
+    }).catch(function () { /* ignore */ });
+  }
+  document.addEventListener('error', function (ev) {
+    var t = ev.target;
+    if (t && t.tagName === 'IMG') { fixIcon(t); }
+  }, true);
+  fillStrips();
+  scanIcons();
+  window.addEventListener('load', scanIcons);
 
   document.addEventListener('mouseover', function (ev) {
     var el = find(ev.target);
