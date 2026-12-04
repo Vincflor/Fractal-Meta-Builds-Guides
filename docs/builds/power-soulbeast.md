@@ -62,36 +62,46 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-note">
 <div class="note-title">Weapon Notes</div>
 <div class="note-body">
-<li><strong>Hammer</strong> is the standard weapon choice for most encounters. It brings very strong damage skills with optional CC and Boon strip.</li>
-<p>Standard Hammer Skills:</p>
-<div class="skill-strip"><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-1.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-2.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-3.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-4.png" alt=""><img src="/Fractal-Meta-Builds-Guides/icons/notes/hammer-5.png" alt=""></div>
 <ul>
-<li>If you need some extra CC, swap Hammer 5 to <span class="tt" data-tt="thump"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/thump.png" alt=""><span class="t-skill">Thump</span></span>. This is particularly useful on Artsariiv and MAMA.</li>
-<li>If you do not need the CC or <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/twice-as-vicious.png" alt=""><span class="t-skill">Twice as Vicious</span></span> proc, swap Hammer 3 to <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/unleashed-overbearing-smash.png" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
+<li><strong>Hammer</strong> is the standard weapon for most encounters. It deals very strong damage and offers optional CC and boon strip.</li>
 </ul>
-<li><strong>Longbow</strong> is taken on encounters where phase timings allow you to precast <span class="tt" data-tt="barrage"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/barrage.png" alt=""><span class="t-skill">Barrage</span></span> into the phase and there is enough time to swap back to your Longbow and reset your burst outside of active phases. If you find yourself stuck on Longbow at points in a fight where you need damage, there is probably a better option.</li>
-<li><strong>Sword/Axe</strong> is an alternative to Axe/Axe that comes with stronger auto attacks in exchange for a ranged option, temporary 120 Power from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/strider-strength.png" alt=""><span class="t-skill">Strider's Strength</span></span>, extra mobility, and access to an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="/Fractal-Meta-Builds-Guides/icons/notes/sword-3.png" alt=""><span class="t-skill">Serpent's Strike</span></span>. This comes at the cost of weaker skills, melee range and animation locks. It is not recommended to play mainhand Sword in low gravity.</li>
+<p>Standard Hammer skills:</p>
+<div class="skill-strip" data-weapon="Hammer"></div>
+<ul>
+<li>Need extra CC? Swap Hammer 5 to <span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span>. This is especially useful on Artsariiv and MAMA.</li>
+<li>Don’t need the CC or the <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span> proc? Swap Hammer 3 to <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
+</ul>
+<ul>
+<li><strong>Longbow</strong> is used when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase, and you have enough time to swap back to Longbow and reset your burst outside of active phases. If you are stuck on Longbow when you need damage, there is probably a better option.</li>
+<li><strong>Sword/Axe</strong> is an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary 120 Power bonus from <span class="tt" data-tt="strider-strength"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Serpent’s Strike</span></span>. In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
+</ul>
 </div>
 </div>
 <div class="bld-note">
 <div class="note-title">Skills Notes</div>
 <div class="note-body">
-<li>Frost Trap can be replaced with Signet of the Wild if an encounter require you to kill adds (e.g. Arkk, MAMA)</li>
-<li>One Wolf Pack can be swapped with Strength of the Pack for extra dps after you done your pre-cast</li>
+<ul>
+<li>Replace <span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> with <span class="tt" data-tt="signet-of-the-wild"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Signet of the Wild</span></span> if the encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
+<li>After your pre-cast, you can swap <span class="tt" data-tt="one-wolf-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">One Wolf Pack</span></span> for <span class="tt" data-tt="strength-of-the-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Strength of the Pack</span></span> for extra DPS.</li>
+</ul>
 </div>
 </div>
 <div class="bld-note">
 <div class="note-title">Gear Notes</div>
 <div class="note-body">
-<li>Relic of the Dragonhunter can be used for fights where phases are short or you gain access to Exposed at start and you can cast Frost Trap at the start of every phase (e.g. Skorvald, Artsariiv, Siax, Ensolyss).</li>
-<li>Superior Sigil of Impact can be replaced with Superior Sigil of Serpent Slaying at Siax, Ensolyss or Superior Sigil of Severance for encounter that you don't benefit from Exposed (e.g. Artsariiv).</li>
-<li>For template #2, Relic of the Claw can be activated by Scepter of Thorn skill 2.</li>
+<ul>
+<li>Use <span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Dragonhunter</span></span> when phases are short, or when you get Exposed at the start and can cast <span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> at the start of every phase (e.g. Skorvald, Artsariiv, Siax, Ensolyss).</li>
+<li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> on encounters where you don’t benefit from Exposed (e.g. Artsariiv).</li>
+<li>On template #2, you can activate <span class="tt" data-tt="relic-claw"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Claw</span></span> with Scepter of Thorn skill 2.</li>
+</ul>
 </div>
 </div>
 <div class="bld-note">
 <div class="note-title">Pet Notes</div>
 <div class="note-body">
-<li>You can Leave Beastmode and Swap pet to Carrion Devourer to use its Poisonous Cloud F2 then merge back to your main pet for extra dps during encounter phasing (e.g. Ensolyss)</li>
+<ul>
+<li>Leave Beastmode and swap your pet to Carrion Devourer to use its <span class="tt" data-tt="poisonous-cloud"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Poisonous Cloud</span></span> (F2), then merge back to your main pet. This gives extra DPS during encounter phasing (e.g. Ensolyss).</li>
+</ul>
 </div>
 </div>
 </div>
