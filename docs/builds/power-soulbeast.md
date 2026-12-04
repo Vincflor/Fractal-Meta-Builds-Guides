@@ -52,7 +52,6 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-def-title">Defiance Bar Damage</div>
 <table class="bld-def-table">
 <tr><th>Skill</th><th>Defiance Damage</th></tr>
-<tr><td><span class="tt" data-tt="brutal-charge"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Brutal Charge</span></span> (F2 with <span class="t-skill">Pig</span>)</td><td>300 <span class="cc">Knockdown</span><span class="plus">+</span><span class="t-skill">Leap Finisher</span></td></tr>
 <tr><td><span class="tt" data-tt="overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Overbearing Smash</span></span> (Hammer 3)</td><td>100 <span class="cc">Daze</span><span class="plus">+</span>follow-up 125 <span class="cc">Daze</span></td></tr>
 <tr><td><span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span> (Hammer 5)</td><td>200 <span class="cc">Knockdown</span></td></tr>
 <tr><td><span class="tt" data-tt="path-of-scars"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Path of Scars</span></span> (Axe 4)</td><td>150 <span class="cc">Pull</span></td></tr>
