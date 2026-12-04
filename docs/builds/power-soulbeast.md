@@ -51,10 +51,16 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-defiance">
 <div class="bld-def-title">Defiance Bar Damage</div>
 <table class="bld-def-table">
-<tr><th>Skill</th><th>Defiance Bar Damage</th></tr>
-<tr><td>Skill name</td><td>0</td></tr>
-<tr><td>Skill name</td><td>0</td></tr>
-<tr><td>Skill name</td><td>0</td></tr>
+<tr><th>Skill</th><th>Defiance Damage</th></tr>
+<tr><td><span class="tt" data-tt="brutal-charge"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Brutal Charge</span></span> (F2 with <span class="t-skill">Pig</span>)</td><td>300 <span class="cc">Knockdown</span><span class="plus">+</span><span class="t-skill">Leap Finisher</span></td></tr>
+<tr><td><span class="tt" data-tt="overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Overbearing Smash</span></span> (Hammer 3)</td><td>100 <span class="cc">Daze</span><span class="plus">+</span>follow-up 125 <span class="cc">Daze</span></td></tr>
+<tr><td><span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span> (Hammer 5)</td><td>200 <span class="cc">Knockdown</span></td></tr>
+<tr><td><span class="tt" data-tt="path-of-scars"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Path of Scars</span></span> (Axe 4)</td><td>150 <span class="cc">Pull</span></td></tr>
+<tr><td><span class="tt" data-tt="point-blank-shot"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Point-Blank Shot</span></span> (Longbow 4)</td><td>150 <span class="cc">Knockback</span></td></tr>
+<tr><td><span class="tt" data-tt="call-lightning"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit’s Call Lightning</span></span></td><td>200 <span class="cc">Daze</span></td></tr>
+<tr><td><span class="tt" data-tt="winters-bite"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Winter’s Bite</span></span> (Axe 3)</td><td>33/s <span class="cnd">Chilled</span><span class="plus">+</span>20/s <span class="cnd">Weakness</span></td></tr>
+<tr><td><span class="tt" data-tt="sword-3"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Serpent’s Strike</span></span> (Sword 3)</td><td>50/s <span class="cnd">Immobile</span></td></tr>
+<tr><td><span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span> (Hammer 3)</td><td>33/s <span class="cnd">Blinded</span></td></tr>
 </table>
 </div>
 </div>
@@ -66,7 +72,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <li><strong>Hammer</strong> is the standard weapon for most encounters. It deals very strong damage and offers optional CC and boon strip.</li>
 </ul>
 <p>Standard Hammer skills:</p>
-<div class="skill-strip" data-weapon="Hammer"></div>
+<div class="skill-strip" data-weapon="Hammer" data-unleashed="1,2,4,5"></div>
 <ul>
 <li>Need extra CC? Swap Hammer 5 to <span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span>. This is especially useful on Artsariiv and MAMA.</li>
 <li>Don’t need the CC or the <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span> proc? Swap Hammer 3 to <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
