@@ -3,6 +3,12 @@
   var API = 'https://api.guildwars2.com/v2/';
   var PROF = { 1: 'Guardian', 2: 'Warrior', 3: 'Engineer', 4: 'Ranger', 5: 'Thief',
                6: 'Elementalist', 7: 'Mesmer', 8: 'Necromancer', 9: 'Revenant' };
+  /* Banner art cropped to the artwork itself (the API files include a flat empty right side). */
+  var SPEC_ART = {
+    32: '../../assets/spec/beastmastery.png?v=2',
+    30: '../../assets/spec/skirmishing.png?v=2',
+    55: '../../assets/spec/soulbeast.png?v=2'
+  };
   var REG = {};          // tooltip data, keyed by data-bt
   var counter = 0;
 
@@ -143,16 +149,11 @@
   /* ---------- rendering ---------- */
   function render(d, data) {
     var h = '';
-    var barArt = '';
-    d.specs.forEach(function (sel) {
-      var s = lookup(data.specs, sel.id);
-      if (s && s.elite && s.background) { barArt = ' style="--bar-art: url(' + esc(s.background) + ')"'; }
-    });
     var skillImgs = d.skillIds.map(function (id) {
       var s = lookup(data.skills, id);
       return s ? img(s.icon, norm(s)) : '<span class="bld-ph"></span>';
     }).join('');
-    h += '<div class="bld-bar"' + barArt + '><div class="bld-icons">' + skillImgs + '</div><div class="bld-label">Skills</div></div>';
+    h += '<div class="bld-bar"><div class="bld-icons">' + skillImgs + '</div><div class="bld-label">Skills</div></div>';
 
     if (data.pets.length) {
       var petImgs = '';
@@ -161,7 +162,7 @@
         var p = lookup(data.pets, id);
         if (p) { petImgs += img(p.icon, { title: p.name, desc: p.description }); }
       });
-      h += '<div class="bld-bar bld-pets"' + barArt + '><div class="bld-icons">' + petImgs +
+      h += '<div class="bld-bar bld-pets"><div class="bld-icons">' + petImgs +
         '</div><div class="bld-label">Pets</div></div>';
     }
 
@@ -175,8 +176,9 @@
         else if (majorIds.indexOf(t.id) > -1) { majors.push(t); }
       });
       minors.sort(function (a, b) { return a.tier - b.tier; });
-      var style = spec.background ? ' style="--art: url(' + esc(spec.background) + ')"' : '';
-      h += '<div class="bld-line tl-' + (n + 1) + (spec.background ? ' has-art' : '') + '"' + style + '>';
+      var art = SPEC_ART[spec.id] || spec.background || '';
+      var style = art ? ' style="--art: url(' + esc(art) + ')"' : '';
+      h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
       h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
