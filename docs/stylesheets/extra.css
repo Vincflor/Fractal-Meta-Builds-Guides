@@ -3,7 +3,7 @@
    Change the number on the next line to resize the WHOLE site
    (smaller number = smaller interface and text).
    ============================================================ */
-html { font-size: 17px !important; }
+html { font-size: 17px !important; scroll-behavior: smooth; }
 
 /* ---- Background picture ---- */
 html, body { background: #0b0f14 !important; }
@@ -254,17 +254,10 @@ body::before {
   min-height: 3.818rem;
   margin-bottom: 0.6rem;
   padding: 0.6rem 1rem;
-  background: #131810;
+  background: #11151b;
   border: 1px solid var(--md-default-fg-color--lightest);
 }
-.bld-bar::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url(../assets/soulbeast-bar.png?v=1) right 4.8rem center / auto 100% no-repeat;
-  filter: brightness(0.55) saturate(1.05);
-}
+.bld-bar::before { display: none; }
 .bld-pets { min-height: 5.2rem; }
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
 .bld-icons img { width: 2.545rem; height: 2.545rem; margin: 0; background: #000; border: 2px solid #000; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
@@ -308,8 +301,8 @@ body::before {
 }
 .bld-hex {
   position: relative;
-  width: 5.5rem;
-  height: 6.4rem;
+  width: 5rem;
+  height: 5.82rem;
   margin-left: -0.55rem;
   flex-shrink: 0;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
@@ -317,7 +310,7 @@ body::before {
 }
 .bld-hex.has-art {
   background-image: var(--art);
-  background-position: 15% 62%;
+  background-position: 22% 55%;
   background-size: auto 175%;
   background-repeat: no-repeat;
 }
@@ -344,6 +337,7 @@ body::before {
   align-items: center;
   justify-content: center;
   padding: 2px;
+  margin-left: -0.2rem;
   background: linear-gradient(150deg, #eef3cf, #b9c97e);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
@@ -356,8 +350,9 @@ body::before {
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 .bld-col { display: flex; flex-direction: column; gap: 0.45rem; }
-.bld-col img { width: 1.818rem; height: 1.818rem; margin: 0; background: #000; border: 2px solid #000; opacity: 0.55; filter: grayscale(0.15); }
+.bld-col img { width: 1.818rem; height: 1.818rem; margin: 0; background: #000; border: 2px solid #000; opacity: 0.55; filter: grayscale(0.15); transition: opacity 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
 .bld-col img.sel { opacity: 1; filter: none; box-shadow: 0 0 0 2px #e9f5b5, 0 0 0.455rem rgba(233, 245, 181, 0.45); }
+.bld-col img:hover { transform: translateY(-1px); }
 
 /* ---- Build: Defiance Bar Damage table ---- */
 .bld-defiance { margin-bottom: 0.6rem; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--md-default-fg-color--lightest); }
@@ -435,3 +430,8 @@ body::before {
 .gw2-tip-title.r-Exotic { color: #ffa405; }
 .gw2-tip-title.r-Ascended { color: #fb3e8d; }
 .gw2-tip-title.r-Legendary { color: #b07aff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
