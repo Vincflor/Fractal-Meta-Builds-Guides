@@ -244,6 +244,9 @@ body::before {
   border: 1px dashed var(--md-default-fg-color--lightest);
 }
 .bld-bar {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -251,8 +254,23 @@ body::before {
   min-height: 3.818rem;
   margin-bottom: 0.6rem;
   padding: 0.6rem 1rem;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(60, 70, 30, 0.35)), #131810;
+  background: #131810;
   border: 1px solid var(--md-default-fg-color--lightest);
+}
+.bld-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--bar-art) left center / cover no-repeat;
+  filter: brightness(1.25) saturate(1.05);
+}
+.bld-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(6, 10, 6, 0.5) 0%, rgba(6, 10, 6, 0.18) 55%, rgba(6, 10, 6, 0.65) 100%);
 }
 .bld-pets { min-height: 5.2rem; }
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
@@ -285,7 +303,7 @@ body::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--art) center / cover no-repeat;
+  background: var(--art) left center / cover no-repeat;
   filter: brightness(1.5) saturate(1.15);
   -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
   mask-image: linear-gradient(90deg, #000 0%, #000 68%, transparent 100%);
@@ -298,8 +316,8 @@ body::before {
   background: linear-gradient(90deg, rgba(8, 12, 6, 0.3) 0%, rgba(8, 12, 6, 0.1) 55%, rgba(8, 12, 6, 0) 100%);
 }
 .bld-hex {
-  width: 5.6rem;
-  height: 6.5rem;
+  width: 3.765rem;
+  height: 4.353rem;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -321,8 +339,8 @@ body::before {
   gap: 0.4rem;
 }
 .bld-minor {
-  width: 1.95rem;
-  height: 2.25rem;
+  width: 1.8rem;
+  height: 2.08rem;
   flex-shrink: 0;
   display: flex;
   align-items: center;
