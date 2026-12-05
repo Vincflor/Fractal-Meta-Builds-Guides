@@ -1,0 +1,376 @@
+(function () {
+  'use strict';
+  var DATA = window.TIP_DATA || {};
+  var LANG = /-es(\/|$)/.test(location.pathname) ? 'es' : 'en';
+  var API = 'https://api.guildwars2.com/v2/';
+  var WIKI = 'https://wiki.guildwars2.com/api.php';
+  var cache = {}, nameCache = {}, idxPromise = null;
+  var current = null, lastX = 0, lastY = 0;
+
+  var tip = document.createElement('div');
+  tip.className = 'gw2-tip';
+  tip.style.display = 'none';
+  document.body.appendChild(tip);
+
+  /* ---------- helpers ---------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function clean(s) {
+    s = String(s == null ? '' : s).replace(/<\/?c(=[^>]*)?>/gi, '').replace(/<br\s*\/?>/gi, '\n');
+    return esc(s).replace(/\n/g, '<br>');
+  }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+
+  function getJSON(path) {
+    return fetch(API + path).then(function (r) {
+      if (!r.ok) { throw new Error(path + ' ' + r.status); }
+      return r.json();
+    });
+  }
+  function fetchOne(kind, id) {
+    var k = kind + ':' + id + ':' + LANG;
+    if (!cache[k]) { cache[k] = getJSON(kind + '/' + id + '?lang=' + LANG); }
+    return cache[k];
+  }
+
+  /* ---------- turning game data into tooltip content ---------- */
+  function factText(f) {
+    var t = f.text || '';
+    switch (f.type) {
+      case 'Range': return 'Range: ' + f.value;
+      case 'Recharge': return 'Recharge: ' + f.value + 's';
+      case 'Time':
+      case 'Duration': return t + ': ' + f.duration + 's';
+      case 'Number': return t + ': ' + f.value;
+      case 'Distance':
+      case 'Radius': return t + ': ' + f.distance;
+      case 'Percent': return t + ': ' + f.percent + '%';
+      case 'Damage': return t + ': ' + f.hit_count + '\u00d7';
+      case 'AttributeAdjust': return t + ': ' + f.value;
+      case 'ComboField': return 'Combo Field: ' + f.field_type;
+      case 'ComboFinisher': return 'Combo Finisher: ' + f.finisher_type;
+      case 'Buff':
+      case 'PrefixedBuff':
+        return (f.apply_count > 1 ? f.apply_count + 'x ' : '') + (f.status || t) +
+          (f.duration ? ' (' + f.duration + 's)' : '') + (f.description ? ': ' + f.description : '');
+      default: return t || f.type;
+    }
+  }
+  function fromSkill(o) {
+    var recharge = null, facts = [];
+    (o.facts || []).forEach(function (f) {
+      if (f.type === 'Recharge' && recharge === null) { recharge = f.value; return; }
+      facts.push({ icon: f.icon, text: factText(f) });
+    });
+    return { title: o.name, desc: o.description, recharge: recharge, facts: facts, icon: o.icon };
+  }
+  function fromItem(o) {
+    var d = o.details || {}, facts = [];
+    (d.bonuses || []).forEach(function (b, i) { facts.push({ text: '(' + (i + 1) + ') ' + b }); });
+    var u = d.infix_upgrade;
+    if (u) {
+      (u.attributes || []).forEach(function (a) { facts.push({ text: '+' + a.modifier + ' ' + a.attribute }); });
+      if (u.buff && u.buff.description) { facts.push({ text: u.buff.description }); }
+    }
+    if (d.description) { facts.push({ text: d.description }); }
+    return { title: o.name, desc: o.description, rarity: o.rarity, meta: o.rarity, facts: facts, icon: o.icon };
+  }
+  function fromManual(m) {
+    return {
+      title: m.title, desc: m.desc, recharge: m.recharge, rarity: m.rarity, meta: m.meta, icon: m.icon,
+      facts: (m.facts || []).map(function (f) { return typeof f === 'string' ? { text: f } : f; })
+    };
+  }
+  function hasData(def) {
+    return !!(def && (def.manual || def.item || def.skill || def.trait || def.id));
+  }
+  function load(def) {
+    if (def.manual) { return Promise.resolve(fromManual(def.manual)); }
+    if (def.item) { return fetchOne('items', def.item).then(fromItem); }
+    if (def.skill) { return fetchOne('skills', def.skill).then(fromSkill); }
+    if (def.trait) { return fetchOne('traits', def.trait).then(fromSkill); }
+    return fetchOne('skills', def.id).catch(function () { return fetchOne('traits', def.id); }).then(fromSkill);
+  }
+
+  /* ---------- finding things by name (no IDs needed) ---------- */
+  function batches(ids, n) {
+    var out = [];
+    for (var i = 0; i < ids.length; i += n) { out.push(ids.slice(i, i + n)); }
+    return out;
+  }
+  function allOf(kind, ids) {
+    return Promise.all(batches(ids, 200).map(function (b) {
+      return getJSON(kind + '?ids=' + b.join(','));
+    })).then(function (parts) { return [].concat.apply([], parts); });
+  }
+  function rangerIndex() {
+    if (idxPromise) { return idxPromise; }
+    try {
+      var saved = JSON.parse(localStorage.getItem('gw2-ranger-index-v2') || 'null');
+      if (saved && Date.now() - saved.t < 7 * 86400000) {
+        idxPromise = Promise.resolve(saved.m);
+        return idxPromise;
+      }
+    } catch (e) { /* ignore */ }
+    idxPromise = Promise.all([getJSON('professions/Ranger'), getJSON('specializations?ids=all'),
+      getJSON('pets?ids=all').catch(function () { return []; })])
+      .then(function (r) {
+        var skillIds = (r[0].skills || []).map(function (s) { return s.id; });
+        var w = r[0].weapons || {};
+        Object.keys(w).forEach(function (k) {
+          (w[k].skills || []).forEach(function (s) { skillIds.push(s.id); });
+        });
+        r[2].forEach(function (p) {
+          (p.skills || []).forEach(function (s) { skillIds.push(typeof s === 'object' ? s.id : s); });
+        });
+        var traitIds = [];
+        r[1].forEach(function (s) {
+          if (s.profession === 'Ranger') { traitIds = traitIds.concat(s.minor_traits || [], s.major_traits || []); }
+        });
+        return Promise.all([allOf('skills', skillIds), allOf('traits', traitIds)]);
+      }).then(function (r) {
+        var m = {};
+        function add(list, kind) {
+          list.forEach(function (o) {
+            var k = norm(o.name);
+            if (k && (!m[k] || (!m[k][2] && o.description))) { m[k] = [kind, o.id, !!o.description]; }
+          });
+        }
+        add(r[1], 'traits');
+        add(r[0], 'skills');
+        try { localStorage.setItem('gw2-ranger-index-v2', JSON.stringify({ t: Date.now(), m: m })); } catch (e) { /* ignore */ }
+        return m;
+      });
+    idxPromise.catch(function () { idxPromise = null; });
+    return idxPromise;
+  }
+
+  function wikiId(title) {
+    var url = WIKI + '?action=query&prop=revisions&rvprop=content&rvslots=main&rvsection=0' +
+      '&redirects=1&format=json&formatversion=2&origin=*&titles=' + encodeURIComponent(title);
+    return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      var p = j.query && j.query.pages && j.query.pages[0];
+      if (!p || p.missing) { return null; }
+      var rev = p.revisions && p.revisions[0];
+      var c = (rev && rev.slots && rev.slots.main && rev.slots.main.content) || '';
+      var id = /\|\s*id\s*=\s*(\d+)/i.exec(c);
+      if (!id) { return null; }
+      var kind = /\{\{\s*skill infobox/i.test(c) ? 'skills' : /\{\{\s*trait infobox/i.test(c) ? 'traits' : 'items';
+      return { kind: kind, id: parseInt(id[1], 10) };
+    });
+  }
+  function wikiLookup(name) {
+    var plain = name.replace(/^[\"\u201c\u201d']+|[\"\u201c\u201d']+$/g, '');
+    var tries = [name.replace(/[\u201c\u201d]/g, '"').replace(/\u2019/g, "'")];
+    if (plain !== tries[0]) { tries.push(plain.replace(/\u2019/g, "'")); }
+    return tries.reduce(function (p, t) {
+      return p.then(function (found) { return found || wikiId(t).catch(function () { return null; }); });
+    }, Promise.resolve(null)).then(function (hit) {
+      if (!hit) { return null; }
+      return fetchOne(hit.kind, hit.id).then(hit.kind === 'items' ? fromItem : fromSkill);
+    });
+  }
+  function findByName(name) {
+    var k = norm(name);
+    if (!nameCache[k]) {
+      nameCache[k] = rangerIndex().then(function (idx) {
+        var hit = idx[k];
+        if (hit) { return fetchOne(hit[0], hit[1]).then(fromSkill); }
+        return wikiLookup(name);
+      }).catch(function () { return wikiLookup(name); }).catch(function () { return null; });
+    }
+    return nameCache[k];
+  }
+
+  /* ---------- reading the page ---------- */
+  function hasClass(el, c) { return (' ' + (el.className || '') + ' ').indexOf(' ' + c + ' ') > -1; }
+  function nameOf(el) {
+    var n = '';
+    if (hasClass(el, 'gear-sub')) { n = el.textContent; }
+    else if (hasClass(el, 'gear-item')) {
+      var g = el.querySelector('.gear-name');
+      if (g) { n = (g.firstChild && g.firstChild.nodeType === 3) ? g.firstChild.nodeValue : g.textContent; }
+    } else {
+      var s = el.querySelector('.t-skill, .t-boon, .t-item, .t-sigil');
+      n = (s || el).textContent || el.getAttribute('alt') || '';
+    }
+    return String(n || '').replace(/\s+/g, ' ').trim();
+  }
+  function isGeneric(key) {
+    return /^(b|d)-/.test(key) || /^(hammer|axe-main|axe-off|sword|warhorn|longbow|staff)$/.test(key);
+  }
+  function fromDom(el) {
+    var g = el.querySelector('.gear-name');
+    var title = g ? g.textContent.replace(/\s+/g, ' ').trim() : '';
+    var facts = [], inf = 0, infName = '';
+    var subs = el.querySelectorAll('.gear-sub');
+    for (var i = 0; i < subs.length; i++) {
+      var s = subs[i], txt = s.textContent.replace(/\s+/g, ' ').trim();
+      if (s.getAttribute('data-tt') === 'infusion-mighty') { inf++; infName = txt; continue; }
+      var im = s.querySelector('img');
+      facts.push({ icon: im ? im.getAttribute('src') : '', text: txt });
+    }
+    if (inf) { facts.push({ text: 'Infusions: ' + inf + ' \u00d7 ' + infName }); }
+    return { title: title, facts: facts };
+  }
+  function resolve(el) {
+    var direct = /^(skills|traits|items):(\d+)$/.exec(el.getAttribute('data-tt-id') || '');
+    if (direct) {
+      return fetchOne(direct[1], direct[2]).then(direct[1] === 'items' ? fromItem : fromSkill);
+    }
+    var key = el.getAttribute('data-tt');
+    if (hasData(DATA[key])) { return load(DATA[key]); }
+    if (isGeneric(key)) { return Promise.resolve(fromDom(el)); }
+    var name = nameOf(el);
+    if (!name) { return Promise.resolve(null); }
+    return findByName(name).then(function (e) { return e || { title: name }; });
+  }
+
+  /* ---------- showing it ---------- */
+  function render(e) {
+    var h = '<div class="gw2-tip-head"><span class="gw2-tip-title' +
+      (e.rarity ? ' r-' + esc(e.rarity) : '') + '">' + esc(e.title) + '</span>';
+    if (e.recharge !== null && e.recharge !== undefined) {
+      h += '<span class="gw2-tip-rech">' + esc(e.recharge) + '</span>';
+    }
+    h += '</div>';
+    if (e.meta) { h += '<div class="gw2-tip-meta">' + esc(e.meta) + '</div>'; }
+    if (e.desc) { h += '<div class="gw2-tip-desc">' + clean(e.desc) + '</div>'; }
+    if (e.facts && e.facts.length) {
+      h += '<ul class="gw2-tip-facts">';
+      e.facts.forEach(function (f) {
+        h += '<li>' + (f.icon ? '<img src="' + esc(f.icon) + '" alt="">' : '') +
+          '<span>' + clean(f.text) + '</span></li>';
+      });
+      h += '</ul>';
+    }
+    return h;
+  }
+  function place() {
+    if (tip.style.display === 'none') { return; }
+    var pad = 16, w = tip.offsetWidth, h = tip.offsetHeight;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = lastX + pad, top = lastY + pad;
+    if (left + w > vw - 8) { left = lastX - w - pad; }
+    if (left < 8) { left = 8; }
+    if (top + h > vh - 8) { top = lastY - h - pad; }
+    if (top < 8) { top = 8; }
+    tip.style.left = (left + window.pageXOffset) + 'px';
+    tip.style.top = (top + window.pageYOffset) + 'px';
+  }
+  function hide() { current = null; tip.style.display = 'none'; }
+  function find(node) {
+    while (node && node !== document) {
+      if (node.getAttribute && node.getAttribute('data-tt')) { return node; }
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function show(el, ev) {
+    current = el;
+    lastX = ev.clientX; lastY = ev.clientY;
+    tip.innerHTML = '<div class="gw2-tip-desc">Loading\u2026</div>';
+    tip.style.display = 'block';
+    place();
+    resolve(el).then(function (e) {
+      if (current !== el) { return; }
+      if (!e) { hide(); return; }
+      tip.innerHTML = render(e);
+      place();
+    }).catch(function () {
+      if (current !== el) { return; }
+      tip.innerHTML = '<div class="gw2-tip-desc">Could not load this tooltip.</div>';
+      place();
+    });
+  }
+
+  /* ---------- pictures: fill in missing icons, weapon skill rows ---------- */
+  function fixIcon(img) {
+    if (img.getAttribute('data-auto-tried')) { return; }
+    img.setAttribute('data-auto-tried', '1');
+    var el = find(img);
+    if (!el) { return; }
+    resolve(el).then(function (e) { if (e && e.icon) { img.src = e.icon; } }).catch(function () { /* ignore */ });
+  }
+  function scanIcons() {
+    var imgs = document.querySelectorAll('img');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      var broken = im.complete && im.naturalWidth === 0 && im.getAttribute('src');
+      if (hasClass(im, 'auto-icon') || broken) { fixIcon(im); }
+    }
+  }
+  function stripImg(icon, alt, id) {
+    return '<img src="' + esc(icon) + '" alt="' + esc(alt) + '" data-tt="strip"' +
+      (id ? ' data-tt-id="skills:' + id + '"' : '') + '>';
+  }
+  function fillStrips() {
+    var strips = document.querySelectorAll('.skill-strip[data-weapon], .skill-strip[data-skills]');
+    if (!strips.length) { return; }
+    Array.prototype.forEach.call(strips, function (strip) {
+      var names = strip.getAttribute('data-skills');
+      if (names) {
+        var list = names.split('|').map(function (n) { return n.trim(); });
+        Promise.all(list.map(findByName)).then(function (entries) {
+          strip.innerHTML = entries.map(function (e, i) {
+            return e && e.icon ? stripImg(e.icon, list[i], 0) : '';
+          }).join('');
+        });
+        return;
+      }
+      getJSON('professions/Ranger').then(function (p) {
+        var w = (p.weapons || {})[strip.getAttribute('data-weapon')];
+        if (!w) { return; }
+        var want = (strip.getAttribute('data-unleashed') || '').split(',').map(function (x) { return parseInt(x, 10); });
+        var bySlot = {}, all = [];
+        (w.skills || []).forEach(function (s) {
+          var m = /^Weapon_([1-5])$/.exec(s.slot || '');
+          if (m) { (bySlot[m[1]] = bySlot[m[1]] || []).push(s.id); all.push(s.id); }
+        });
+        if (!all.length) { return; }
+        return allOf('skills', all).then(function (skills) {
+          var byId = {};
+          skills.forEach(function (o) { byId[o.id] = o; });
+          var h = '';
+          for (var n = 1; n <= 5; n++) {
+            var c = (bySlot[n] || []).map(function (id) { return byId[id]; }).filter(Boolean);
+            if (!c.length) { continue; }
+            var unl = c.filter(function (o) { return /^unleashed\b/i.test(o.name); });
+            var std = c.filter(function (o) { return !/^unleashed\b/i.test(o.name); });
+            var pool = want.indexOf(n) > -1 ? (unl.length ? unl : c) : (std.length ? std : c);
+            h += stripImg(pool[0].icon, pool[0].name, pool[0].id);
+          }
+          strip.innerHTML = h;
+        });
+      }).catch(function () { /* ignore */ });
+    });
+  }
+  document.addEventListener('error', function (ev) {
+    var t = ev.target;
+    if (t && t.tagName === 'IMG') { fixIcon(t); }
+  }, true);
+  fillStrips();
+  scanIcons();
+  window.addEventListener('load', scanIcons);
+
+  document.addEventListener('mouseover', function (ev) {
+    var el = find(ev.target);
+    if (el && el !== current) { show(el, ev); }
+  });
+  document.addEventListener('mousemove', function (ev) {
+    if (current) { lastX = ev.clientX; lastY = ev.clientY; place(); }
+  });
+  document.addEventListener('mouseout', function (ev) {
+    if (!current) { return; }
+    var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
+    if (next !== current) { hide(); }
+  });
+  document.addEventListener('click', function (ev) {
+    if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) { return; }
+    var el = find(ev.target);
+    if (!el || el === current) { hide(); return; }
+    show(el, ev);
+  });
+})();
