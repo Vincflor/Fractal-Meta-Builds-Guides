@@ -262,7 +262,8 @@ body::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url(../assets/soulbeast-badge.png?v=2) right 4.8rem center / auto 86% no-repeat;
+  background: url(../assets/soulbeast-bar.png?v=1) right 4.8rem center / auto 100% no-repeat;
+  filter: brightness(0.55) saturate(1.05);
 }
 .bld-pets { min-height: 5.2rem; }
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
@@ -307,16 +308,17 @@ body::before {
 }
 .bld-hex {
   position: relative;
-  width: 6.05rem;
-  height: 7rem;
+  width: 5.5rem;
+  height: 6.4rem;
+  margin-left: -0.55rem;
   flex-shrink: 0;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   background-color: #0b0d08;
 }
 .bld-hex.has-art {
   background-image: var(--art);
-  background-position: 6% 100%;
-  background-size: auto 132%;
+  background-position: 15% 62%;
+  background-size: auto 175%;
   background-repeat: no-repeat;
 }
 .bld-hex img {
