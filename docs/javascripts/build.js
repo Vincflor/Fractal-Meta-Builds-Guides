@@ -177,6 +177,7 @@
       });
       minors.sort(function (a, b) { return a.tier - b.tier; });
       var art = SPEC_ART[spec.id] || spec.background || '';
+      if (art && art.indexOf('://') < 0) { art = new URL(art, location.href).href; }
       var style = art ? ' style="--art: url(' + esc(art) + ')"' : '';
       h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
       h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
