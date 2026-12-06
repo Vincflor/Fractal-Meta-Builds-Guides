@@ -278,6 +278,7 @@ body::before {
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
 .bld-icons img { width: 2.545rem; height: 2.545rem; margin: 0; background: #000; border: 2px solid #000; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .bld-icons img:hover { filter: brightness(1.15); }
+.bld-pets .bld-icons img { width: 4rem; height: 4rem; }
 .bld-ph { width: 2.545rem; height: 2.545rem; border: 2px solid #000; background: rgba(255, 255, 255, 0.06); }
 .bld-label { font-size: 1.4rem; font-weight: 300; color: #fff; }
 .bld-swap { margin: 0 0.35rem; font-size: 1.4rem; color: var(--md-default-fg-color--light); }
@@ -427,7 +428,7 @@ body::before {
   border: 3px solid #000;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
-.note-body ul.note-spaced li { margin-bottom: 2.4rem; }
+.note-body ul.note-sub { margin: 0.1rem 0 0.4rem; padding-left: 3.4rem; }
 
 /* ---- Hover tooltips ---- */
 .gw2-tip {
