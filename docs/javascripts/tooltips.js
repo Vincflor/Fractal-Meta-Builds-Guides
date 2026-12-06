@@ -330,6 +330,7 @@
         var w = (p.weapons || {})[weapon];
         if (!w) { return; }
         var want = (strip.getAttribute('data-unleashed') || '').split(',').map(function (x) { return parseInt(x, 10); });
+        var dim = (strip.getAttribute('data-dim') || '').split(',').map(function (x) { return parseInt(x, 10); });
         var unlIds = UNLEASHED_IDS[weapon] || {};
         var bySlot = {}, all = [];
         (w.skills || []).forEach(function (s) {
@@ -354,7 +355,7 @@
               var pool = want.indexOf(n) > -1 ? (unl.length ? unl : c) : (std.length ? std : c);
               chosen = pool[0];
             }
-            h += stripImg(chosen.icon, chosen.name, chosen.id);
+            h += stripImg(chosen.icon, chosen.name, chosen.id, dim.indexOf(n) > -1 ? 'dim' : '');
           }
           strip.innerHTML = h;
         });

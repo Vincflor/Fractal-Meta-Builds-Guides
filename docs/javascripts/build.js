@@ -187,7 +187,7 @@
         REG[bk] = { title: spec.name };
         var pos = SPEC_ART_POS[spec.id];
         h += '<div class="bld-hex has-art" data-bt="' + bk + '"' +
-          (pos ? ' style="background-position: ' + pos + '"' : '') + '></div>';
+          (pos ? ' style="--art-pos: ' + pos + '"' : '') + '></div>';
       } else {
         h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
       }
