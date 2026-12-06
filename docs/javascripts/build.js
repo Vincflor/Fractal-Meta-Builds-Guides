@@ -10,7 +10,7 @@
     55: '../../assets/spec/soulbeast.png?v=2'
   };
   /* Per-spec fine-tune: where the art sits inside the big hex badge. */
-  var SPEC_ART_POS = { 55: '7% 75%' };
+  var SPEC_ART_POS = { 55: '7% 85%' };
   var REG = {};          // tooltip data, keyed by data-bt
   var counter = 0;
 

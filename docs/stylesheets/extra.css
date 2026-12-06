@@ -272,14 +272,14 @@ body::before {
   min-height: 3.818rem;
   margin-bottom: 0.6rem;
   padding: 0.6rem 1rem;
-  background: #11151b;
+  background: #000;
   border: 1px solid var(--md-default-fg-color--lightest);
 }
 .bld-pets { min-height: 5.2rem; }
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
 .bld-icons img { width: 2.545rem; height: 2.545rem; margin: 0; background: #000; border: 2px solid #000; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .bld-icons img:hover { filter: brightness(1.15); }
-.bld-pets .bld-icons img { width: 4rem; height: 4rem; box-shadow: none; }
+.bld-pets .bld-icons img { width: 4rem; height: 4rem; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22); }
 .bld-ph { width: 2.545rem; height: 2.545rem; border: 2px solid #000; background: rgba(255, 255, 255, 0.06); }
 .bld-label { font-size: 1.4rem; font-weight: 300; color: #fff; }
 .bld-swap { margin: 0 0.35rem; font-size: 1.4rem; color: var(--md-default-fg-color--light); }
@@ -356,7 +356,7 @@ body::before {
   align-items: center;
   justify-content: center;
   padding: 2px;
-  margin-left: -0.35rem;
+  margin-left: -0.6rem;
   background: linear-gradient(150deg, #eef3cf, #b9c97e);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
@@ -407,6 +407,8 @@ body::before {
 .bld-note .note-body li { margin-bottom: 0.55rem; }
 .bld-note .note-body p { margin: 0.5rem 0; }
 .bld-note .note-body strong { color: #fff; }
+.skill-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-left: 1.2rem; }
+.skill-line .skill-strip { margin: 0.4rem 0; }
 .skill-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
 .skill-strip img {
   width: 2.545rem;
@@ -417,6 +419,8 @@ body::before {
   border: 3px solid #000;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
+.skill-strip img.unl { box-shadow: 0 0 0 2px #8dc63f, 0 0 0.45rem rgba(141, 198, 63, 0.5); }
+.note-body ul.note-spaced li { margin-bottom: 1rem; }
 
 /* ---- Hover tooltips ---- */
 .gw2-tip {

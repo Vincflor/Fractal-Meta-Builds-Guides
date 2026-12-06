@@ -302,9 +302,10 @@
       if (hasClass(im, 'auto-icon') || broken) { fixIcon(im); }
     }
   }
-  function stripImg(icon, alt, id) {
+  function stripImg(icon, alt, id, cls) {
     return '<img src="' + esc(icon) + '" alt="' + esc(alt) + '" data-tt="strip"' +
-      (id ? ' data-tt-id="skills:' + id + '"' : '') + '>';
+      (id ? ' data-tt-id="skills:' + id + '"' : '') +
+      (cls ? ' class="' + cls + '"' : '') + '>';
   }
   function fillStrips() {
     var strips = document.querySelectorAll('.skill-strip[data-weapon], .skill-strip[data-skills]');
@@ -340,7 +341,7 @@
             var unl = c.filter(function (o) { return /^unleashed\b/i.test(o.name); });
             var std = c.filter(function (o) { return !/^unleashed\b/i.test(o.name); });
             var pool = want.indexOf(n) > -1 ? (unl.length ? unl : c) : (std.length ? std : c);
-            h += stripImg(pool[0].icon, pool[0].name, pool[0].id);
+            h += stripImg(pool[0].icon, pool[0].name, pool[0].id, want.indexOf(n) > -1 ? 'unl' : '');
           }
           strip.innerHTML = h;
         });
