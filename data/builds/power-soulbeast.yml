@@ -133,10 +133,10 @@ gear:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
             text: Mighty +9 Infusion
-        - name: Relic of Firework
+        - name: Relic of the Dragonhunter
           slot: Relic
-          icon: icons/gear/relic-firework.png
-          tt: relic-firework
+          icon: icons/gear/relic-dragonhunter.png
+          tt: relic-dragonhunter
           subs: []
     - blocks:
       - heading: Primary Weapon Set

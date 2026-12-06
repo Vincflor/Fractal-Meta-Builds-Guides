@@ -67,6 +67,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-note">
 <div class="note-title">Weapon Notes</div>
 <div class="note-body">
+<div class="note-label">Weapon Set 1</div>
 <ul>
 <li><strong>Hammer</strong> is the standard weapon for most encounters. It deals very strong damage and offers optional CC and boon strip.</li>
 </ul>
@@ -77,12 +78,15 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </ul>
 <ul>
 <li><strong>Longbow</strong> is used when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase, and you have enough time to swap back to Longbow and reset your burst outside of active phases. If you are stuck on Longbow when you need damage, there is probably a better option.</li>
+</ul>
+<div class="note-label">Weapon Set 2</div>
+<ul>
 <li><strong>Sword/Axe</strong> is an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary 120 Power bonus from <span class="tt" data-tt="strider-strength"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Serpent’s Strike</span></span>. In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
 </ul>
 </div>
 </div>
 <div class="bld-note">
-<div class="note-title">Skills Notes</div>
+<div class="note-title">Additional Skill Options</div>
 <div class="note-body">
 <ul>
 <li>Replace <span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> with <span class="tt" data-tt="signet-of-the-wild"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Signet of the Wild</span></span> if the encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
@@ -91,12 +95,11 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </div>
 <div class="bld-note">
-<div class="note-title">Gear Notes</div>
+<div class="note-title">Additional Gear Options</div>
 <div class="note-body">
 <ul>
-<li>Use <span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Dragonhunter</span></span> when phases are short, or when you get Exposed at the start and can cast <span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> at the start of every phase (e.g. Skorvald, Artsariiv, Siax, Ensolyss).</li>
+<li>Use <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Firework</span></span> if the encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
 <li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> on encounters where you don’t benefit from Exposed (e.g. Artsariiv).</li>
-<li>On template #2, you can activate <span class="tt" data-tt="relic-claw"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Claw</span></span> with Scepter of Thorn skill 2.</li>
 </ul>
 </div>
 </div>

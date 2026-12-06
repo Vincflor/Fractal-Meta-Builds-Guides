@@ -408,7 +408,7 @@ body::before {
 .bld-def-table .plus { margin: 0 0.25rem; color: var(--md-default-fg-color--light); }
 
 /* ---- Build: notes ---- */
-.bld-note { margin-bottom: 0.6rem; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--md-default-fg-color--lightest); }
+.bld-note { margin-bottom: 0.6rem; }
 .bld-note .note-title { padding: 1rem 1.3rem 0.3rem; font-size: 1.05rem; font-weight: 600; }
 .bld-note .note-body { display: block; padding: 0.3rem 1.3rem 1.1rem; font-size: 0.95rem; line-height: 1.65; }
 .bld-note .note-body > li { display: list-item; list-style: disc outside; margin: 0.55rem 0 0.55rem 1.2rem; }
@@ -416,6 +416,7 @@ body::before {
 .bld-note .note-body li { margin-bottom: 0.55rem; }
 .bld-note .note-body p { margin: 0.5rem 0; }
 .bld-note .note-body strong { color: #fff; }
+.bld-note .note-label { margin: 0.8rem 0 0.2rem; font-size: 0.85rem; font-weight: 700; color: #e9f5b5; }
 .bld-note .note-body p.skill-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0.5rem 1.2rem; }
 .skill-line .skill-strip { margin: 0.4rem 0; }
 .skill-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
