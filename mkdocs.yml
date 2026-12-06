@@ -25,4 +25,5 @@ nav:
   - Home: index.md
   - Builds:
     - Power Soulbeast: builds/power-soulbeast.md
-    - Power Soulbeast (ES): builds/power-soulbeast-es.md
+not_in_nav: |
+  /builds/power-soulbeast-es.md

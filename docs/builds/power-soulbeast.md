@@ -48,6 +48,14 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-layout">
 <div class="bld-left">
 <div class="bld-auto" data-build="[&DQQgPx45Nzp5AHkApQGlAbYAtQC1AKwBLhYuFi8GLwYAAAAAAAAAAAAAAAACMwAFAANn9wAAm/YAAOj2AAA=]">Loading build…</div>
+<div class="bld-note">
+<div class="note-title">Situational Trait Options</div>
+<div class="note-body">
+<ul>
+<li><span class="tt" data-tt="predators-cunning"><img class="trait-big auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Predator’s Cunning</span></span> can be taken instead of <span class="tt" data-tt="essence-of-speed"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Essence of Speed</span></span> if boons are not a problem and you are playing Sword for a very slight DPS increase.</li>
+</ul>
+</div>
+</div>
 <div class="bld-defiance">
 <div class="bld-def-title">Defiance Bar Damage</div>
 <table class="bld-def-table">
@@ -65,7 +73,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 <div class="bld-notes">
 <div class="bld-note">
-<div class="note-title">Weapon Notes</div>
+<div class="note-title">Situational Weapons</div>
 <div class="note-body">
 <div class="note-label">Weapon Set 1</div>
 <ul>

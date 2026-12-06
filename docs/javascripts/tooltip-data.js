@@ -37,6 +37,8 @@ window.TIP_DATA = {
   'rune-fireworks': { item: 0 },
 
   // ---- Notes ----
+  'predators-cunning': { id: 2161 },
+  'scepter-of-thorn': { item: 49943 },
   'relic-dragonhunter': { item: 100090 },
   'sigil-severance': { item: 84505 },
   'call-lightning': { skill: 12598 },

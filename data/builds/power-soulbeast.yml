@@ -1,4 +1,6 @@
 gear:
+  note: |
+    <div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span><div class="gear-info-text"><label for="gt2" class="gear-jump">Template #2</label> requires you to have <span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span> (the Toy).</div></div>
   tabs:
   - num: '#1'
     label: Main
@@ -368,7 +370,7 @@ gear:
           tt: warhorn
           subs:
           - tt: sigil-celerity-major
-            icon: icons/gear/sigil-celerity.png
+            icon: icons/gear/sigil-celerity-major.png
             text: Major Sigil of Celerity
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png

@@ -70,7 +70,7 @@ def _column_html(col, prefix):
     return ''.join(out)
 
 
-def render_gear(tabs, prefix):
+def render_gear(tabs, prefix, note=''):
     """Render the full gear-tabs block. No newlines: keeps Markdown parsing safe."""
     out = ['<div class="gear-tabs">']
     for i, tab in enumerate(tabs, 1):
@@ -84,6 +84,8 @@ def render_gear(tabs, prefix):
         out.append('<label for="gt%d">%s%s</label>' % (i, num, label))
     out.append('<label for="show-inf" class="inf-toggle">Show Infusions</label>')
     out.append('</div>')
+    if note:
+        out.append(note.replace('\n', ' '))
     for i, tab in enumerate(tabs, 1):
         out.append('<div class="gear-panel" id="gp%d"><div class="gear-grid">' % i)
         for col in tab.get('columns') or []:
@@ -116,8 +118,10 @@ def on_page_markdown(markdown, page, config, files):
     def replace(match):
         name = match.group(1)
         data = _load(config, name)
-        tabs = (data.get('gear') or {}).get('tabs') or []
+        gear = data.get('gear') or {}
+        tabs = gear.get('tabs') or []
+        note = gear.get('note') or ''
         prefix = _prefix_for(page.file.src_path)
-        return render_gear(tabs, prefix)
+        return render_gear(tabs, prefix, note)
 
     return MARKER.sub(replace, markdown)
