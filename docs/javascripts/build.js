@@ -9,6 +9,8 @@
     30: '../../assets/spec/skirmishing.png?v=2',
     55: '../../assets/spec/soulbeast.png?v=2'
   };
+  /* Per-spec fine-tune: where the art sits inside the big hex badge. */
+  var SPEC_ART_POS = { 55: '7% 75%' };
   var REG = {};          // tooltip data, keyed by data-bt
   var counter = 0;
 
@@ -183,7 +185,9 @@
       if (art) {
         var bk = 'b' + (++counter);
         REG[bk] = { title: spec.name };
-        h += '<div class="bld-hex has-art" data-bt="' + bk + '"></div>';
+        var pos = SPEC_ART_POS[spec.id];
+        h += '<div class="bld-hex has-art" data-bt="' + bk + '"' +
+          (pos ? ' style="background-position: ' + pos + '"' : '') + '></div>';
       } else {
         h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
       }

@@ -5,6 +5,24 @@
    ============================================================ */
 html { font-size: 17px !important; scroll-behavior: smooth; }
 
+/* ---- Smooth feel ---- */
+body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.md-typeset a, .md-nav__link, .md-tabs__link, .md-button, .md-header__button {
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+.bld-minor, .bld-hex, .bld-icons img {
+  transition: opacity 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+@keyframes bld-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.bld-bar, .bld-line { animation: bld-rise 0.3s ease-out both; }
+.bld-pets { animation-delay: 0.05s; }
+.bld-line.tl-1 { animation-delay: 0.1s; }
+.bld-line.tl-2 { animation-delay: 0.16s; }
+.bld-line.tl-3 { animation-delay: 0.22s; }
+
 /* ---- Background picture ---- */
 html, body { background: #0b0f14 !important; }
 body::before {
@@ -257,10 +275,10 @@ body::before {
   background: #11151b;
   border: 1px solid var(--md-default-fg-color--lightest);
 }
-.bld-bar::before { display: none; }
 .bld-pets { min-height: 5.2rem; }
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
 .bld-icons img { width: 2.545rem; height: 2.545rem; margin: 0; background: #000; border: 2px solid #000; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.bld-icons img:hover { filter: brightness(1.15); }
 .bld-pets .bld-icons img { width: 4rem; height: 4rem; box-shadow: none; }
 .bld-ph { width: 2.545rem; height: 2.545rem; border: 2px solid #000; background: rgba(255, 255, 255, 0.06); }
 .bld-label { font-size: 1.4rem; font-weight: 300; color: #fff; }
@@ -311,7 +329,7 @@ body::before {
 }
 .bld-hex.has-art {
   background-image: var(--art);
-  background-position: 30% 48%;
+  background-position: 15% 62%;
   background-size: auto 175%;
   background-repeat: no-repeat;
 }
@@ -352,8 +370,8 @@ body::before {
 }
 .bld-col { display: flex; flex-direction: column; gap: 0.45rem; }
 .bld-col img { width: 1.818rem; height: 1.818rem; margin: 0; background: #000; border: 2px solid #000; opacity: 0.55; filter: grayscale(0.15); transition: opacity 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
+.bld-col img:hover { opacity: 1; filter: none; transform: translateY(-1px); }
 .bld-col img.sel { opacity: 1; filter: none; box-shadow: 0 0 0 1px #e9f5b5, 0 0 0.25rem rgba(233, 245, 181, 0.35); }
-.bld-col img:hover { transform: translateY(-1px); }
 
 /* ---- Build: Defiance Bar Damage table ---- */
 .bld-defiance { margin-bottom: 0.6rem; background: rgba(0, 0, 0, 0.25); border: 1px solid var(--md-default-fg-color--lightest); }
@@ -434,5 +452,11 @@ body::before {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+  }
 }
