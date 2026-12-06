@@ -407,7 +407,7 @@ body::before {
 .bld-note .note-body li { margin-bottom: 0.55rem; }
 .bld-note .note-body p { margin: 0.5rem 0; }
 .bld-note .note-body strong { color: #fff; }
-.skill-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-left: 1.2rem; }
+.bld-note .note-body p.skill-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin: 0.5rem 0 0.5rem 1.2rem; }
 .skill-line .skill-strip { margin: 0.4rem 0; }
 .skill-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
 .skill-strip img {
