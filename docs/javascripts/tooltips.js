@@ -4,6 +4,10 @@
   var LANG = /-es(\/|$)/.test(location.pathname) ? 'es' : 'en';
   var API = 'https://api.guildwars2.com/v2/';
   var WIKI = 'https://wiki.guildwars2.com/api.php';
+  /* Unleashed variants that are separate skills and not listed in the weapon's skill list. */
+  var UNLEASHED_IDS = {
+    Hammer: { 1: 63438, 2: 63335, 3: 63197, 4: 63131, 5: 63208 }
+  };
   var cache = {}, nameCache = {}, idxPromise = null;
   var current = null, lastX = 0, lastY = 0;
 
@@ -322,13 +326,18 @@
         return;
       }
       getJSON('professions/Ranger').then(function (p) {
-        var w = (p.weapons || {})[strip.getAttribute('data-weapon')];
+        var weapon = strip.getAttribute('data-weapon');
+        var w = (p.weapons || {})[weapon];
         if (!w) { return; }
         var want = (strip.getAttribute('data-unleashed') || '').split(',').map(function (x) { return parseInt(x, 10); });
+        var unlIds = UNLEASHED_IDS[weapon] || {};
         var bySlot = {}, all = [];
         (w.skills || []).forEach(function (s) {
           var m = /^Weapon_([1-5])$/.exec(s.slot || '');
           if (m) { (bySlot[m[1]] = bySlot[m[1]] || []).push(s.id); all.push(s.id); }
+        });
+        Object.keys(unlIds).forEach(function (slot) {
+          if (all.indexOf(unlIds[slot]) < 0) { all.push(unlIds[slot]); }
         });
         if (!all.length) { return; }
         return allOf('skills', all).then(function (skills) {
@@ -337,11 +346,15 @@
           var h = '';
           for (var n = 1; n <= 5; n++) {
             var c = (bySlot[n] || []).map(function (id) { return byId[id]; }).filter(Boolean);
-            if (!c.length) { continue; }
-            var unl = c.filter(function (o) { return /^unleashed\b/i.test(o.name); });
-            var std = c.filter(function (o) { return !/^unleashed\b/i.test(o.name); });
-            var pool = want.indexOf(n) > -1 ? (unl.length ? unl : c) : (std.length ? std : c);
-            h += stripImg(pool[0].icon, pool[0].name, pool[0].id, want.indexOf(n) > -1 ? 'unl' : '');
+            var chosen = want.indexOf(n) > -1 ? byId[unlIds[n]] : null;
+            if (!chosen) {
+              if (!c.length) { continue; }
+              var unl = c.filter(function (o) { return /^unleashed\b/i.test(o.name); });
+              var std = c.filter(function (o) { return !/^unleashed\b/i.test(o.name); });
+              var pool = want.indexOf(n) > -1 ? (unl.length ? unl : c) : (std.length ? std : c);
+              chosen = pool[0];
+            }
+            h += stripImg(chosen.icon, chosen.name, chosen.id);
           }
           strip.innerHTML = h;
         });
