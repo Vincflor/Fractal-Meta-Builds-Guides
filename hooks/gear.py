@@ -39,13 +39,13 @@ def _item_html(item, prefix):
     classes = 'gear-item'
     if item.get('icon'):
         classes += ' has-icon'
-    out = ['<div class="%s"' % classes]
-    if item.get('tt'):
-        out.append(' data-tt="%s"' % _esc(item['tt']))
-    out.append('>')
+    out = ['<div class="%s">' % classes]
     if item.get('icon'):
         out.append(_img(item['icon'], prefix, 'gear-icon'))
-    out.append('<div class="gear-text"><div class="gear-name">%s</div>' % _name_html(item))
+    out.append('<div class="gear-text"><div class="gear-name"')
+    if item.get('tt'):
+        out.append(' data-tt="%s"' % _esc(item['tt']))
+    out.append('>%s</div>' % _name_html(item))
     for sub in item.get('subs') or []:
         out.append('<div class="gear-sub"')
         if sub.get('tt'):

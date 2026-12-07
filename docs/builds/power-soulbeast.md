@@ -86,7 +86,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <li>Don’t need the CC or the <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span> proc? Swap Hammer 3 to <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
 </ul>
 <ul>
-<li><strong>Longbow</strong> is used when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase.</li>
+<li><strong>Longbow</strong> is used when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase (e.g. Ensolyss).</li>
 </ul>
 <div class="note-label">Weapon Set 2</div>
 <ul>

@@ -60,14 +60,26 @@
     });
     return { title: o.name, desc: o.description, recharge: recharge, facts: facts };
   }
+  var CLOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.3V8l2.7 1.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function descHtml(desc) {
+    var parts = String(desc || '').split(/\n+|<br\s*\/?>/i).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!parts.length) { return ''; }
+    var h = '<div class="gw2-tip-desc">' + clean(parts[0]) + '</div>';
+    if (parts.length > 1) {
+      h += '<div class="gw2-tip-note">' + clean(parts.slice(1).join('\n')) + '</div>';
+    }
+    return h;
+  }
   function tipHtml(e) {
     var h = '<div class="gw2-tip-head"><span class="gw2-tip-title">' + esc(e.title) + '</span>';
     if (e.recharge !== null && e.recharge !== undefined) {
-      h += '<span class="gw2-tip-rech">' + esc(e.recharge) + '</span>';
+      var rech = String(e.recharge);
+      if (!/[a-z%]/i.test(rech)) { rech += 's'; }
+      h += '<span class="gw2-tip-rech">' + CLOCK + esc(rech) + '</span>';
     }
     h += '</div>';
     if (e.meta) { h += '<div class="gw2-tip-meta">' + esc(e.meta) + '</div>'; }
-    if (e.desc) { h += '<div class="gw2-tip-desc">' + clean(e.desc) + '</div>'; }
+    if (e.desc) { h += descHtml(e.desc); }
     if (e.facts && e.facts.length) {
       h += '<ul class="gw2-tip-facts">';
       e.facts.forEach(function (f) {
