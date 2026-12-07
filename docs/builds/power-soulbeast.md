@@ -51,7 +51,10 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="bld-note">
 <div class="note-title">Situational Trait Options</div>
 <div class="note-body">
-<p><span class="tt" data-tt="predators-cunning"><img class="trait-big auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill note-trait">Predator’s Cunning</span></span> can be taken instead of <span class="tt" data-tt="essence-of-speed"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill note-trait">Essence of Speed</span></span> if boons are not a problem and you are playing Sword for a very slight DPS increase.</p>
+<div class="trait-row">
+<span class="tt trait-icon" data-tt="predators-cunning"><img class="trait-big auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></span>
+<div class="trait-text">Can be taken instead of <span class="tt" data-tt="essence-of-speed"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Essence of Speed</span></span> if boons are not a problem and you are playing Sword for a very slight DPS increase.</div>
+</div>
 </div>
 </div>
 <div class="bld-defiance">

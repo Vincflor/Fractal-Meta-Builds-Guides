@@ -1,6 +1,6 @@
 gear:
   note: |
-    <div class="gear-info"><label for="gt2" class="gear-jump">Equipment #2</label> requires you to have <span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span>.</div>
+    <div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span><div class="gear-info-text"><label for="gt2" class="gear-jump">Equipment #2</label> requires you to have <span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span>.</div></div>
   tabs:
   - num: '#1'
     label: Main
