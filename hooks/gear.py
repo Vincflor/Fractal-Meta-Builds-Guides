@@ -39,12 +39,21 @@ def _item_html(item, prefix):
     classes = 'gear-item'
     if item.get('icon'):
         classes += ' has-icon'
+    tt = item.get('tt')
+    generic = bool(tt and re.match(r'^(b|d)-', tt))
+    icon_tt = tt
+    if not icon_tt:
+        for sub in item.get('subs') or []:
+            if sub.get('tt'):
+                icon_tt = sub['tt']
+                break
     out = ['<div class="%s">' % classes]
     if item.get('icon'):
-        out.append(_img(item['icon'], prefix, 'gear-icon'))
+        icon_attr = (' data-tt="%s"' % _esc(icon_tt)) if icon_tt else ''
+        out.append('<img class="gear-icon" src="%s%s" alt=""%s>' %
+                   (prefix, item['icon'].lstrip('/'), icon_attr))
     out.append('<div class="gear-text"><div class="gear-name"')
-    tt = item.get('tt')
-    if tt and not re.match(r'^(b|d)-', tt):
+    if tt and not generic:
         out.append(' data-tt="%s"' % _esc(tt))
     out.append('>%s</div>' % _name_html(item))
     for sub in item.get('subs') or []:
@@ -82,7 +91,17 @@ def render_gear(tabs, prefix, note=''):
     for i, tab in enumerate(tabs, 1):
         num = _esc(tab.get('num'))
         label = (' <small>%s</small>' % _esc(tab['label'])) if tab.get('label') else ''
-        out.append('<label for="gt%d">%s%s</label>' % (i, num, label))
+        tab_icon = tab.get('icon')
+        if tab_icon:
+            flat = str(tab.get('num') or i).lstrip('#')
+            name = 'Template %s' % flat
+            if tab.get('label'):
+                name += ' \u00b7 %s' % tab['label']
+            out.append('<label for="gt%d" class="has-icon" title="%s" aria-label="%s">'
+                       '<img src="%s%s" alt=""><span class="gear-tab-num">%s</span></label>' %
+                       (i, _esc(name), _esc(name), prefix, tab_icon.lstrip('/'), _esc(flat)))
+        else:
+            out.append('<label for="gt%d">%s%s</label>' % (i, num, label))
     out.append('<label for="show-inf" class="inf-toggle">Show Infusions</label>')
     out.append('</div>')
     for i, tab in enumerate(tabs, 1):

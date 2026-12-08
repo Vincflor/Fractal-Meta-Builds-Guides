@@ -2,6 +2,7 @@ gear:
   tabs:
   - num: '#1'
     label: Main
+    icon: icons/gear/hammer.png
     note: |
       <div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span><div class="gear-info-text"><ul class="gear-info-list"><li>Use <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Firework</span></span> if the encounter requires you to kill adds (e.g. Arkk, MAMA).</li><li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> where you don’t benefit from Exposed (e.g. Artsariiv).</li></ul></div></div>
     columns:
@@ -214,6 +215,7 @@ gear:
             text: Superior Sharpening Stone
   - num: '#2'
     label: Pre-cast
+    icon: icons/gear/sword.png
     note: |
       <div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span><div class="gear-info-text"><span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span> is required for this template.</div></div>
     columns:
@@ -407,6 +409,7 @@ gear:
             text: Superior Sharpening Stone
   - num: '#3'
     label: Pre-cast
+    icon: icons/gear/longbow.png
     columns:
     - blocks:
       - items:
@@ -515,6 +518,7 @@ gear:
             text: Superior Sharpening Stone
   - num: '#4'
     label: Pre-cast
+    icon: icons/gear/staff.png
     columns:
     - blocks:
       - items:

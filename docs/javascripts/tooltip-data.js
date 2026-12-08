@@ -29,19 +29,27 @@ window.TIP_DATA = {
   'fractal-god': { item: 85743 },
   'jade-bot-core': { item: 96613 },
   'food-steak': { manual: {
+    kind: 'item',
     title: 'Cilantro Lime Sous-Vide Steak',
     rarity: 'Ascended',
-    meta: 'Ascended feast · Nourishment (1 hour)',
     icon: 'https://render.guildwars2.com/file/D2C00407A3FFE06251BDE9DC13525FE167ABA3E6/2191069.png',
-    desc: 'Double-click to place a feast that serves the steak to anyone nearby. The feast stays active for 5 minutes.',
+    usage: 'Double-click to consume.',
+    effect: {
+      icon: 'https://render.guildwars2.com/file/779D3F0ABE5B46C09CFC57374DA8CC3A495F291C/436367.png',
+      label: 'Nourishment (1 h)',
+      text: '66% Chance to Steal Life on Critical Hit'
+    },
     facts: [
-      { icon: 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png', text: '+100 Power' },
-      { icon: 'https://render.guildwars2.com/file/0658D833944E69E62E08EB18A0B5407F722125BC/2229320.png', text: '+70 Ferocity' },
-      { text: '66% Chance to Steal Life on Critical Hit' },
-      { text: 'Life steal: 325 damage and 325 healing (2s cooldown)' },
-      { text: '+10% Karma · +5% All Experience Gained' },
-      { text: '+20% Magic Find · +20% Gold Find · +10% WXP Gained' }
-    ]
+      '+100 Power',
+      '+70 Ferocity',
+      '+10% Karma',
+      '+5% All Experience Gained',
+      '+20% Magic Find',
+      '+20% Gold Find',
+      '+10% WXP Gained'
+    ],
+    desc: 'Gourmet Feast: Double-click to serve Cilantro Lime Sous-Vide Steaks to anyone nearby. Feast stays active for 5 minutes.',
+    foot: ['Consumable', 'Required Level: 80', 'Account Bound']
   } },
   'food-tofu': { item: 96793 },
   'food-coriander': { item: 12396 },
@@ -86,6 +94,7 @@ window.TIP_DATA = {
   } },
   'sword-3': { manual: {
     title: 'Serpent\u2019s Strike', recharge: 8,
+    icon: 'https://render.guildwars2.com/file/26B3CC91C193FDC30873937B2FB735E1B7C6A83A/103126.png',
     desc: 'Leap to your target and cripple them. If your target is disabled, defiant, or movement impaired, immobilize them instead.',
     facts: [
       { icon: 'https://render.guildwars2.com/file/0AAB34BEB1C9F4A25EC612DDBEACF3E20B2810FA/156666.png', text: 'Range: 600' },

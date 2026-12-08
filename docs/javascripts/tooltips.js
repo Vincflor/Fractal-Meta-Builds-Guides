@@ -27,35 +27,69 @@
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
-  /* GW2 attribute icons, used for item and food facts like "+100 Power". */
-  var ATTR_ICONS = {
-    'Power': 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png',
-    'Precision': 'https://render.guildwars2.com/file/C2CEA567E0C43C199C782809544721AA12A6DF0A/2229323.png',
-    'Ferocity': 'https://render.guildwars2.com/file/0658D833944E69E62E08EB18A0B5407F722125BC/2229320.png',
-    'Toughness': 'https://render.guildwars2.com/file/432C0F04F740C1377E6D5D56640B57083C031216/2229324.png',
-    'Vitality': 'https://render.guildwars2.com/file/CAE8B4C43FF9D203FA55016700420A0454DFFE02/2229325.png',
-    'Condition Damage': 'https://render.guildwars2.com/file/0120CB042BFC2EA6A45BC3DB45155FECDDDE1910/2229318.png',
-    'Healing Power': 'https://render.guildwars2.com/file/357922487919E8E84B914EAC13D5796DDDC42D14/1770209.png',
-    'Concentration': 'https://render.guildwars2.com/file/6574560606F6BA1B32E9CF0F6C9709D1C1F2D9A6/2207782.png',
-    'Expertise': 'https://render.guildwars2.com/file/4977CD5BAF0A7B6412DCC775C3909F7D4EFE4C65/2229319.png'
-  };
-  var ATTR_ORDER = ['Condition Damage', 'Healing Power', 'Concentration', 'Expertise',
-    'Precision', 'Ferocity', 'Toughness', 'Vitality', 'Power'];
-  function attrIcon(text) {
-    var s = String(text == null ? '' : text);
-    for (var i = 0; i < ATTR_ORDER.length; i++) {
-      if (s.indexOf(ATTR_ORDER[i]) > -1) { return ATTR_ICONS[ATTR_ORDER[i]]; }
-    }
-    return '';
-  }
+  /* GW2 attribute display names. */
   var ATTR_NAMES = {
     CritDamage: 'Ferocity', BoonDuration: 'Concentration', ConditionDuration: 'Expertise',
-    Healing: 'Healing Power', ConditionDamage: 'Condition Damage'
+    Healing: 'Healing Power', ConditionDamage: 'Condition Damage',
+    AgonyResistance: 'Agony Resistance'
   };
   function attrFact(text, f) {
     var name = f.target ? (ATTR_NAMES[f.target] || f.target) : '';
     if (text) { return text + ': ' + f.value; }
     return '+' + f.value + (name ? ' ' + name : '');
+  }
+  /* Item tooltips follow the in-game panel: title, usage, effect, stats, footer. */
+  function splitLines(s) {
+    return String(s == null ? '' : s).replace(/<br\s*\/?>/gi, '\n')
+      .replace(/<\/?c(=[^>]*)?>/gi, '').split(/\n+/)
+      .map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function fmtDuration(ms) {
+    var m = Math.round(Number(ms) / 60000);
+    if (m >= 60 && m % 60 === 0) { return (m / 60) + ' h'; }
+    return m + ' min';
+  }
+  var TYPE_LABEL = {
+    Food: 'Consumable', Utility: 'Consumable', Consumable: 'Consumable',
+    Armor: 'Armor', Weapon: 'Weapon', Trinket: 'Trinket',
+    Rune: 'Upgrade Component', Sigil: 'Upgrade Component'
+  };
+  var WEAPON_TYPES = /^(Axe|Dagger|Focus|Greatsword|Hammer|Harpoon|Longbow|Mace|Pistol|Rifle|Scepter|Shield|Short Bow|Spear|Staff|Sword|Torch|Trident|Warhorn)$/i;
+  var ARMOR_TYPES = /^(Helm|Shoulders|Coat|Gloves|Leggings|Boots|Head|Chest|Legs|Feet|Hands)$/i;
+  var TRINKET_TYPES = /^(Amulet|Ring|Accessory|Backpiece)$/i;
+  function typeLabel(o) {
+    var d = o.details || {}, t = d.type || '';
+    if (WEAPON_TYPES.test(t)) { return 'Weapon'; }
+    if (ARMOR_TYPES.test(t)) { return 'Armor'; }
+    if (TRINKET_TYPES.test(t)) { return 'Trinket'; }
+    if (t === 'Default' && /infusion/i.test(o.name || '')) { return 'Upgrade Component'; }
+    if ((!t || t === 'None') && /^Relic/i.test(o.name || '')) { return 'Relic'; }
+    return TYPE_LABEL[t] || '';
+  }
+  function bindLabel(flags) {
+    flags = flags || [];
+    if (flags.indexOf('AccountBound') > -1 || flags.indexOf('AccountBindOnUse') > -1) { return 'Account Bound'; }
+    if (flags.indexOf('SoulBindOnUse') > -1) { return 'Soulbound on Use'; }
+    return '';
+  }
+  var STAT_LINES = {
+    "Berserker's": 'Berserker\u2019s: Power \u00b7 Precision \u00b7 Ferocity',
+    "Diviner's": 'Diviner\u2019s: Power \u00b7 Concentration \u00b7 Precision \u00b7 Ferocity'
+  };
+  function slotType(slot) {
+    if (/Helm|Shoulders|Coat|Gloves|Leggings|Boots/i.test(slot)) { return 'Armor'; }
+    if (/Hand|Two Handed/i.test(slot)) { return 'Weapon'; }
+    if (/Backpiece|Accessory|Amulet|Ring/i.test(slot)) { return 'Trinket'; }
+    if (/Relic/i.test(slot)) { return 'Relic'; }
+    return '';
+  }
+  function uniq(list) {
+    var seen = {};
+    return list.filter(function (x) {
+      if (!x || seen[x]) { return false; }
+      seen[x] = 1;
+      return true;
+    });
   }
 
   function getJSON(path) {
@@ -102,26 +136,69 @@
     return { title: o.name, desc: o.description, recharge: recharge, facts: facts, icon: o.icon };
   }
   function fromItem(o) {
-    var d = o.details || {}, facts = [];
-    (d.bonuses || []).forEach(function (b, i) { facts.push({ text: '(' + (i + 1) + ') ' + b }); });
-    var u = d.infix_upgrade;
-    if (u) {
-      (u.attributes || []).forEach(function (a) {
-        facts.push({ icon: attrIcon(a.attribute), text: '+' + a.modifier + ' ' + a.attribute });
-      });
-      if (u.buff && u.buff.description) { facts.push({ text: u.buff.description }); }
+    var d = o.details || {}, stats = [], paras = [], effect = null, usage = '';
+    var lines = splitLines(d.description);
+    var outer = splitLines(o.description);
+    var consumable = /^(Food|Utility|Consumable)$/.test(d.type || '');
+    function takeLine(l) {
+      if (/^Double-click\b/i.test(l)) { if (!usage) { usage = l; } }
+      else if (/^Element:/i.test(l)) { effect = { label: 'Element', text: l.replace(/^Element:\s*/i, '') }; }
+      else if (/^[+\-\u2212]/.test(l) || /^Gain\b/i.test(l) || /^\d+%/.test(l)) { stats.push(l); }
+      else { paras.push(l); }
     }
-    if (d.description) {
-      String(d.description).split(/\n+/).forEach(function (line) {
-        line = line.trim();
-        if (line) { facts.push({ icon: attrIcon(line), text: line }); }
+    if (consumable) {
+      usage = 'Double-click to consume.';
+      if (d.duration_ms && d.name) {
+        effect = {
+          icon: d.icon,
+          label: d.name + ' (' + fmtDuration(d.duration_ms) + ')',
+          text: lines.shift() || ''
+        };
+      }
+      lines.forEach(function (l) { stats.push(l); });
+      outer.forEach(function (l) {
+        if (/^Double-click\b/i.test(l)) { return; }
+        paras.push(l);
       });
+    } else {
+      outer.forEach(takeLine);
+      lines.forEach(takeLine);
+      (d.bonuses || []).forEach(function (b) { stats.push(b); });
+      var u = d.infix_upgrade;
+      if (u) {
+        (u.attributes || []).forEach(function (a) {
+          stats.push('+' + a.modifier + ' ' + (ATTR_NAMES[a.attribute] || a.attribute));
+        });
+        if (u.buff && u.buff.description) {
+          splitLines(u.buff.description).forEach(function (l) { stats.push(l); });
+        }
+      }
     }
-    return { title: o.name, desc: o.description, rarity: o.rarity, meta: o.rarity, facts: facts, icon: o.icon };
+    var tl = typeLabel(o);
+    if (d.min_power && d.max_power) {
+      stats.unshift('Weapon Strength: ' + d.min_power + ' \u2013 ' + d.max_power);
+    } else if (d.defense) {
+      stats.unshift('Defense: ' + d.defense);
+    }
+    if (!usage && (tl === 'Armor' || tl === 'Weapon' || tl === 'Trinket')) {
+      usage = 'Double-click to equip.';
+    }
+    var foot = [];
+    if (tl) { foot.push(tl); }
+    if (o.level > 0) { foot.push('Required Level: ' + o.level); }
+    var bl = bindLabel(o.flags);
+    if (bl) { foot.push(bl); }
+    return {
+      kind: 'item', title: o.name, icon: o.icon, rarity: o.rarity,
+      usage: usage, effect: effect, facts: uniq(stats),
+      desc: paras.join('\n'), foot: foot
+    };
   }
   function fromManual(m) {
     return {
-      title: m.title, desc: m.desc, recharge: m.recharge, rarity: m.rarity, meta: m.meta, icon: m.icon,
+      kind: m.kind, title: m.title, desc: m.desc, recharge: m.recharge,
+      rarity: m.rarity, meta: m.meta, icon: m.icon, usage: m.usage,
+      effect: m.effect, foot: m.foot,
       facts: (m.facts || []).map(function (f) { return typeof f === 'string' ? { text: f } : f; })
     };
   }
@@ -247,16 +324,48 @@
     var item = (el.closest && el.closest('.gear-item')) || el;
     var g = item.querySelector('.gear-name');
     var title = g ? g.textContent.replace(/\s+/g, ' ').trim() : '';
-    var facts = [], inf = 0, infName = '';
+    var slotEl = item.querySelector('.gear-slot');
+    var slot = slotEl ? slotEl.textContent.replace(/\s+/g, ' ').trim() : '';
+    var facts = [], inf = 0, infName = '', comps = [];
     var subs = item.querySelectorAll('.gear-sub');
     for (var i = 0; i < subs.length; i++) {
       var s = subs[i], txt = s.textContent.replace(/\s+/g, ' ').trim();
-      if (s.getAttribute('data-tt') === 'infusion-mighty') { inf++; infName = txt; continue; }
-      var im = s.querySelector('img');
-      facts.push({ icon: im ? im.getAttribute('src') : '', text: txt });
+      if (s.getAttribute('data-tt') === 'infusion-mighty') {
+        inf++; infName = txt;
+        var idef = DATA[s.getAttribute('data-tt')];
+        if (hasData(idef)) { comps.push(idef); }
+        continue;
+      }
+      facts.push({ text: txt });
+      var def = DATA[s.getAttribute('data-tt')];
+      if (hasData(def)) { comps.push(def); }
     }
-    if (inf) { facts.push({ text: 'Infusions: ' + inf + ' \u00d7 ' + infName }); }
-    return { title: title, facts: facts };
+    if (inf) { facts.push({ text: inf + ' \u00d7 ' + infName }); }
+    var base = slot ? title.replace(slot, '').trim() : title;
+    if (/Main Hand|Off Hand|Two Handed/i.test(slot)) { title = base; }
+    if (STAT_LINES[base]) { facts.unshift({ text: STAT_LINES[base] }); }
+    var type = slotType(slot);
+    var iconEl = item.querySelector('.gear-icon');
+    var foot = [];
+    if (type) { foot.push(type); }
+    if (type === 'Armor' || type === 'Weapon' || type === 'Trinket') { foot.push('Required Level: 80'); }
+    if (type === 'Armor' || type === 'Weapon' || type === 'Trinket') { foot.push('Account Bound'); }
+    var entry = {
+      kind: 'item', title: title, rarity: type ? 'Ascended' : '',
+      icon: iconEl ? iconEl.getAttribute('src') : '',
+      usage: (type === 'Armor' || type === 'Weapon' || type === 'Trinket') ? 'Double-click to equip.' : '',
+      facts: facts, foot: foot
+    };
+    if (!comps.length) { return Promise.resolve(entry); }
+    return Promise.all(comps.map(load)).then(function (parts) {
+      parts.forEach(function (part) {
+        if (!part || !part.facts) { return; }
+        part.facts.forEach(function (f) { entry.facts.push({ text: f.text || f }); });
+      });
+      entry.facts = uniq(entry.facts.map(function (f) { return f.text; }))
+        .map(function (t) { return { text: t }; });
+      return entry;
+    });
   }
   function resolve(el) {
     var direct = /^(skills|traits|items):(\d+)$/.exec(el.getAttribute('data-tt-id') || '');
@@ -265,7 +374,7 @@
     }
     var key = el.getAttribute('data-tt');
     if (hasData(DATA[key])) { return load(DATA[key]); }
-    if (isGeneric(key)) { return Promise.resolve(fromDom(el)); }
+    if (isGeneric(key)) { return fromDom(el); }
     var name = nameOf(el);
     if (!name) { return Promise.resolve(null); }
     return findByName(name).then(function (e) { return e || { title: name }; });
@@ -283,6 +392,7 @@
     return h;
   }
   function render(e) {
+    if (e.kind === 'item') { return renderItem(e); }
     var h = '<div class="gw2-tip-head"><span class="gw2-tip-title' +
       (e.rarity ? ' r-' + esc(e.rarity) : '') + '">' + esc(e.title) + '</span>';
     if (e.recharge !== null && e.recharge !== undefined) {
@@ -300,6 +410,33 @@
           '<span>' + clean(f.text) + '</span></li>';
       });
       h += '</ul>';
+    }
+    return h;
+  }
+  function renderItem(e) {
+    var h = '<div class="gw2-tip-itemhead">';
+    if (e.icon) { h += '<img class="gw2-tip-icon" src="' + esc(e.icon) + '" alt="">'; }
+    h += '<span class="gw2-tip-title' + (e.rarity ? ' r-' + esc(e.rarity) : '') + '">' +
+      esc(e.title) + '</span></div>';
+    if (e.usage) { h += '<div class="gw2-tip-usage">' + clean(e.usage) + '</div>'; }
+    if (e.effect) {
+      h += '<div class="gw2-tip-effect">' +
+        (e.effect.icon ? '<img src="' + esc(e.effect.icon) + '" alt="">' : '') +
+        '<span>' + (e.effect.label ? '<span class="gw2-tip-effect-label">' +
+          esc(e.effect.label) + ':</span> ' : '') + clean(e.effect.text) + '</span></div>';
+    }
+    if (e.facts && e.facts.length) {
+      h += '<ul class="gw2-tip-stats">';
+      e.facts.forEach(function (f) {
+        h += '<li>' + clean(f.text || f) + '</li>';
+      });
+      h += '</ul>';
+    }
+    if (e.desc) { h += '<div class="gw2-tip-desc">' + clean(e.desc) + '</div>'; }
+    if (e.foot && e.foot.length) {
+      h += '<div class="gw2-tip-foot">';
+      e.foot.forEach(function (f) { h += '<div>' + clean(f) + '</div>'; });
+      h += '</div>';
     }
     return h;
   }
