@@ -23,7 +23,7 @@ window.TIP_DATA = {
   'jade-bot-core': { item: 96613 },
   'food-steak': { item: 91805 },
   'food-tofu': { item: 96793 },
-  'food-coriander': { item: 12394 },
+  'food-coriander': { item: 12396 },
   'food-steak-asparagus': { item: 12432 },
   'food-dragon-bun': { item: 43360 },
   'sharpening-stone': { item: 9443 },
@@ -43,6 +43,8 @@ window.TIP_DATA = {
   // ---- Notes ----
   'predators-cunning': { id: 2161 },
   'scepter-of-thorn': { item: 49943 },
+  'strider-strength': { trait: 1700 },
+  'sword-3': { skill: 12482 },
   'relic-dragonhunter': { item: 100090 },
   'sigil-severance': { item: 84505 },
   'call-lightning': { skill: 12598 },
