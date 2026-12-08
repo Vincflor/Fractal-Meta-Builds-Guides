@@ -64,21 +64,15 @@
   /* Extra facts for traits whose API data is too terse to be useful. */
   var TRAIT_EXTRA = {
     'go for the throat': [
-      { text: 'Triggers when a Beast ability hits a foe.' },
-      { text: 'Casts Lesser “Sic ’Em!”: your pet rushes the target and deals increased damage.' }
+      { text: 'Casts Lesser “Sic ’Em!” (8s): your pet rushes the foe and you deal increased damage.' },
+      { text: '10s recharge.' }
     ],
     'elevated bond': [
-      { text: 'Unlocks Beastmode (F2) — merge with your pet.' },
-      { text: 'Grants access to Stance skills.' },
-      { text: 'While merged, traits that affect your pet may affect you differently.' }
+      { text: 'While merged, you gain your pet’s archetype bonus and its beast skills.' }
     ],
     'apex predator': [
       { text: 'Striking with a merged skill triggers a 6-strike frenzy.' },
       { text: 'Beast skills trigger a stronger 9-strike frenzy.' }
-    ],
-    'twice as vicious': [
-      { text: 'Disabling a foe grants Twice as Vicious (10s).' },
-      { text: 'Increases both strike damage and condition damage.' }
     ]
   };
   function norm(o) {
