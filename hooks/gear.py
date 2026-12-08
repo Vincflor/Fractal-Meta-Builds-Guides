@@ -43,8 +43,9 @@ def _item_html(item, prefix):
     if item.get('icon'):
         out.append(_img(item['icon'], prefix, 'gear-icon'))
     out.append('<div class="gear-text"><div class="gear-name"')
-    if item.get('tt'):
-        out.append(' data-tt="%s"' % _esc(item['tt']))
+    tt = item.get('tt')
+    if tt and not re.match(r'^(b|d)-', tt):
+        out.append(' data-tt="%s"' % _esc(tt))
     out.append('>%s</div>' % _name_html(item))
     for sub in item.get('subs') or []:
         out.append('<div class="gear-sub"')
@@ -84,10 +85,12 @@ def render_gear(tabs, prefix, note=''):
         out.append('<label for="gt%d">%s%s</label>' % (i, num, label))
     out.append('<label for="show-inf" class="inf-toggle">Show Infusions</label>')
     out.append('</div>')
-    if note:
-        out.append(note.replace('\n', ' '))
     for i, tab in enumerate(tabs, 1):
-        out.append('<div class="gear-panel" id="gp%d"><div class="gear-grid">' % i)
+        out.append('<div class="gear-panel" id="gp%d">' % i)
+        tab_note = tab.get('note') or (note if i == 1 else '')
+        if tab_note:
+            out.append(tab_note.replace('\n', ' '))
+        out.append('<div class="gear-grid">')
         for col in tab.get('columns') or []:
             out.append(_column_html(col, prefix))
         out.append('</div></div>')

@@ -78,37 +78,28 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="note-body">
 <div class="note-label">Weapon Set 1</div>
 <ul>
-<li><strong>Hammer</strong> is the standard weapon for most encounters. It deals very strong damage and offers optional CC and boon strip.</li>
+<li><strong>Hammer</strong> — standard pick: strong damage, optional CC and boon strip.</li>
 </ul>
-<p class="skill-line">Standard Hammer skills: <span class="skill-strip" data-weapon="Hammer" data-unleashed="2,4,5"></span></p>
+<p class="skill-line">Hammer skills: <span class="skill-strip" data-weapon="Hammer" data-unleashed="2,4,5"></span></p>
 <ul class="note-sub">
-<li>Need extra CC? Swap Hammer 5 to <span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span>. This is especially useful on Artsariiv and MAMA.</li>
-<li>Don’t need the CC or the <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span> proc? Swap Hammer 3 to <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
+<li>Need CC? Swap Hammer 5 → <span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span> (Artsariiv, MAMA).</li>
+<li>No CC or <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span> proc? Swap Hammer 3 → <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span> (strips 2 boons).</li>
 </ul>
 <ul>
-<li><strong>Longbow</strong> is used when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase (e.g. Ensolyss).</li>
+<li><strong>Longbow</strong> — precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> when phase timing allows (e.g. Ensolyss).</li>
 </ul>
 <div class="note-label">Weapon Set 2</div>
 <ul>
-<li><strong>Sword/Axe</strong> is an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary 120 Power bonus from <span class="tt" data-tt="strider-strength"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Serpent’s Strike</span></span>. In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
+<li><strong>Sword/Axe</strong> — stronger autos, mobility, +120 Power and an evade; loses ranged, weaker skills and has animation locks. No mainhand Sword in low gravity.</li>
 </ul>
 </div>
 </div>
 <div class="bld-note">
-<div class="note-title">Additional Skill Options</div>
+<div class="note-title">Skill Notes</div>
 <div class="note-body">
 <ul>
-<li>Replace <span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> with <span class="tt" data-tt="signet-of-the-wild"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Signet of the Wild</span></span> if the encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
-<li>After your pre-cast, you can swap <span class="tt" data-tt="one-wolf-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">One Wolf Pack</span></span> for <span class="tt" data-tt="strength-of-the-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Strength of the Pack</span></span> for extra DPS.</li>
-</ul>
-</div>
-</div>
-<div class="bld-note">
-<div class="note-title">Additional Gear Options</div>
-<div class="note-body">
-<ul>
-<li>Use <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Firework</span></span> if the encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
-<li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> on encounters where you don’t benefit from Exposed (e.g. Artsariiv).</li>
+<li>Replace <span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> with <span class="tt" data-tt="signet-of-the-wild"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Signet of the Wild</span></span> when you must kill adds (Arkk, MAMA).</li>
+<li>After precast, swap <span class="tt" data-tt="one-wolf-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">One Wolf Pack</span></span> for <span class="tt" data-tt="strength-of-the-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Strength of the Pack</span></span> for more DPS.</li>
 </ul>
 </div>
 </div>
@@ -116,8 +107,26 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="note-title">Pet Notes</div>
 <div class="note-body">
 <ul>
-<li>Leave Beastmode and swap your pet to Carrion Devourer to use its <span class="tt" data-tt="poisonous-cloud"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Poisonous Cloud</span></span> (F2), then merge back to your main pet. This gives extra DPS during encounter phasing (e.g. Ensolyss).</li>
+<li>Leave Beastmode, swap to Carrion Devourer, use <span class="tt" data-tt="poisonous-cloud"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Poisonous Cloud</span></span> (F2), then merge back. Extra DPS while phasing (e.g. Ensolyss).</li>
 </ul>
+</div>
+</div>
+<div class="bld-note">
+<div class="note-title">Food Notes</div>
+<div class="note-body">
+<ul>
+<li>At Arkk, swap <span class="tt" data-tt="sharpening-stone"><img class="inline-icon" src="../../icons/gear/sharpening-stone.png" alt=""><span class="t-item">Superior Sharpening Stone</span></span> for <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span>.</li>
+<li><em>Optional:</em> stack foods that grant temporary buffs after killing an add — for example:</li>
+</ul>
+<div class="food-row">
+<span class="tt" data-tt="food-tofu"><img class="inline-icon" src="../../icons/gear/food-tofu.png" alt=""><span class="t-item">Block of Tofu</span></span>
+<span class="food-sep">|</span>
+<span class="tt" data-tt="food-coriander"><img class="inline-icon" src="../../icons/gear/food-coriander.png" alt=""><span class="t-item">Plate of Coriander Crusted Meat</span></span>
+<span class="food-sep">|</span>
+<span class="tt" data-tt="food-steak-asparagus"><img class="inline-icon" src="../../icons/gear/food-steak-asparagus.png" alt=""><span class="t-item">Plate of Steak and Asparagus Dinner</span></span>
+<span class="food-sep">|</span>
+<span class="tt" data-tt="food-dragon-bun"><img class="inline-icon" src="../../icons/gear/food-dragon-bun.png" alt=""><span class="t-item">Dragon’s Breath Bun</span></span>
+</div>
 </div>
 </div>
 </div>
