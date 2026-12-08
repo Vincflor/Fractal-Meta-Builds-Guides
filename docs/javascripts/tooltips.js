@@ -27,6 +27,37 @@
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
+  /* GW2 attribute icons, used for item and food facts like "+100 Power". */
+  var ATTR_ICONS = {
+    'Power': 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png',
+    'Precision': 'https://render.guildwars2.com/file/C2CEA567E0C43C199C782809544721AA12A6DF0A/2229323.png',
+    'Ferocity': 'https://render.guildwars2.com/file/0658D833944E69E62E08EB18A0B5407F722125BC/2229320.png',
+    'Toughness': 'https://render.guildwars2.com/file/432C0F04F740C1377E6D5D56640B57083C031216/2229324.png',
+    'Vitality': 'https://render.guildwars2.com/file/CAE8B4C43FF9D203FA55016700420A0454DFFE02/2229325.png',
+    'Condition Damage': 'https://render.guildwars2.com/file/0120CB042BFC2EA6A45BC3DB45155FECDDDE1910/2229318.png',
+    'Healing Power': 'https://render.guildwars2.com/file/357922487919E8E84B914EAC13D5796DDDC42D14/1770209.png',
+    'Concentration': 'https://render.guildwars2.com/file/6574560606F6BA1B32E9CF0F6C9709D1C1F2D9A6/2207782.png',
+    'Expertise': 'https://render.guildwars2.com/file/4977CD5BAF0A7B6412DCC775C3909F7D4EFE4C65/2229319.png'
+  };
+  var ATTR_ORDER = ['Condition Damage', 'Healing Power', 'Concentration', 'Expertise',
+    'Precision', 'Ferocity', 'Toughness', 'Vitality', 'Power'];
+  function attrIcon(text) {
+    var s = String(text == null ? '' : text);
+    for (var i = 0; i < ATTR_ORDER.length; i++) {
+      if (s.indexOf(ATTR_ORDER[i]) > -1) { return ATTR_ICONS[ATTR_ORDER[i]]; }
+    }
+    return '';
+  }
+  var ATTR_NAMES = {
+    CritDamage: 'Ferocity', BoonDuration: 'Concentration', ConditionDuration: 'Expertise',
+    Healing: 'Healing Power', ConditionDamage: 'Condition Damage'
+  };
+  function attrFact(text, f) {
+    var name = f.target ? (ATTR_NAMES[f.target] || f.target) : '';
+    if (text) { return text + ': ' + f.value; }
+    return '+' + f.value + (name ? ' ' + name : '');
+  }
+
   function getJSON(path) {
     return fetch(API + path).then(function (r) {
       if (!r.ok) { throw new Error(path + ' ' + r.status); }
@@ -52,7 +83,7 @@
       case 'Radius': return t + ': ' + f.distance;
       case 'Percent': return t + ': ' + f.percent + '%';
       case 'Damage': return t + ': ' + f.hit_count + '\u00d7';
-      case 'AttributeAdjust': return t + ': ' + f.value;
+      case 'AttributeAdjust': return attrFact(t, f);
       case 'ComboField': return 'Combo Field: ' + f.field_type;
       case 'ComboFinisher': return 'Combo Finisher: ' + f.finisher_type;
       case 'Buff':
@@ -75,10 +106,17 @@
     (d.bonuses || []).forEach(function (b, i) { facts.push({ text: '(' + (i + 1) + ') ' + b }); });
     var u = d.infix_upgrade;
     if (u) {
-      (u.attributes || []).forEach(function (a) { facts.push({ text: '+' + a.modifier + ' ' + a.attribute }); });
+      (u.attributes || []).forEach(function (a) {
+        facts.push({ icon: attrIcon(a.attribute), text: '+' + a.modifier + ' ' + a.attribute });
+      });
       if (u.buff && u.buff.description) { facts.push({ text: u.buff.description }); }
     }
-    if (d.description) { facts.push({ text: d.description }); }
+    if (d.description) {
+      String(d.description).split(/\n+/).forEach(function (line) {
+        line = line.trim();
+        if (line) { facts.push({ icon: attrIcon(line), text: line }); }
+      });
+    }
     return { title: o.name, desc: o.description, rarity: o.rarity, meta: o.rarity, facts: facts, icon: o.icon };
   }
   function fromManual(m) {

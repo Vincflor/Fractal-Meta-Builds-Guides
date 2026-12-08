@@ -146,6 +146,7 @@ body::before {
 .t-boon  { color: #e8901f; }
 .t-item  { color: #5ea8e8; }
 .t-sigil { color: #f0a830; }
+.t-attr  { color: #dfe6e8; }
 .tt, [data-tt], [data-bt] { cursor: default; transition: filter 0.12s ease; }
 .tt:hover, [data-tt]:hover, [data-bt]:hover { filter: brightness(0.7); }
 

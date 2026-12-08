@@ -30,6 +30,15 @@
   }
 
   /* ---------- tooltip content ---------- */
+  var ATTR_NAMES = {
+    CritDamage: 'Ferocity', BoonDuration: 'Concentration', ConditionDuration: 'Expertise',
+    Healing: 'Healing Power', ConditionDamage: 'Condition Damage'
+  };
+  function attrFact(text, f) {
+    var name = f.target ? (ATTR_NAMES[f.target] || f.target) : '';
+    if (text) { return text + ': ' + f.value; }
+    return '+' + f.value + (name ? ' ' + name : '');
+  }
   function factText(f) {
     var t = f.text || '';
     switch (f.type) {
@@ -42,7 +51,7 @@
       case 'Radius': return t + ': ' + f.distance;
       case 'Percent': return t + ': ' + f.percent + '%';
       case 'Damage': return t + ': ' + f.hit_count + '\u00d7';
-      case 'AttributeAdjust': return t + ': ' + f.value;
+      case 'AttributeAdjust': return attrFact(t, f);
       case 'ComboField': return 'Combo Field: ' + f.field_type;
       case 'ComboFinisher': return 'Combo Finisher: ' + f.finisher_type;
       case 'Buff':
@@ -52,11 +61,39 @@
       default: return t || f.type;
     }
   }
+  /* Extra facts for traits whose API data is too terse to be useful. */
+  var TRAIT_EXTRA = {
+    'go for the throat': [
+      { text: 'Triggers when a Beast ability hits a foe.' },
+      { text: 'Casts Lesser “Sic ’Em!”: your pet rushes the target and deals increased damage.' }
+    ],
+    'elevated bond': [
+      { text: 'Unlocks Beastmode (F2) — merge with your pet.' },
+      { text: 'Grants access to Stance skills.' },
+      { text: 'While merged, traits that affect your pet may affect you differently.' }
+    ],
+    'apex predator': [
+      { text: 'Striking with a merged skill triggers a 6-strike frenzy.' },
+      { text: 'Beast skills trigger a stronger 9-strike frenzy.' }
+    ],
+    'twice as vicious': [
+      { text: 'Disabling a foe grants Twice as Vicious (10s).' },
+      { text: 'Increases both strike damage and condition damage.' }
+    ]
+  };
   function norm(o) {
     var recharge = null, facts = [];
     (o.facts || []).forEach(function (f) {
       if (f.type === 'Recharge' && recharge === null) { recharge = f.value; return; }
       facts.push({ icon: f.icon, text: factText(f) });
+    });
+    var extra = TRAIT_EXTRA[String(o.name || '').toLowerCase()];
+    if (extra) { extra.forEach(function (f) { facts.push({ text: f.text }); }); }
+    var seen = {};
+    facts = facts.filter(function (f) {
+      if (seen[f.text]) { return false; }
+      seen[f.text] = 1;
+      return true;
     });
     return { title: o.name, desc: o.description, recharge: recharge, facts: facts };
   }

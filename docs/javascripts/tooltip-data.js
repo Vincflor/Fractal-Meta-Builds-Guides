@@ -10,18 +10,39 @@ window.TIP_DATA = {
   'sic-em': { id: 12633 },
   'one-wolf-pack': { id: 45717 },
   'whirling-defense': { id: 12639 },
-  'quickness': { skill: 1187 },
-  'live-fast': { id: 2071 },
-  'essence-of-speed': { id: 2085 },
+  'quickness': { manual: {
+    title: 'Quickness', meta: 'Boon',
+    desc: 'Skills and actions are 50% faster.',
+    facts: [
+      'Increases the speed of weapon skills, utility skills and other actions.',
+      'Stacks duration.'
+    ]
+  } },
+  'live-fast': { trait: 2071 },
+  'essence-of-speed': { trait: 2085 },
   'we-heal-as-one': { id: 31914 },
-  'resounding-timbre': { id: 1606 },
+  'resounding-timbre': { trait: 1606 },
   'slaying-potion': { item: 50082 },
   'sigil-serpent-slaying': { item: 24658 },
 
   // ---- Equipment ----
   'fractal-god': { item: 85743 },
   'jade-bot-core': { item: 96613 },
-  'food-steak': { item: 91805 },
+  'food-steak': { manual: {
+    title: 'Cilantro Lime Sous-Vide Steak',
+    rarity: 'Ascended',
+    meta: 'Ascended feast · Nourishment (1 hour)',
+    icon: 'https://render.guildwars2.com/file/D2C00407A3FFE06251BDE9DC13525FE167ABA3E6/2191069.png',
+    desc: 'Double-click to place a feast that serves the steak to anyone nearby. The feast stays active for 5 minutes.',
+    facts: [
+      { icon: 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png', text: '+100 Power' },
+      { icon: 'https://render.guildwars2.com/file/0658D833944E69E62E08EB18A0B5407F722125BC/2229320.png', text: '+70 Ferocity' },
+      { text: '66% Chance to Steal Life on Critical Hit' },
+      { text: 'Life steal: 325 damage and 325 healing (2s cooldown)' },
+      { text: '+10% Karma · +5% All Experience Gained' },
+      { text: '+20% Magic Find · +20% Gold Find · +10% WXP Gained' }
+    ]
+  } },
   'food-tofu': { item: 96793 },
   'food-coriander': { item: 12396 },
   'food-steak-asparagus': { item: 12432 },
@@ -41,10 +62,40 @@ window.TIP_DATA = {
   'rune-fireworks': { item: 0 },
 
   // ---- Notes ----
-  'predators-cunning': { id: 2161 },
+  'predators-cunning': { trait: 2161 },
   'scepter-of-thorn': { item: 49943 },
-  'strider-strength': { trait: 1700 },
-  'sword-3': { skill: 12482 },
+  'power': { manual: {
+    title: 'Power', meta: 'Primary attribute',
+    icon: 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png',
+    desc: 'Increases all strike damage. Damage scales linearly with Power.',
+    facts: [
+      { icon: 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png', text: '+10 Power ≈ +1% strike damage' },
+      { text: 'Base Power at level 80: 1000' },
+      { text: 'Main sources: equipment and Might' }
+    ]
+  } },
+  'strider-strength': { manual: {
+    title: 'Strider\u2019s Strength', meta: 'Trait',
+    icon: 'https://render.guildwars2.com/file/E0FC234BC4FF7C9AEB39DF2C9B9E57CA01D81C25/1012646.png',
+    desc: 'You and your pet gain power. Gain additional power while wielding a sword. Successfully evading an attack grants might.',
+    facts: [
+      { icon: 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png', text: '+120 Power' },
+      { icon: 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png', text: '+120 Power while wielding a sword' },
+      { icon: 'https://render.guildwars2.com/file/2FA9DF9D6BC17839BBEA14723F1C53D645DDB5E1/102852.png', text: 'Might (8s) when you successfully evade an attack' }
+    ]
+  } },
+  'sword-3': { manual: {
+    title: 'Serpent\u2019s Strike', recharge: 8,
+    desc: 'Leap to your target and cripple them. If your target is disabled, defiant, or movement impaired, immobilize them instead.',
+    facts: [
+      { icon: 'https://render.guildwars2.com/file/0AAB34BEB1C9F4A25EC612DDBEACF3E20B2810FA/156666.png', text: 'Range: 600' },
+      { icon: 'https://render.guildwars2.com/file/9F19DB1D3E1629390F2360F2D866651BBC0F6155/1938788.png', text: 'Evade: \u00bds while leaping' },
+      { icon: 'https://render.guildwars2.com/file/070325E519C178D502A8160523766070D30C0C19/102838.png', text: 'Crippled (3s): Movement speed decreased by 50%' },
+      { icon: 'https://render.guildwars2.com/file/397A613651BFCA2832B6469CE34735580A2C120E/102844.png', text: 'Immobile (3s): Unable to move' },
+      { icon: 'https://render.guildwars2.com/file/559B0AF9FB5E1243D2649FAAE660CCB338AACC19/102840.png', text: 'Poisoned (6s): Deals damage every second; -33% healing effectiveness' },
+      { icon: 'https://render.guildwars2.com/file/A513F3653D33FBA4220D2D307799F8A327A36A3B/156656.png', text: 'Combo Finisher: Leap' }
+    ]
+  } },
   'relic-dragonhunter': { item: 100090 },
   'sigil-severance': { item: 84505 },
   'call-lightning': { skill: 12598 },
