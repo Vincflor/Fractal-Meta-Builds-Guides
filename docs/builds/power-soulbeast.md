@@ -90,7 +90,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </ul>
 <div class="note-label">Weapon Set 2</div>
 <ul>
-<li><strong>Sword/Axe</strong> — an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary <span class="tt" data-tt="power"><span class="t-attr">+120 <img class="inline-icon" src="../../icons/gear/attr-power.png" alt=""> Power</span></span> from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="../../icons/gear/skill-serpent-strike.png" alt=""><span class="t-skill">Serpent’s Strike</span></span> (Sword 3). In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
+<li><strong>Sword/Axe</strong> — an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary <span class="tt" data-tt="power">120 Power</span> from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="../../icons/gear/skill-serpent-strike.png" alt=""><span class="t-skill">Serpent’s Strike</span></span> (Sword 3). In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
 </ul>
 </div>
 </div>

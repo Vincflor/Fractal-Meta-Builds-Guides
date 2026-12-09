@@ -548,19 +548,28 @@
     }
     return h;
   }
+  var tipW = 0, tipH = 0, placeRaf = 0;
+  function measure() { tipW = tip.offsetWidth; tipH = tip.offsetHeight; }
   function place() {
     if (tip.style.display === 'none') { return; }
-    var pad = 16, w = tip.offsetWidth, h = tip.offsetHeight;
+    var pad = 16, w = tipW, h = tipH;
     var vw = window.innerWidth, vh = window.innerHeight;
     var left = lastX + pad, top = lastY + pad;
     if (left + w > vw - 8) { left = lastX - w - pad; }
     if (left < 8) { left = 8; }
     if (top + h > vh - 8) { top = lastY - h - pad; }
     if (top < 8) { top = 8; }
-    tip.style.left = (left + window.pageXOffset) + 'px';
-    tip.style.top = (top + window.pageYOffset) + 'px';
+    tip.style.transform = 'translate3d(' + Math.round(left) + 'px,' + Math.round(top) + 'px,0)';
   }
-  function hide() { current = null; tip.style.display = 'none'; }
+  function queuePlace() {
+    if (placeRaf) { return; }
+    placeRaf = requestAnimationFrame(function () { placeRaf = 0; place(); });
+  }
+  function hide() {
+    current = null;
+    tip.style.display = 'none';
+    if (placeRaf) { cancelAnimationFrame(placeRaf); placeRaf = 0; }
+  }
   function find(node) {
     while (node && node !== document) {
       if (node.getAttribute && node.getAttribute('data-tt')) { return node; }
@@ -573,15 +582,18 @@
     lastX = ev.clientX; lastY = ev.clientY;
     tip.innerHTML = '<div class="gw2-tip-desc">Loading\u2026</div>';
     tip.style.display = 'block';
+    measure();
     place();
     resolve(el).then(function (e) {
       if (current !== el) { return; }
       if (!e) { hide(); return; }
       tip.innerHTML = render(e);
+      measure();
       place();
     }).catch(function () {
       if (current !== el) { return; }
       tip.innerHTML = '<div class="gw2-tip-desc">Could not load this tooltip.</div>';
+      measure();
       place();
     });
   }
@@ -670,8 +682,9 @@
     if (el && el !== current) { show(el, ev); }
   });
   document.addEventListener('mousemove', function (ev) {
-    if (current) { lastX = ev.clientX; lastY = ev.clientY; place(); }
+    if (current) { lastX = ev.clientX; lastY = ev.clientY; queuePlace(); }
   });
+  window.addEventListener('scroll', function () { if (current) { hide(); } }, { passive: true });
   document.addEventListener('mouseout', function (ev) {
     if (!current) { return; }
     var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
