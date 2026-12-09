@@ -68,6 +68,18 @@ def _item_html(item, prefix):
     return ''.join(out)
 
 
+def _buff_html(buff, prefix):
+    name = _esc(buff.get('name'))
+    tt = _esc(buff.get('tt'))
+    if buff.get('qna'):
+        return ('<span class="gear-buff gear-buff-qna" data-tt="%s" '
+                'role="img" aria-label="%s">?</span>' % (tt, name))
+    if not buff.get('icon'):
+        return ''
+    return ('<img class="gear-buff" src="%s%s" alt="%s" data-tt="%s">' %
+            (prefix, buff['icon'].lstrip('/'), name, tt))
+
+
 def _column_html(col, prefix, default_heading=None):
     out = ['<div class="gear-col">']
     blocks = col.get('blocks') or []
@@ -84,7 +96,7 @@ def _column_html(col, prefix, default_heading=None):
     return ''.join(out)
 
 
-def render_gear(tabs, prefix, note=''):
+def render_gear(tabs, prefix, note='', buffs=None):
     """Render the full gear-tabs block. No newlines: keeps Markdown parsing safe."""
     out = ['<div class="gear-tabs">']
     for i, tab in enumerate(tabs, 1):
@@ -96,6 +108,11 @@ def render_gear(tabs, prefix, note=''):
         num = _esc(tab.get('num'))
         label = (' <small>%s</small>' % _esc(tab['label'])) if tab.get('label') else ''
         out.append('<label for="gt%d">%s%s</label>' % (i, num, label))
+    if buffs:
+        out.append('<span class="gear-buffs">')
+        for buff in buffs:
+            out.append(_buff_html(buff, prefix))
+        out.append('</span>')
     out.append('<label for="show-inf" class="inf-toggle">Show Infusions</label>')
     out.append('</div>')
     for i, tab in enumerate(tabs, 1):
@@ -139,7 +156,8 @@ def on_page_markdown(markdown, page, config, files):
         gear = data.get('gear') or {}
         tabs = gear.get('tabs') or []
         note = gear.get('note') or ''
+        buffs = gear.get('buffs') or []
         prefix = _prefix_for(page.file.src_path)
-        return render_gear(tabs, prefix, note)
+        return render_gear(tabs, prefix, note, buffs)
 
     return MARKER.sub(replace, markdown)

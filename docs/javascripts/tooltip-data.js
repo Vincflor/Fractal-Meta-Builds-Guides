@@ -129,4 +129,40 @@ window.TIP_DATA = {
   'call-lightning': { skill: 12598 },
   'storm-spirit': { skill: 12493 },
   'unleashed-overbearing-smash': { skill: 63197 },
+
+  // ---- Additional buffs (equipment header) ----
+  'additional-buffs': { manual: {
+    title: 'Additional Buffs', meta: 'Account upgrades',
+    desc: 'These account-wide bonuses are assumed to be active for every template.',
+    facts: [
+      { icon: '../../icons/gear/fractal-god.png', text: 'Fractal God: +25 Agony Resistance, +7% outgoing damage and 100 health per second.' },
+      { icon: '../../icons/gear/omnipotion.png', text: 'Infinite Mist Omnipotion: combined Mist Offensive, Defensive and Mobility potion effect.' },
+      { icon: '../../icons/gear/jade-bot-core.png', text: 'Jade Bot Core: Tier 10: +235 Vitality.' }
+    ]
+  } },
+
+  // ---- Gameplay ----
+  'twice-as-vicious': { trait: 2127 },
+  'loud-whistle': { trait: 974 },
+  'go-for-the-throat': { trait: 1066 },
+  'lesser-sic-em': { skill: 79371 },
+  'beastmode': { skill: 42944 },
+  'leave-beastmode': { skill: 43014 },
+  'exposed': { manual: {
+    title: 'Exposed', meta: 'Effect',
+    icon: '../../icons/gameplay/exposed.png',
+    desc: 'The target takes increased strike damage.',
+    facts: ['Commonly applied by fractal mechanics and defiance breaks.']
+  } },
+  'stun': { manual: {
+    title: 'Stun', meta: 'Control effect',
+    icon: '../../icons/gameplay/stun.png',
+    desc: 'Stun disables all skills and interrupts the target. It deals defiance bar damage.',
+    facts: ['Stunned foes take increased damage from Superior Sigil of Impact.']
+  } },
+  'brutal-charge': { skill: 46432 },
+  'worldly-impact': { skill: 40729 },
+  'thump': { skill: 69212 },
+  'unleashed-thump': { skill: 63208 },
+  'barrage': { skill: 12469 },
 };

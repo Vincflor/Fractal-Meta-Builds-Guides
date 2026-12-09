@@ -141,6 +141,8 @@ body::before {
 .t-item  { color: #5ea8e8; }
 .t-sigil { color: #f0a830; }
 .t-attr  { color: #dfe6e8; }
+.t-effect { color: #6fd0e6; }
+.t-cc     { color: #d79a72; }
 .tt, [data-tt], [data-bt] { cursor: default; transition: opacity 0.12s ease; }
 .tt:hover, [data-tt]:hover, [data-bt]:hover { opacity: 0.78; }
 
@@ -211,6 +213,35 @@ body::before {
   font-weight: 600;
 }
 .gear-tablist label.inf-toggle { display: flex; align-items: center; gap: 0.4rem; margin-left: auto; font-weight: 400; }
+/* Account buffs shown as small icons next to the infusion toggle. */
+.gear-buffs { display: inline-flex; align-items: center; gap: 0.3rem; margin-left: auto; }
+.gear-buffs + label.inf-toggle { margin-left: 0; }
+.gear-buff {
+  box-sizing: border-box;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0;
+  padding: 1px;
+  object-fit: contain;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 3px;
+  cursor: default;
+}
+.gear-buff-qna {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: #e9f5b5;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(233, 245, 181, 0.5);
+  border-radius: 50%;
+}
 .gear-tablist label.inf-toggle::before {
   content: "";
   display: inline-flex;

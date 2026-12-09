@@ -1,4 +1,17 @@
 gear:
+  buffs:
+  - name: Fractal God
+    icon: icons/gear/fractal-god.png
+    tt: fractal-god
+  - name: Infinite Mist Omnipotion
+    icon: icons/gear/omnipotion.png
+    tt: omnipotion
+  - name: 'Jade Bot Core: Tier 10'
+    icon: icons/gear/jade-bot-core.png
+    tt: jade-bot-core
+  - name: Additional Buffs
+    qna: true
+    tt: additional-buffs
   tabs:
   - num: '#1'
     label: Main
@@ -186,21 +199,6 @@ gear:
             text: Mighty +9 Agony Infusion
       - heading: Other Items
       - items:
-        - name: Fractal God
-          slot: null
-          icon: icons/gear/fractal-god.png
-          tt: fractal-god
-          subs: []
-        - name: Infinite Mist Omnipotion
-          slot: null
-          icon: icons/gear/omnipotion.png
-          tt: omnipotion
-          subs: []
-        - name: 'Jade Bot Core: Tier 10'
-          slot: null
-          icon: icons/gear/jade-bot-core.png
-          tt: jade-bot-core
-          subs: []
         - name: Food
           slot: null
           icon: icons/gear/food-steak.png
@@ -384,21 +382,6 @@ gear:
             text: Mighty +9 Agony Infusion
       - heading: Other Items
       - items:
-        - name: Fractal God
-          slot: null
-          icon: icons/gear/fractal-god.png
-          tt: fractal-god
-          subs: []
-        - name: Infinite Mist Omnipotion
-          slot: null
-          icon: icons/gear/omnipotion.png
-          tt: omnipotion
-          subs: []
-        - name: 'Jade Bot Core: Tier 10'
-          slot: null
-          icon: icons/gear/jade-bot-core.png
-          tt: jade-bot-core
-          subs: []
         - name: Food
           slot: null
           icon: icons/gear/food-steak.png
@@ -497,21 +480,6 @@ gear:
           subs: []
       - heading: Other Items
       - items:
-        - name: Fractal God
-          slot: null
-          icon: icons/gear/fractal-god.png
-          tt: fractal-god
-          subs: []
-        - name: Infinite Mist Omnipotion
-          slot: null
-          icon: icons/gear/omnipotion.png
-          tt: omnipotion
-          subs: []
-        - name: 'Jade Bot Core: Tier 10'
-          slot: null
-          icon: icons/gear/jade-bot-core.png
-          tt: jade-bot-core
-          subs: []
         - name: Food
           slot: null
           icon: icons/gear/food-steak.png
@@ -610,21 +578,6 @@ gear:
           subs: []
       - heading: Other Items
       - items:
-        - name: Fractal God
-          slot: null
-          icon: icons/gear/fractal-god.png
-          tt: fractal-god
-          subs: []
-        - name: Infinite Mist Omnipotion
-          slot: null
-          icon: icons/gear/omnipotion.png
-          tt: omnipotion
-          subs: []
-        - name: 'Jade Bot Core: Tier 10'
-          slot: null
-          icon: icons/gear/jade-bot-core.png
-          tt: jade-bot-core
-          subs: []
         - name: Food
           slot: null
           icon: icons/gear/food-steak.png
