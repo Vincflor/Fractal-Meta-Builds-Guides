@@ -68,9 +68,13 @@ def _item_html(item, prefix):
     return ''.join(out)
 
 
-def _column_html(col, prefix):
+def _column_html(col, prefix, default_heading=None):
     out = ['<div class="gear-col">']
-    for block in col.get('blocks') or []:
+    blocks = col.get('blocks') or []
+    has_heading = any('heading' in block for block in blocks)
+    if default_heading and not has_heading:
+        out.append('<div class="gear-heading">%s</div>' % _esc(default_heading))
+    for block in blocks:
         if 'heading' in block:
             out.append('<div class="gear-heading">%s</div>' % _esc(block['heading']))
         else:
@@ -91,17 +95,7 @@ def render_gear(tabs, prefix, note=''):
     for i, tab in enumerate(tabs, 1):
         num = _esc(tab.get('num'))
         label = (' <small>%s</small>' % _esc(tab['label'])) if tab.get('label') else ''
-        tab_icon = tab.get('icon')
-        if tab_icon:
-            flat = str(tab.get('num') or i).lstrip('#')
-            name = 'Template %s' % flat
-            if tab.get('label'):
-                name += ' \u00b7 %s' % tab['label']
-            out.append('<label for="gt%d" class="has-icon" title="%s" aria-label="%s">'
-                       '<img src="%s%s" alt=""><span class="gear-tab-num">%s</span></label>' %
-                       (i, _esc(name), _esc(name), prefix, tab_icon.lstrip('/'), _esc(flat)))
-        else:
-            out.append('<label for="gt%d">%s%s</label>' % (i, num, label))
+        out.append('<label for="gt%d">%s%s</label>' % (i, num, label))
     out.append('<label for="show-inf" class="inf-toggle">Show Infusions</label>')
     out.append('</div>')
     for i, tab in enumerate(tabs, 1):
@@ -110,8 +104,10 @@ def render_gear(tabs, prefix, note=''):
         if tab_note:
             out.append(tab_note.replace('\n', ' '))
         out.append('<div class="gear-grid">')
-        for col in tab.get('columns') or []:
-            out.append(_column_html(col, prefix))
+        column_headings = ['Armor', 'Trinkets']
+        for idx, col in enumerate(tab.get('columns') or []):
+            heading = column_headings[idx] if idx < len(column_headings) else None
+            out.append(_column_html(col, prefix, heading))
         out.append('</div></div>')
     out.append('</div>')
     return ''.join(out)

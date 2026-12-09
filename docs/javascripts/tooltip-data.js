@@ -26,7 +26,27 @@ window.TIP_DATA = {
   'sigil-serpent-slaying': { item: 24658 },
 
   // ---- Equipment ----
-  'fractal-god': { item: 85743 },
+  'fractal-god': { manual: {
+    kind: 'item',
+    title: 'Fractal God',
+    icon: 'https://render.guildwars2.com/file/4F62FCB59814EF5F4DFDFBE7C4B6253F31BC587F/1465587.png',
+    desc: 'Gain 25 agony resistance, 7% outgoing damage, and 100 health per second.'
+  } },
+  'omnipotion': { manual: {
+    kind: 'item',
+    title: 'Infinite Mist Omnipotion',
+    rarity: 'Ascended',
+    icon: 'https://render.guildwars2.com/file/95C16C472B440EAEB46FA6CFBE1073527EB27909/1601441.png',
+    desc: 'Grants the combined full effects of the Mist Offensive, Defensive, and Mobility potions. Using it in the Fractals of the Mists applies the effect to your entire group.',
+    facts: [
+      '+15% outgoing damage',
+      '-25% incoming damage',
+      '+25% movement speed',
+      '+50% endurance recharge',
+      'Up to +225 Toughness, Vitality and Concentration at 150 Agony Resistance'
+    ],
+    foot: ['Gizmo', 'Required Level: 80', 'Account Bound']
+  } },
   'jade-bot-core': { item: 96613 },
   'food-steak': { manual: {
     kind: 'item',
@@ -61,13 +81,12 @@ window.TIP_DATA = {
   'infusion-mighty': { item: 37131 },
   'sigil-celerity-superior': { item: 24865 },
   'sigil-celerity-major': { item: 24864 },
-  'sword': { item: 46774 },
   'rune-scholar': { item: 24836 },
   'relic-firework': { item: 100947 },
   'relic-claw': { item: 103574 },
   'relic-brawler': { item: 100527 },
   'relic-director': { item: 0 },
-  'rune-fireworks': { item: 0 },
+  'rune-fireworks': { item: 89999 },
 
   // ---- Notes ----
   'predators-cunning': { trait: 2161 },

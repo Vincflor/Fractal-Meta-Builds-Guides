@@ -2,7 +2,6 @@ gear:
   tabs:
   - num: '#1'
     label: Main
-    icon: icons/gear/hammer.png
     note: |
       <div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span><div class="gear-info-text"><ul class="gear-info-list"><li>Use <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Firework</span></span> if the encounter requires you to kill adds (e.g. Arkk, MAMA).</li><li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> where you don’t benefit from Exposed (e.g. Artsariiv).</li></ul></div></div>
     columns:
@@ -18,7 +17,7 @@ gear:
             text: Superior Rune of the Scholar
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Shoulders
           icon: icons/gear/shoulders.png
@@ -29,7 +28,7 @@ gear:
             text: Superior Rune of the Scholar
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Coat
           icon: icons/gear/coat.png
@@ -40,7 +39,7 @@ gear:
             text: Superior Rune of the Scholar
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Gloves
           icon: icons/gear/gloves.png
@@ -51,7 +50,7 @@ gear:
             text: Superior Rune of the Scholar
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Leggings
           icon: icons/gear/leggings.png
@@ -62,7 +61,7 @@ gear:
             text: Superior Rune of the Scholar
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Boots
           icon: icons/gear/boots.png
@@ -73,7 +72,7 @@ gear:
             text: Superior Rune of the Scholar
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
     - blocks:
       - items:
         - name: Berserker's
@@ -83,10 +82,10 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Accessory
           icon: icons/gear/accessory-1.png
@@ -94,7 +93,7 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Accessory
           icon: icons/gear/accessory-2.png
@@ -102,7 +101,7 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Amulet
           icon: icons/gear/amulet.png
@@ -115,13 +114,13 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's
           slot: Ring
           icon: icons/gear/ring-2.png
@@ -129,13 +128,13 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Relic of the Dragonhunter
           slot: Relic
           icon: icons/gear/relic-dragonhunter.png
@@ -157,10 +156,10 @@ gear:
             text: Superior Sigil of Impact
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
       - heading: Secondary Weapon Set
       - items:
         - name: Berserker's Axe
@@ -173,7 +172,7 @@ gear:
             text: Superior Sigil of Force
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Berserker's Axe
           slot: Off Hand
           icon: icons/gear/axe.png
@@ -184,13 +183,18 @@ gear:
             text: Superior Sigil of Impact
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
       - heading: Other Items
       - items:
         - name: Fractal God
           slot: null
           icon: icons/gear/fractal-god.png
           tt: fractal-god
+          subs: []
+        - name: Infinite Mist Omnipotion
+          slot: null
+          icon: icons/gear/omnipotion.png
+          tt: omnipotion
           subs: []
         - name: 'Jade Bot Core: Tier 10'
           slot: null
@@ -215,7 +219,6 @@ gear:
             text: Superior Sharpening Stone
   - num: '#2'
     label: Pre-cast
-    icon: icons/gear/sword.png
     note: |
       <div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span><div class="gear-info-text"><span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span> is required for this template.</div></div>
     columns:
@@ -228,10 +231,10 @@ gear:
           subs:
           - tt: rune-fireworks
             icon: icons/gear/rune-fireworks.png
-            text: Superior Rune of the Fireworks
+            text: Superior Rune of Fireworks
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Shoulders
           icon: icons/gear/shoulders.png
@@ -239,10 +242,10 @@ gear:
           subs:
           - tt: rune-fireworks
             icon: icons/gear/rune-fireworks.png
-            text: Superior Rune of the Fireworks
+            text: Superior Rune of Fireworks
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Coat
           icon: icons/gear/coat.png
@@ -250,10 +253,10 @@ gear:
           subs:
           - tt: rune-fireworks
             icon: icons/gear/rune-fireworks.png
-            text: Superior Rune of the Fireworks
+            text: Superior Rune of Fireworks
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Gloves
           icon: icons/gear/gloves.png
@@ -261,10 +264,10 @@ gear:
           subs:
           - tt: rune-fireworks
             icon: icons/gear/rune-fireworks.png
-            text: Superior Rune of the Fireworks
+            text: Superior Rune of Fireworks
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Leggings
           icon: icons/gear/leggings.png
@@ -272,10 +275,10 @@ gear:
           subs:
           - tt: rune-fireworks
             icon: icons/gear/rune-fireworks.png
-            text: Superior Rune of the Fireworks
+            text: Superior Rune of Fireworks
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Boots
           icon: icons/gear/boots.png
@@ -283,10 +286,10 @@ gear:
           subs:
           - tt: rune-fireworks
             icon: icons/gear/rune-fireworks.png
-            text: Superior Rune of the Fireworks
+            text: Superior Rune of Fireworks
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
     - blocks:
       - items:
         - name: Diviner's
@@ -296,10 +299,10 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Accessory
           icon: icons/gear/accessory-1.png
@@ -307,7 +310,7 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Accessory
           icon: icons/gear/accessory-2.png
@@ -315,7 +318,7 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Amulet
           icon: icons/gear/amulet.png
@@ -328,13 +331,13 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's
           slot: Ring
           icon: icons/gear/ring-2.png
@@ -342,13 +345,13 @@ gear:
           subs:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Relic of the Claw
           slot: Relic
           icon: icons/gear/relic-claw.png
@@ -367,7 +370,7 @@ gear:
             text: Superior Sigil of Celerity
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
         - name: Diviner's Warhorn
           slot: Off Hand
           icon: icons/gear/warhorn.png
@@ -378,13 +381,18 @@ gear:
             text: Major Sigil of Celerity
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
-            text: Mighty +9 Infusion
+            text: Mighty +9 Agony Infusion
       - heading: Other Items
       - items:
         - name: Fractal God
           slot: null
           icon: icons/gear/fractal-god.png
           tt: fractal-god
+          subs: []
+        - name: Infinite Mist Omnipotion
+          slot: null
+          icon: icons/gear/omnipotion.png
+          tt: omnipotion
           subs: []
         - name: 'Jade Bot Core: Tier 10'
           slot: null
@@ -409,7 +417,6 @@ gear:
             text: Superior Sharpening Stone
   - num: '#3'
     label: Pre-cast
-    icon: icons/gear/longbow.png
     columns:
     - blocks:
       - items:
@@ -495,6 +502,11 @@ gear:
           icon: icons/gear/fractal-god.png
           tt: fractal-god
           subs: []
+        - name: Infinite Mist Omnipotion
+          slot: null
+          icon: icons/gear/omnipotion.png
+          tt: omnipotion
+          subs: []
         - name: 'Jade Bot Core: Tier 10'
           slot: null
           icon: icons/gear/jade-bot-core.png
@@ -518,7 +530,6 @@ gear:
             text: Superior Sharpening Stone
   - num: '#4'
     label: Pre-cast
-    icon: icons/gear/staff.png
     columns:
     - blocks:
       - items:
@@ -603,6 +614,11 @@ gear:
           slot: null
           icon: icons/gear/fractal-god.png
           tt: fractal-god
+          subs: []
+        - name: Infinite Mist Omnipotion
+          slot: null
+          icon: icons/gear/omnipotion.png
+          tt: omnipotion
           subs: []
         - name: 'Jade Bot Core: Tier 10'
           slot: null

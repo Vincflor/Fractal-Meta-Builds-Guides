@@ -76,6 +76,44 @@
     "Berserker's": 'Berserker\u2019s: Power \u00b7 Precision \u00b7 Ferocity',
     "Diviner's": 'Diviner\u2019s: Power \u00b7 Concentration \u00b7 Precision \u00b7 Ferocity'
   };
+  /* Ascended medium armour / weapon / trinket values, matching the in-game item panel. */
+  var ATTR_ORDER = ['Power', 'Precision', 'Ferocity', 'Concentration'];
+  var ARMOR_DEFENSE = { Helm: 102, Shoulders: 102, Coat: 355, Gloves: 165, Leggings: 229, Boots: 140 };
+  var ARMOR_BASE = {
+    "Berserker's": {
+      Helm: [63, 45, 45], Shoulders: [47, 34, 34], Coat: [141, 101, 101],
+      Gloves: [47, 34, 34], Leggings: [94, 67, 67], Boots: [47, 34, 34]
+    },
+    "Diviner's": {
+      Helm: [54, 30, 30, 54], Shoulders: [40, 22, 22, 40], Coat: [121, 67, 67, 121],
+      Gloves: [40, 22, 22, 40], Leggings: [81, 44, 44, 81], Boots: [40, 22, 22, 40]
+    }
+  };
+  var TRINKET_BASE = {
+    "Berserker's": {
+      Amulet: [157, 108, 108], Ring: [126, 85, 85],
+      Accessory: [110, 74, 74], Backpiece: [63, 40, 40]
+    },
+    "Diviner's": {
+      Amulet: [133, 71, 71, 133], Ring: [106, 56, 56, 106],
+      Accessory: [92, 49, 49, 92], Backpiece: [52, 27, 27, 52]
+    }
+  };
+  var WEAPON_BASE = {
+    "Berserker's": { one: [125, 90, 90], two: [251, 179, 179] },
+    "Diviner's": { one: [108, 59, 59, 108], two: [215, 118, 118, 215] }
+  };
+  var WEAPON_STRENGTH = {
+    Axe: [900, 1100], Dagger: [970, 1030], Focus: [873, 927], Greatsword: [1045, 1155],
+    Hammer: [1034, 1166], Longbow: [966, 1134], Mace: [940, 1060], Pistol: [920, 1080],
+    Rifle: [1035, 1265], Scepter: [940, 1060], Shield: [846, 954], 'Short Bow': [950, 1050],
+    Staff: [1034, 1166], Sword: [950, 1050], Torch: [828, 972], Trident: [950, 1050],
+    Warhorn: [855, 945]
+  };
+  function statLines(values) {
+    if (!values) { return []; }
+    return values.map(function (v, i) { return '+' + v + ' ' + ATTR_ORDER[i]; });
+  }
   function slotType(slot) {
     if (/Helm|Shoulders|Coat|Gloves|Leggings|Boots/i.test(slot)) { return 'Armor'; }
     if (/Hand|Two Handed/i.test(slot)) { return 'Weapon'; }
@@ -320,50 +358,92 @@
   function isGeneric(key) {
     return /^(b|d)-/.test(key) || /^(hammer|axe-main|axe-off|sword|warhorn|longbow|staff)$/.test(key);
   }
+  /* Load a rune / sigil / infusion group and keep its bonus lines separate. */
+  function loadUpgrade(group, def) {
+    var isInf = /infusion/i.test(group.tt || '') || /infusion/i.test(group.name || '');
+    var out = {
+      kind: isInf ? 'infusion' : 'upgrade', name: group.name, icon: group.icon, lines: []
+    };
+    if (!def || !def.item) { return Promise.resolve(out); }
+    return fetchOne('items', def.item).then(function (o) {
+      var d = o.details || {};
+      if (isInf) {
+        var inf = d.infix_upgrade || {};
+        (inf.attributes || []).forEach(function (a) {
+          out.lines.push('+' + a.modifier + ' ' + (ATTR_NAMES[a.attribute] || a.attribute));
+        });
+        if (!out.lines.length && inf.buff && inf.buff.description) {
+          out.lines = splitLines(inf.buff.description);
+        }
+      } else if (d.bonuses && d.bonuses.length) {
+        out.lines = d.bonuses.slice();
+      } else if (d.infix_upgrade && d.infix_upgrade.buff && d.infix_upgrade.buff.description) {
+        out.lines = splitLines(d.infix_upgrade.buff.description);
+      }
+      return out;
+    }).catch(function () { return out; });
+  }
   function fromDom(el) {
     var item = (el.closest && el.closest('.gear-item')) || el;
     var g = item.querySelector('.gear-name');
     var title = g ? g.textContent.replace(/\s+/g, ' ').trim() : '';
     var slotEl = item.querySelector('.gear-slot');
     var slot = slotEl ? slotEl.textContent.replace(/\s+/g, ' ').trim() : '';
-    var facts = [], inf = 0, infName = '', comps = [];
+    var base = (slot && title.slice(-slot.length) === slot) ? title.slice(0, -slot.length).trim() : title;
+    var category = slotType(slot);
+    var prefix = base.split(' ')[0];
+    var iconEl = item.querySelector('.gear-icon');
+    var entry = {
+      kind: 'item', category: category, title: base, rarity: category ? 'Ascended' : '',
+      icon: iconEl ? iconEl.getAttribute('src') : '',
+      stats: [], upgrades: [], infusions: [], foot: []
+    };
+
+    if (category === 'Armor') {
+      entry.title = base + ' ' + slot;
+      if (ARMOR_DEFENSE[slot]) { entry.power = { label: 'Defense:', value: ARMOR_DEFENSE[slot] }; }
+      entry.stats = statLines((ARMOR_BASE[prefix] || {})[slot]);
+      entry.foot = ['Ascended', 'Medium', slot, 'Required Level: 80'];
+    } else if (category === 'Weapon') {
+      var wtype = base.replace(/^\S+\s+/, '');
+      var hand = /Two Handed/i.test(slot) ? 'two' : 'one';
+      var ws = WEAPON_STRENGTH[wtype];
+      if (ws) { entry.power = { label: 'Weapon Strength:', value: ws[0] + ' \u2013 ' + ws[1] }; }
+      entry.stats = statLines((WEAPON_BASE[prefix] || {})[hand]);
+      entry.foot = ['Ascended', 'Weapon', 'Required Level: 80'];
+    } else if (category === 'Trinket') {
+      entry.title = base + ' ' + slot;
+      entry.stats = statLines((TRINKET_BASE[prefix] || {})[slot]);
+      entry.foot = ['Ascended', 'Trinket', slot, 'Required Level: 80'];
+    }
+
+    var groups = {}, order = [];
     var subs = item.querySelectorAll('.gear-sub');
     for (var i = 0; i < subs.length; i++) {
-      var s = subs[i], txt = s.textContent.replace(/\s+/g, ' ').trim();
-      if (s.getAttribute('data-tt') === 'infusion-mighty') {
-        inf++; infName = txt;
-        var idef = DATA[s.getAttribute('data-tt')];
-        if (hasData(idef)) { comps.push(idef); }
-        continue;
+      var s = subs[i], key = s.getAttribute('data-tt');
+      if (!key || !DATA[key]) { continue; }
+      if (!groups[key]) {
+        var im = s.querySelector('img');
+        groups[key] = {
+          tt: key, name: s.textContent.replace(/\s+/g, ' ').trim(),
+          icon: im ? im.getAttribute('src') : ''
+        };
+        order.push(key);
       }
-      facts.push({ text: txt });
-      var def = DATA[s.getAttribute('data-tt')];
-      if (hasData(def)) { comps.push(def); }
     }
-    if (inf) { facts.push({ text: inf + ' \u00d7 ' + infName }); }
-    var base = slot ? title.replace(slot, '').trim() : title;
-    if (/Main Hand|Off Hand|Two Handed/i.test(slot)) { title = base; }
-    if (STAT_LINES[base]) { facts.unshift({ text: STAT_LINES[base] }); }
-    var type = slotType(slot);
-    var iconEl = item.querySelector('.gear-icon');
-    var foot = [];
-    if (type) { foot.push(type); }
-    if (type === 'Armor' || type === 'Weapon' || type === 'Trinket') { foot.push('Required Level: 80'); }
-    if (type === 'Armor' || type === 'Weapon' || type === 'Trinket') { foot.push('Account Bound'); }
-    var entry = {
-      kind: 'item', title: title, rarity: type ? 'Ascended' : '',
-      icon: iconEl ? iconEl.getAttribute('src') : '',
-      usage: (type === 'Armor' || type === 'Weapon' || type === 'Trinket') ? 'Double-click to equip.' : '',
-      facts: facts, foot: foot
-    };
-    if (!comps.length) { return Promise.resolve(entry); }
-    return Promise.all(comps.map(load)).then(function (parts) {
-      parts.forEach(function (part) {
-        if (!part || !part.facts) { return; }
-        part.facts.forEach(function (f) { entry.facts.push({ text: f.text || f }); });
+    if (!order.length) { return Promise.resolve(entry); }
+    return Promise.all(order.map(function (key) {
+      return loadUpgrade(groups[key], DATA[key]);
+    })).then(function (parts) {
+      parts.forEach(function (u) {
+        if (!u) { return; }
+        if (u.kind === 'infusion') {
+          entry.infusions.push(u);
+        } else {
+          if (category === 'Armor' && /^Superior Rune/.test(u.name)) { u.name += ' (6/6)'; }
+          entry.upgrades.push(u);
+        }
       });
-      entry.facts = uniq(entry.facts.map(function (f) { return f.text; }))
-        .map(function (t) { return { text: t }; });
       return entry;
     });
   }
@@ -413,6 +493,21 @@
     }
     return h;
   }
+  function upgradeBlock(u) {
+    var h = '<div class="gw2-tip-upg' + (u.kind === 'infusion' ? ' is-infusion' : '') + '">';
+    h += '<div class="gw2-tip-upg-name">' +
+      (u.icon ? '<img src="' + esc(u.icon) + '" alt="">' : '') + esc(u.name) + '</div>';
+    if (u.lines && u.lines.length) {
+      var numbered = u.kind !== 'infusion' && /Rune/.test(u.name);
+      h += '<ul class="gw2-tip-upg-lines">';
+      u.lines.forEach(function (line, idx) {
+        var n = numbered ? '<span class="gw2-tip-bonus-num">(' + (idx + 1) + '):</span> ' : '';
+        h += '<li>' + n + clean(line) + '</li>';
+      });
+      h += '</ul>';
+    }
+    return h + '</div>';
+  }
   function renderItem(e) {
     var h = '<div class="gw2-tip-itemhead">';
     if (e.icon) { h += '<img class="gw2-tip-icon" src="' + esc(e.icon) + '" alt="">'; }
@@ -425,6 +520,19 @@
         '<span>' + (e.effect.label ? '<span class="gw2-tip-effect-label">' +
           esc(e.effect.label) + ':</span> ' : '') + clean(e.effect.text) + '</span></div>';
     }
+    if (e.power) {
+      h += '<div class="gw2-tip-power"><span class="gw2-tip-power-label">' +
+        esc(e.power.label) + '</span> <span class="gw2-tip-power-val">' +
+        clean(e.power.value) + '</span></div>';
+    }
+    if (e.stats && e.stats.length) {
+      h += '<ul class="gw2-tip-stats gw2-tip-base">';
+      e.stats.forEach(function (t) { h += '<li>' + clean(t) + '</li>'; });
+      h += '</ul>';
+    }
+    var upgrades = (e.upgrades || []).map(upgradeBlock).join('');
+    var infusions = (e.infusions || []).map(upgradeBlock).join('');
+    h += e.category === 'Armor' ? infusions + upgrades : upgrades + infusions;
     if (e.facts && e.facts.length) {
       h += '<ul class="gw2-tip-stats">';
       e.facts.forEach(function (f) {
