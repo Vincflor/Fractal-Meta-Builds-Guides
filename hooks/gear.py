@@ -39,6 +39,8 @@ def _item_html(item, prefix):
     classes = 'gear-item'
     if item.get('icon'):
         classes += ' has-icon'
+    if item.get('blank'):
+        classes += ' is-blank'
     tt = item.get('tt')
     generic = bool(tt and re.match(r'^(b|d)-', tt))
     icon_tt = tt
@@ -71,32 +73,110 @@ def _item_html(item, prefix):
 def _buff_html(buff, prefix):
     name = _esc(buff.get('name'))
     tt = _esc(buff.get('tt'))
-    if buff.get('qna'):
-        return ('<span class="gear-buff gear-buff-qna" data-tt="%s" '
-                'role="img" aria-label="%s">?</span>' % (tt, name))
     if not buff.get('icon'):
         return ''
     return ('<img class="gear-buff" src="%s%s" alt="%s" data-tt="%s">' %
             (prefix, buff['icon'].lstrip('/'), name, tt))
 
 
-def _column_html(col, prefix, default_heading=None):
-    out = ['<div class="gear-col">']
-    blocks = col.get('blocks') or []
-    has_heading = any('heading' in block for block in blocks)
-    if default_heading and not has_heading:
-        out.append('<div class="gear-heading">%s</div>' % _esc(default_heading))
-    for block in blocks:
+def _col_items(col):
+    items = []
+    for block in (col or {}).get('blocks') or []:
+        items.extend(block.get('items') or [])
+    return items
+
+
+def _col_groups(col):
+    """Flatten a column into ordered (heading, items) groups."""
+    groups = []
+    current = None
+    for block in (col or {}).get('blocks') or []:
         if 'heading' in block:
-            out.append('<div class="gear-heading">%s</div>' % _esc(block['heading']))
+            current = {'heading': block.get('heading'), 'items': []}
+            groups.append(current)
         else:
-            for item in block.get('items') or []:
-                out.append(_item_html(item, prefix))
+            if current is None:
+                current = {'heading': None, 'items': []}
+                groups.append(current)
+            current['items'].extend(block.get('items') or [])
+    return groups
+
+
+def _box_html(title, inner):
+    return ('<div class="gear-box"><div class="gear-box-title">%s</div>%s</div>'
+            % (_esc(title), inner))
+
+
+def _tile_html(item, prefix):
+    """Pic-2 style tile: icon on top, name underneath."""
+    classes = 'gear-tile'
+    if item.get('blank'):
+        classes += ' is-blank'
+    name = item.get('name') or ''
+    slot = item.get('slot') or ''
+    if slot.lower() == 'relic':
+        name = 'Relic'
+    tt = item.get('tt')
+    if not tt:
+        for sub in item.get('subs') or []:
+            if sub.get('tt'):
+                tt = sub['tt']
+                break
+    out = ['<div class="%s" data-slot="%s">' % (classes, _esc(slot))]
+    if item.get('icon'):
+        attr = (' data-tt="%s"' % _esc(tt)) if tt else ''
+        out.append('<img class="gear-tile-icon" src="%s%s" alt=""%s>' %
+                   (prefix, item['icon'].lstrip('/'), attr))
+    else:
+        out.append('<span class="gear-tile-blank"></span>')
+    out.append('<div class="gear-tile-name">%s</div>' % _esc(name))
     out.append('</div>')
     return ''.join(out)
 
 
-def render_gear(tabs, prefix, note='', buffs=None):
+def _panel_html(tab, prefix, notes):
+    cols = tab.get('columns') or []
+    armor = _col_items(cols[0]) if len(cols) > 0 else []
+    trinket_items = _col_items(cols[1]) if len(cols) > 1 else []
+    relics = [i for i in trinket_items if (i.get('slot') or '').lower() == 'relic']
+    trinkets = [i for i in trinket_items if (i.get('slot') or '').lower() != 'relic']
+
+    weapon_groups, consumables = [], []
+    if len(cols) > 2:
+        for group in _col_groups(cols[2]):
+            if 'weapon' in (group.get('heading') or '').lower():
+                weapon_groups.append(group)
+            else:
+                consumables.extend(group['items'])
+    consumables.extend(relics)
+
+    out = ['<div class="gear-layout">', '<div class="gear-main">']
+    if armor:
+        out.append(_box_html('Armor', ''.join(_item_html(i, prefix) for i in armor)))
+    if weapon_groups:
+        inner = []
+        for group in weapon_groups:
+            if group.get('heading'):
+                inner.append('<div class="gear-subhead">%s</div>' % _esc(group['heading']))
+            inner.extend(_item_html(i, prefix) for i in group['items'])
+        out.append(_box_html('Weapons', ''.join(inner)))
+    out.append('</div>')
+
+    out.append('<div class="gear-side">')
+    if trinkets:
+        tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
+        out.append(_box_html('Trinkets', '<div class="gear-tiles">%s</div>' % tiles))
+    if consumables:
+        tiles = ''.join(_tile_html(i, prefix) for i in consumables)
+        out.append(_box_html('Consumables', '<div class="gear-tiles">%s</div>' % tiles))
+    if notes:
+        out.append('<div class="gear-notes">%s</div>' % notes.replace('\n', ' '))
+    out.append('</div>')
+    out.append('</div>')
+    return ''.join(out)
+
+
+def render_gear(tabs, prefix, note='', buffs=None, notes=''):
     """Render the full gear-tabs block. No newlines: keeps Markdown parsing safe."""
     out = ['<div class="gear-tabs">']
     for i, tab in enumerate(tabs, 1):
@@ -120,12 +200,8 @@ def render_gear(tabs, prefix, note='', buffs=None):
         tab_note = tab.get('note') or (note if i == 1 else '')
         if tab_note:
             out.append(tab_note.replace('\n', ' '))
-        out.append('<div class="gear-grid">')
-        column_headings = ['Armor', 'Trinkets']
-        for idx, col in enumerate(tab.get('columns') or []):
-            heading = column_headings[idx] if idx < len(column_headings) else None
-            out.append(_column_html(col, prefix, heading))
-        out.append('</div></div>')
+        out.append(_panel_html(tab, prefix, notes))
+        out.append('</div>')
     out.append('</div>')
     return ''.join(out)
 
@@ -157,7 +233,8 @@ def on_page_markdown(markdown, page, config, files):
         tabs = gear.get('tabs') or []
         note = gear.get('note') or ''
         buffs = gear.get('buffs') or []
+        notes = gear.get('notes') or ''
         prefix = _prefix_for(page.file.src_path)
-        return render_gear(tabs, prefix, note, buffs)
+        return render_gear(tabs, prefix, note, buffs, notes)
 
     return MARKER.sub(replace, markdown)

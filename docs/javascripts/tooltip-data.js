@@ -130,17 +130,6 @@ window.TIP_DATA = {
   'storm-spirit': { skill: 12493 },
   'unleashed-overbearing-smash': { skill: 63197 },
 
-  // ---- Additional buffs (equipment header) ----
-  'additional-buffs': { manual: {
-    title: 'Additional Buffs', meta: 'Account upgrades',
-    desc: 'These account-wide bonuses are assumed to be active for every template.',
-    facts: [
-      { icon: '../../icons/gear/fractal-god.png', text: 'Fractal God: +25 Agony Resistance, +7% outgoing damage and 100 health per second.' },
-      { icon: '../../icons/gear/omnipotion.png', text: 'Infinite Mist Omnipotion: combined Mist Offensive, Defensive and Mobility potion effect.' },
-      { icon: '../../icons/gear/jade-bot-core.png', text: 'Jade Bot Core: Tier 10: +235 Vitality.' }
-    ]
-  } },
-
   // ---- Gameplay ----
   'twice-as-vicious': { trait: 2127 },
   'loud-whistle': { trait: 974 },

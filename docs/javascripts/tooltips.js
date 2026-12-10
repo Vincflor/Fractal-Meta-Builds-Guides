@@ -384,6 +384,26 @@
     }).catch(function () { return out; });
   }
   function fromDom(el) {
+    var tile = el.closest && el.closest('.gear-tile');
+    if (tile) {
+      var titleEl = tile.querySelector('.gear-tile-name');
+      var title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      var slot = tile.getAttribute('data-slot') || '';
+      var category = slotType(slot);
+      var tprefix = title.split(' ')[0];
+      var ticon = tile.querySelector('.gear-tile-icon');
+      var tentry = {
+        kind: 'item', category: category, title: title, rarity: category ? 'Ascended' : '',
+        icon: ticon ? ticon.getAttribute('src') : '',
+        stats: [], upgrades: [], infusions: [], foot: []
+      };
+      if (category === 'Trinket') {
+        tentry.title = title + ' ' + slot;
+        tentry.stats = statLines((TRINKET_BASE[tprefix] || {})[slot]);
+        tentry.foot = ['Ascended', 'Trinket', slot, 'Required Level: 80'];
+      }
+      return Promise.resolve(tentry);
+    }
     var item = (el.closest && el.closest('.gear-item')) || el;
     var g = item.querySelector('.gear-name');
     var title = g ? g.textContent.replace(/\s+/g, ' ').trim() : '';

@@ -228,20 +228,6 @@ body::before {
   border-radius: 3px;
   cursor: default;
 }
-.gear-buff-qna {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 0.78rem;
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1;
-  color: #e9f5b5;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(233, 245, 181, 0.5);
-  border-radius: 50%;
-}
 .gear-tablist label.inf-toggle::before {
   content: "";
   display: inline-flex;
@@ -312,20 +298,66 @@ body::before {
 #gt3:checked ~ #gp3 { display: block; }
 #gt4:checked ~ #gp4 { display: block; }
 
-/* ---- Equipment: item cards ---- */
-.gear-grid {
+/* ---- Equipment: two-column layout (armor/weapons left, trinkets/notes right) ---- */
+.gear-layout {
   display: grid;
-  grid-template-columns: 1.15fr 1fr 1.2fr;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
   gap: 1rem;
   align-items: start;
   margin: 1rem 0;
 }
-.gear-col {
+@media (max-width: 900px) { .gear-layout { grid-template-columns: 1fr; } }
+.gear-main, .gear-side { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.gear-box {
   overflow: hidden;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.3));
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 3px;
 }
+.gear-box-title {
+  padding: 0.5rem 1rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #f0a050;
+  background: rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.gear-subhead {
+  padding: 0.42rem 0.9rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e9f5b5;
+  background: rgba(0, 0, 0, 0.28);
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.gear-subhead:first-child { border-top: 0; }
+.gear-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gear-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 0.35rem 0.5rem;
+  text-align: center;
+  border-right: 1px solid var(--md-default-fg-color--lightest);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  transition: background-color 0.12s ease;
+}
+.gear-tile:hover { background-color: rgba(255, 255, 255, 0.04); }
+.gear-tile:nth-child(3n) { border-right: 0; }
+.gear-tile:nth-last-child(-n+3) { border-bottom: 0; }
+.gear-tile-icon { width: 3.4rem; height: 3.4rem; margin: 0; object-fit: contain; }
+.gear-tile-name { font-size: 0.85rem; line-height: 1.25; color: var(--md-default-fg-color); }
+.gear-tile-blank { width: 3.4rem; height: 3.4rem; border: 1px dashed rgba(255, 255, 255, 0.14); border-radius: 2px; background: rgba(255, 255, 255, 0.03); }
+.gear-tile.is-blank .gear-tile-icon { opacity: 0.18; filter: grayscale(1); }
+.gear-item.is-blank .gear-icon { opacity: 0.18; filter: grayscale(1); }
+.gear-notes { min-width: 0; }
+.gear-notes .bld-note:last-child { margin-bottom: 0; }
 .gear-item {
   display: flex;
   align-items: stretch;
@@ -514,10 +546,51 @@ body::before {
 .bld-def-table th { font-weight: 600; color: var(--md-default-fg-color--light); padding: 0.6rem 1rem; }
 .bld-def-table tr:nth-child(even) td { background: rgba(255, 255, 255, 0.025); }
 .bld-def-table tr:last-child td { border-bottom: 0; }
-.bld-def-table td:last-child { width: 46%; }
+.bld-def-table td:last-child { width: 42%; }
 .bld-def-table .cc { color: #9a8678; }
 .bld-def-table .cnd { color: #e0523a; }
 .bld-def-table .plus { margin: 0 0.25rem; color: var(--md-default-fg-color--light); }
+
+/* ---- Gameplay: defiance table + compact relic side panel ---- */
+.gp-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17rem);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 0.9rem;
+}
+@media (max-width: 900px) { .gp-layout { grid-template-columns: 1fr; } }
+.gp-layout .bld-defiance { margin-bottom: 0; }
+.gp-side {
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 2px solid rgba(233, 245, 181, 0.55);
+  border-radius: 0 3px 3px 0;
+}
+.gp-side-title {
+  padding: 0.55rem 0.85rem 0.2rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #e9f5b5;
+}
+.gp-side-desc { padding: 0 0.85rem; font-size: 0.78rem; line-height: 1.45; color: var(--md-default-fg-color--light); }
+.gp-side-list { list-style: none; margin: 0.3rem 0 0 !important; padding: 0.1rem 0.85rem 0.65rem !important; }
+.gp-side-list li { margin: 0.3rem 0 !important; font-size: 0.82rem; line-height: 1.4; }
+.gp-side-list li::marker { content: none; }
+.gp-side-list .tt, .bld-def-table .tt { white-space: nowrap; }
+.gp-side-list .inline-icon {
+  display: inline-block;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0 0.25rem 0 0;
+  vertical-align: -0.32rem;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.gp-side-list .t-skill, .gp-side-list .t-item { white-space: normal; }
 
 /* ---- Build: notes ---- */
 .bld-note {

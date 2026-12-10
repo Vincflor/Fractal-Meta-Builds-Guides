@@ -9,9 +9,46 @@ gear:
   - name: 'Jade Bot Core: Tier 10'
     icon: icons/gear/jade-bot-core.png
     tt: jade-bot-core
-  - name: Additional Buffs
-    qna: true
-    tt: additional-buffs
+  notes: |
+    <div class="bld-note">
+    <div class="note-title">Situational Weapons</div>
+    <div class="note-body">
+    <div class="note-label">Weapon Set 1</div>
+    <ul>
+    <li><strong>Hammer</strong> — the standard pick for most encounters. It deals strong damage, offers optional CC, and can strip boons.</li>
+    </ul>
+    <p class="skill-line">Hammer skills: <span class="skill-strip" data-weapon="Hammer" data-unleashed="2,4,5"></span></p>
+    <ul class="note-sub">
+    <li>Need extra CC? Swap Hammer 5 → <span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span>. Useful on Artsariiv and MAMA.</li>
+    <li>Don’t need the CC or the <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span> proc? Swap Hammer 3 → <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
+    </ul>
+    <ul>
+    <li><strong>Longbow</strong> — use it when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase (e.g. Ensolyss).</li>
+    </ul>
+    <div class="note-label">Weapon Set 2</div>
+    <ul>
+    <li><strong>Sword/Axe</strong> — an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary <span class="tt" data-tt="power">120 Power</span> from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="../../icons/gear/skill-serpent-strike.png" alt=""><span class="t-skill">Serpent’s Strike</span></span> (Sword 3). In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
+    </ul>
+    </div>
+    </div>
+    <div class="bld-note">
+    <div class="note-title">Food Notes</div>
+    <div class="note-body">
+    <ul>
+    <li>At Arkk, swap <span class="tt" data-tt="sharpening-stone"><img class="inline-icon" src="../../icons/gear/sharpening-stone.png" alt=""><span class="t-item">Superior Sharpening Stone</span></span> for <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span>.</li>
+    <li><em>Optional:</em> use foods that grant a temporary Power buff after killing an add. They stack with your normal food and are only worth it on fights with adds:</li>
+    </ul>
+    <div class="food-row">
+    <span class="tt" data-tt="food-tofu"><img class="inline-icon" src="../../icons/gear/food-tofu.png" alt=""><span class="t-item">Block of Tofu</span></span>
+    <span class="food-sep">|</span>
+    <span class="tt" data-tt="food-coriander"><img class="inline-icon" src="../../icons/gear/food-coriander-dinner.png" alt=""><span class="t-item">Plate of Coriander Crusted Meat Dinner</span></span>
+    <span class="food-sep">|</span>
+    <span class="tt" data-tt="food-steak-asparagus"><img class="inline-icon" src="../../icons/gear/food-steak-asparagus.png" alt=""><span class="t-item">Plate of Steak and Asparagus Dinner</span></span>
+    <span class="food-sep">|</span>
+    <span class="tt" data-tt="food-dragon-bun"><img class="inline-icon" src="../../icons/gear/food-dragon-bun.png" alt=""><span class="t-item">Dragon’s Breath Bun</span></span>
+    </div>
+    </div>
+    </div>
   tabs:
   - num: '#1'
     label: Main
@@ -405,64 +442,76 @@ gear:
       - items:
         - name: Helm
           slot: null
-          icon: null
+          icon: icons/gear/helm.png
+          blank: true
           tt: null
           subs: []
         - name: Shoulders
           slot: null
-          icon: null
+          icon: icons/gear/shoulders.png
+          blank: true
           tt: null
           subs: []
         - name: Coat
           slot: null
-          icon: null
+          icon: icons/gear/coat.png
+          blank: true
           tt: null
           subs: []
         - name: Gloves
           slot: null
-          icon: null
+          icon: icons/gear/gloves.png
+          blank: true
           tt: null
           subs: []
         - name: Leggings
           slot: null
-          icon: null
+          icon: icons/gear/leggings.png
+          blank: true
           tt: null
           subs: []
         - name: Boots
           slot: null
-          icon: null
+          icon: icons/gear/boots.png
+          blank: true
           tt: null
           subs: []
     - blocks:
       - items:
         - name: Backpiece
           slot: null
-          icon: null
+          icon: icons/gear/backpiece.png
+          blank: true
           tt: null
           subs: []
         - name: Accessory
           slot: null
-          icon: null
+          icon: icons/gear/accessory-1.png
+          blank: true
           tt: null
           subs: []
         - name: Accessory
           slot: null
-          icon: null
+          icon: icons/gear/accessory-2.png
+          blank: true
           tt: null
           subs: []
         - name: Amulet
           slot: null
-          icon: null
+          icon: icons/gear/amulet.png
+          blank: true
           tt: null
           subs: []
         - name: Ring
           slot: null
-          icon: null
+          icon: icons/gear/ring-1.png
+          blank: true
           tt: null
           subs: []
         - name: Ring
           slot: null
-          icon: null
+          icon: icons/gear/ring-2.png
+          blank: true
           tt: null
           subs: []
         - name: Relic of the Director
@@ -503,64 +552,76 @@ gear:
       - items:
         - name: Helm
           slot: null
-          icon: null
+          icon: icons/gear/helm.png
+          blank: true
           tt: null
           subs: []
         - name: Shoulders
           slot: null
-          icon: null
+          icon: icons/gear/shoulders.png
+          blank: true
           tt: null
           subs: []
         - name: Coat
           slot: null
-          icon: null
+          icon: icons/gear/coat.png
+          blank: true
           tt: null
           subs: []
         - name: Gloves
           slot: null
-          icon: null
+          icon: icons/gear/gloves.png
+          blank: true
           tt: null
           subs: []
         - name: Leggings
           slot: null
-          icon: null
+          icon: icons/gear/leggings.png
+          blank: true
           tt: null
           subs: []
         - name: Boots
           slot: null
-          icon: null
+          icon: icons/gear/boots.png
+          blank: true
           tt: null
           subs: []
     - blocks:
       - items:
         - name: Backpiece
           slot: null
-          icon: null
+          icon: icons/gear/backpiece.png
+          blank: true
           tt: null
           subs: []
         - name: Accessory
           slot: null
-          icon: null
+          icon: icons/gear/accessory-1.png
+          blank: true
           tt: null
           subs: []
         - name: Accessory
           slot: null
-          icon: null
+          icon: icons/gear/accessory-2.png
+          blank: true
           tt: null
           subs: []
         - name: Amulet
           slot: null
-          icon: null
+          icon: icons/gear/amulet.png
+          blank: true
           tt: null
           subs: []
         - name: Ring
           slot: null
-          icon: null
+          icon: icons/gear/ring-1.png
+          blank: true
           tt: null
           subs: []
         - name: Ring
           slot: null
-          icon: null
+          icon: icons/gear/ring-2.png
+          blank: true
           tt: null
           subs: []
         - name: Relic of the Brawler
