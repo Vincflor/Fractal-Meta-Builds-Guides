@@ -175,23 +175,11 @@ def _panel_html(tab, prefix, notes='', food_notes=''):
                 consumables.extend(group['items'])
     consumables.extend(relics)
 
-    out = ['<div class="gear-layout">']
+    out = ['<div class="gear-layout%s">' % ('' if (notes or food_notes) else ' gear-lite')]
     out.append('<div class="gear-armor">')
     if armor:
         out.append(_box_html('Armor', ''.join(_item_html(i, prefix) for i in armor)))
     out.append('</div>')
-
-    out.append('<div class="gear-trinkets">')
-    if trinkets:
-        tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
-        out.append(_box_html('Trinkets', '<div class="gear-tiles">%s</div>' % tiles))
-    if consumables:
-        tiles = ''.join(_tile_html(i, prefix) for i in consumables)
-        out.append('<div class="gear-box gear-box-plain"><div class="gear-tiles">%s</div></div>' % tiles)
-    out.append('</div>')
-
-    if food_notes:
-        out.append('<div class="gear-notes gear-food-notes">%s</div>' % food_notes.replace('\n', ' '))
 
     out.append('<div class="gear-weapons">')
     if weapon_groups:
@@ -205,6 +193,22 @@ def _panel_html(tab, prefix, notes='', food_notes=''):
 
     if notes:
         out.append('<div class="gear-notes gear-weapon-notes">%s</div>' % notes.replace('\n', ' '))
+
+    if food_notes:
+        out.append('<div class="gear-notes gear-food-notes">%s</div>' % food_notes.replace('\n', ' '))
+
+    if trinkets or consumables:
+        out.append('<div class="gear-bottom">')
+        if trinkets:
+            tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
+            out.append('<div class="gear-trinkets">%s</div>' %
+                       _box_html('Trinkets', '<div class="gear-tiles">%s</div>' % tiles))
+        if consumables:
+            tiles = ''.join(_tile_html(i, prefix) for i in consumables)
+            out.append('<div class="gear-consumables"><div class="gear-box gear-box-plain">'
+                       '<div class="gear-tiles">%s</div></div></div>' % tiles)
+        out.append('</div>')
+
     out.append('</div>')
     return ''.join(out)
 

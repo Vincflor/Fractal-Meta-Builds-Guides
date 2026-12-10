@@ -298,23 +298,27 @@ body::before {
 #gt3:checked ~ #gp3 { display: block; }
 #gt4:checked ~ #gp4 { display: block; }
 
-/* ---- Equipment: armor/weapons left, trinkets middle, notes right ---- */
+/* ---- Equipment: armor/weapons/food notes left, weapon notes + trinkets right ---- */
 .gear-layout {
   display: grid;
-  grid-template-columns: minmax(0, 17.5rem) minmax(0, 24rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
   gap: 0.85rem 1rem;
   align-items: start;
   margin: 1rem 0;
 }
 @media (max-width: 1024px) {
   .gear-layout { grid-template-columns: 1fr; }
-  .gear-layout > * { grid-column: auto !important; grid-row: auto !important; }
+  .gear-layout > * { grid-area: auto !important; }
+  .gear-bottom { flex-direction: column; }
 }
-.gear-armor { grid-column: 1; grid-row: 1; min-width: 0; }
-.gear-trinkets { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
-.gear-food-notes { grid-column: 3; grid-row: 1; align-self: end; min-width: 0; }
-.gear-weapons { grid-column: 1; grid-row: 2; min-width: 0; }
-.gear-weapon-notes { grid-column: 2 / -1; grid-row: 2; max-width: 40rem; min-width: 0; }
+.gear-armor { grid-area: 1 / 1; min-width: 0; }
+.gear-weapons { grid-area: 2 / 1; min-width: 0; }
+.gear-weapon-notes { grid-area: 1 / 2 / span 2 / auto; max-width: 46rem; min-width: 0; }
+.gear-food-notes { grid-area: 3 / 1; min-width: 0; }
+.gear-bottom { grid-area: 3 / 2; display: flex; gap: 1rem; align-items: flex-start; min-width: 0; }
+.gear-layout.gear-lite .gear-bottom { grid-area: 1 / 2 / span 2; align-self: start; }
+.gear-trinkets { flex: 0 1 26rem; min-width: 0; }
+.gear-consumables { flex: 0 1 20rem; min-width: 0; }
 .gear-main, .gear-side { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
 .gear-box {
   overflow: hidden;
@@ -384,16 +388,11 @@ body::before {
   box-shadow: inset 0 0 0.6rem rgba(0, 0, 0, 0.75);
 }
 .gear-tile.is-blank .gear-tile-icon {
-  box-sizing: border-box;
-  padding: 0.12rem;
-  filter: grayscale(1) brightness(0.42);
-  background: #090b0f;
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 2px;
-  box-shadow: inset 0 0 0.6rem rgba(0, 0, 0, 0.75);
+  filter: grayscale(1) brightness(1.55) contrast(0.75);
+  opacity: 0.42;
 }
-.gear-item.is-blank .gear-icon { opacity: 0.8; filter: grayscale(1) brightness(0.46); }
-.gear-item.is-blank .gear-text { opacity: 0.6; }
+.gear-item.is-blank .gear-icon { filter: grayscale(1) brightness(1.6) contrast(0.75); opacity: 0.45; }
+.gear-item.is-blank .gear-text { opacity: 0.65; }
 .gear-notes { min-width: 0; }
 .gear-notes .bld-note { margin-bottom: 0.7rem; background: none; border: 0; border-radius: 0; }
 .gear-notes .bld-note .note-title { padding: 0 0 0.15rem; }
@@ -450,15 +449,15 @@ body::before {
 .gear-tabs:has(#show-inf:checked) .gear-tile-sub[data-tt="infusion-mighty"] { display: flex; }
 
 /* ---- Build: layout, skills, pets ---- */
-.bld-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21.5rem); gap: 1rem; align-items: start; margin: 1rem 0; }
+.bld-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 22.5rem); gap: 1rem; align-items: start; margin: 1rem 0; }
 @media (max-width: 900px) { .bld-layout { grid-template-columns: 1fr; } }
 .bld-right { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
 .bld-slot:empty { display: none; }
 .bld-right .bld-bar { gap: 0.6rem; min-height: 0; margin-bottom: 0; padding: 0.6rem 0.7rem; }
 .bld-right .bld-icons { gap: 0.4rem; }
-.bld-right .bld-icons img { width: 3rem; height: 3rem; }
-.bld-right .bld-pets .bld-icons img { width: 4.75rem; height: 4.75rem; }
-.bld-right .bld-ph { width: 3rem; height: 3rem; }
+.bld-right .bld-icons img { width: 3.3rem; height: 3.3rem; }
+.bld-right .bld-pets .bld-icons img { width: 5.2rem; height: 5.2rem; }
+.bld-right .bld-ph { width: 3.3rem; height: 3.3rem; }
 .bld-right .bld-label { font-size: 1.2rem; }
 .bld-right .bld-swap { font-size: 1.2rem; }
 .bld-note.bld-merged { padding: 0.6rem 0.7rem 0.7rem; margin: 0; background: rgba(0, 0, 0, 0.28); border: 1px solid var(--md-default-fg-color--lightest); border-radius: 3px; }
@@ -610,7 +609,7 @@ body::before {
 /* ---- Gameplay: defiance table + compact relic side panel ---- */
 .gp-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 17.5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 16.5rem);
   gap: 1.4rem;
   align-items: start;
   margin-top: 0.9rem;
