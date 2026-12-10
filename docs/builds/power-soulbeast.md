@@ -58,7 +58,8 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </div>
 </div>
-<div class="bld-notes">
+<div class="bld-notes bld-right">
+<div class="bld-slot bld-slot-skills"></div>
 <div class="bld-note">
 <div class="note-title">Skill Notes</div>
 <div class="note-body">
@@ -68,6 +69,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </ul>
 </div>
 </div>
+<div class="bld-slot bld-slot-pets"></div>
 <div class="bld-note">
 <div class="note-title">Pet Notes</div>
 <div class="note-body">
@@ -115,7 +117,6 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 <div class="gp-side-title">Relic of Fireworks Skills</div>
 <div class="gp-side-desc"><span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gameplay/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> activates when you use a skill with a recharge of 20 seconds or longer.</div>
 <ul class="gp-side-list">
-<li><span class="tt" data-tt="brutal-charge"><img class="inline-icon" src="../../icons/gameplay/brutal-charge.png" alt=""><span class="t-skill">Brutal Charge</span></span> (Pig&nbsp;F2)</li>
 <li><span class="tt" data-tt="worldly-impact"><img class="inline-icon" src="../../icons/gameplay/worldly-impact.png" alt=""><span class="t-skill">Worldly Impact</span></span> (F3)</li>
 <li><span class="tt" data-tt="thump"><img class="inline-icon" src="../../icons/gameplay/thump.png" alt=""><span class="t-skill">Thump</span></span>/<span class="tt" data-tt="unleashed-thump"><img class="inline-icon" src="../../icons/gameplay/unleashed-thump.png" alt=""><span class="t-skill">Unleashed Thump</span></span> (Hammer&nbsp;5)</li>
 <li><span class="tt" data-tt="whirling-defense"><img class="inline-icon" src="../../icons/overview/whirling-defense.png" alt=""><span class="t-skill">Whirling Defense</span></span> (Axe&nbsp;5)</li>

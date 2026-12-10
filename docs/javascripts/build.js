@@ -250,6 +250,15 @@
     return h;
   }
 
+  function moveBars(root) {
+    var bar = root.querySelector('.bld-bar:not(.bld-pets)');
+    var pets = root.querySelector('.bld-pets');
+    var sSlot = document.querySelector('.bld-slot-skills');
+    var pSlot = document.querySelector('.bld-slot-pets');
+    if (bar && sSlot) { sSlot.appendChild(bar); }
+    if (pets && pSlot) { pSlot.appendChild(pets); }
+  }
+
   function run(el) {
     var d = decode(el.getAttribute('data-build') || '');
     if (!d) {
@@ -259,6 +268,7 @@
     el.innerHTML = '<div class="bld-msg">Loading build\u2026</div>';
     loadAll(d).then(function (data) {
       el.innerHTML = render(d, data);
+      moveBars(el);
     }).catch(function () {
       el.innerHTML = '<div class="bld-msg">Could not load the build from the game data.</div>';
     });

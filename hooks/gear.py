@@ -122,14 +122,39 @@ def _tile_html(item, prefix):
             if sub.get('tt'):
                 tt = sub['tt']
                 break
-    out = ['<div class="%s" data-slot="%s">' % (classes, _esc(slot))]
+    out = ['<div class="%s" data-slot="%s"%s>' % (classes, _esc(slot),
+           (' data-tt="%s"' % _esc(tt)) if tt else '')]
+    out.append('<div class="gear-tile-name">%s</div>' % _esc(name))
     if item.get('icon'):
-        attr = (' data-tt="%s"' % _esc(tt)) if tt else ''
-        out.append('<img class="gear-tile-icon" src="%s%s" alt=""%s>' %
-                   (prefix, item['icon'].lstrip('/'), attr))
+        out.append('<img class="gear-tile-icon" src="%s%s" alt="">' %
+                   (prefix, item['icon'].lstrip('/')))
     else:
         out.append('<span class="gear-tile-blank"></span>')
-    out.append('<div class="gear-tile-name">%s</div>' % _esc(name))
+
+    lines = []
+    for sub in item.get('subs') or []:
+        text = sub.get('text') or ''
+        for line in lines:
+            if line['text'] == text:
+                line['count'] += 1
+                break
+        else:
+            lines.append({'text': text, 'count': 1, 'sub': sub})
+    if slot.lower() == 'relic' and item.get('name'):
+        lines.append({'text': item['name'], 'count': 1, 'sub': {'tt': item.get('tt'), 'icon': None}})
+    if lines:
+        out.append('<div class="gear-tile-subs">')
+        for line in lines:
+            sub = line['sub']
+            attr = (' data-tt="%s"' % _esc(sub['tt'])) if sub.get('tt') else ''
+            if line['count'] > 1:
+                attr += ' data-count="%d"' % line['count']
+            ic = ''
+            if sub.get('icon'):
+                ic = '<img src="%s%s" alt="">' % (prefix, sub['icon'].lstrip('/'))
+            out.append('<div class="gear-tile-sub"%s>%s<span>%s</span></div>' %
+                       (attr, ic, _esc(line['text'])))
+        out.append('</div>')
     out.append('</div>')
     return ''.join(out)
 
@@ -163,14 +188,14 @@ def _panel_html(tab, prefix, notes):
     out.append('</div>')
 
     out.append('<div class="gear-side">')
+    if notes:
+        out.append('<div class="gear-notes">%s</div>' % notes.replace('\n', ' '))
     if trinkets:
         tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
         out.append(_box_html('Trinkets', '<div class="gear-tiles">%s</div>' % tiles))
     if consumables:
         tiles = ''.join(_tile_html(i, prefix) for i in consumables)
-        out.append(_box_html('Consumables', '<div class="gear-tiles">%s</div>' % tiles))
-    if notes:
-        out.append('<div class="gear-notes">%s</div>' % notes.replace('\n', ' '))
+        out.append('<div class="gear-box gear-box-plain"><div class="gear-tiles">%s</div></div>' % tiles)
     out.append('</div>')
     out.append('</div>')
     return ''.join(out)

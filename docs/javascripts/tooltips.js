@@ -401,6 +401,7 @@
         tentry.title = title + ' ' + slot;
         tentry.stats = statLines((TRINKET_BASE[tprefix] || {})[slot]);
         tentry.foot = ['Ascended', 'Trinket', slot, 'Required Level: 80'];
+        return loadSubs(tile, tentry, category);
       }
       return Promise.resolve(tentry);
     }
@@ -437,8 +438,11 @@
       entry.foot = ['Ascended', 'Trinket', slot, 'Required Level: 80'];
     }
 
+    return loadSubs(item, entry, category);
+  }
+  function loadSubs(container, entry, category) {
     var groups = {}, order = [];
-    var subs = item.querySelectorAll('.gear-sub');
+    var subs = container.querySelectorAll('.gear-sub, .gear-tile-sub');
     for (var i = 0; i < subs.length; i++) {
       var s = subs[i], key = s.getAttribute('data-tt');
       if (!key || !DATA[key]) { continue; }
@@ -446,7 +450,8 @@
         var im = s.querySelector('img');
         groups[key] = {
           tt: key, name: s.textContent.replace(/\s+/g, ' ').trim(),
-          icon: im ? im.getAttribute('src') : ''
+          icon: im ? im.getAttribute('src') : '',
+          count: parseInt(s.getAttribute('data-count') || '1', 10) || 1
         };
         order.push(key);
       }
@@ -455,10 +460,11 @@
     return Promise.all(order.map(function (key) {
       return loadUpgrade(groups[key], DATA[key]);
     })).then(function (parts) {
-      parts.forEach(function (u) {
+      parts.forEach(function (u, idx) {
         if (!u) { return; }
         if (u.kind === 'infusion') {
-          entry.infusions.push(u);
+          var n = (groups[order[idx]] || {}).count || 1;
+          for (var k = 0; k < n; k++) { entry.infusions.push(u); }
         } else {
           if (category === 'Armor' && /^Superior Rune/.test(u.name)) { u.name += ' (6/6)'; }
           entry.upgrades.push(u);
