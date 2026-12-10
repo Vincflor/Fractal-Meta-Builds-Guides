@@ -298,15 +298,23 @@ body::before {
 #gt3:checked ~ #gp3 { display: block; }
 #gt4:checked ~ #gp4 { display: block; }
 
-/* ---- Equipment: two-column layout (armor/weapons left, notes/trinkets right) ---- */
+/* ---- Equipment: armor/weapons left, trinkets middle, notes right ---- */
 .gear-layout {
   display: grid;
-  grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
-  gap: 1rem;
+  grid-template-columns: minmax(0, 17.5rem) minmax(0, 24rem) minmax(0, 1fr);
+  gap: 0.85rem 1rem;
   align-items: start;
   margin: 1rem 0;
 }
-@media (max-width: 900px) { .gear-layout { grid-template-columns: 1fr; } }
+@media (max-width: 1024px) {
+  .gear-layout { grid-template-columns: 1fr; }
+  .gear-layout > * { grid-column: auto !important; grid-row: auto !important; }
+}
+.gear-armor { grid-column: 1; grid-row: 1; min-width: 0; }
+.gear-trinkets { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
+.gear-food-notes { grid-column: 3; grid-row: 1; align-self: end; min-width: 0; }
+.gear-weapons { grid-column: 1; grid-row: 2; min-width: 0; }
+.gear-weapon-notes { grid-column: 2 / -1; grid-row: 2; max-width: 40rem; min-width: 0; }
 .gear-main, .gear-side { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
 .gear-box {
   overflow: hidden;
@@ -353,12 +361,12 @@ body::before {
 .gear-tile:nth-child(3n) { border-right: 0; }
 .gear-tile:nth-last-child(-n+3) { border-bottom: 0; }
 .gear-tile-icon { width: 3.2rem; height: 3.2rem; margin: 0; object-fit: contain; }
-.gear-tile-name { width: 100%; font-size: 0.78rem; font-weight: 600; line-height: 1.2; color: var(--md-default-fg-color); }
-.gear-tile-subs { display: flex; flex-direction: column; gap: 0.12rem; width: 100%; }
+.gear-tile-name { width: 100%; text-align: center; font-size: 0.78rem; font-weight: 600; line-height: 1.2; color: var(--md-default-fg-color); }
+.gear-tile-subs { display: flex; flex-direction: column; align-items: center; gap: 0.12rem; width: 100%; }
 .gear-tile-sub {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 0.25rem;
   padding: 0 0.1rem;
   text-align: left;
@@ -367,10 +375,26 @@ body::before {
   color: var(--md-default-fg-color--light);
 }
 .gear-tile-sub img { width: 0.85rem; height: 0.85rem; margin: 0; flex: 0 0 auto; }
-.gear-tile-blank { width: 3rem; height: 3rem; border: 1px dashed rgba(255, 255, 255, 0.14); border-radius: 2px; background: rgba(255, 255, 255, 0.03); }
-.gear-tile.is-blank .gear-tile-icon { opacity: 0.18; filter: grayscale(1); }
-.gear-item.is-blank .gear-icon { opacity: 0.18; filter: grayscale(1); }
-.gear-notes { min-width: 0; max-width: 34rem; }
+.gear-tile-blank {
+  width: 3.2rem;
+  height: 3.2rem;
+  background: #090b0f;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0.6rem rgba(0, 0, 0, 0.75);
+}
+.gear-tile.is-blank .gear-tile-icon {
+  box-sizing: border-box;
+  padding: 0.12rem;
+  filter: grayscale(1) brightness(0.42);
+  background: #090b0f;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0.6rem rgba(0, 0, 0, 0.75);
+}
+.gear-item.is-blank .gear-icon { opacity: 0.8; filter: grayscale(1) brightness(0.46); }
+.gear-item.is-blank .gear-text { opacity: 0.6; }
+.gear-notes { min-width: 0; }
 .gear-notes .bld-note { margin-bottom: 0.7rem; background: none; border: 0; border-radius: 0; }
 .gear-notes .bld-note .note-title { padding: 0 0 0.15rem; }
 .gear-notes .bld-note .note-body { padding: 0; font-size: 0.82rem; }
@@ -418,22 +442,27 @@ body::before {
   background: rgba(255, 255, 255, 0.06);
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
 }
-.gear-sub[data-tt="infusion-mighty"] { display: none; }
-#show-inf:checked ~ .gear-panel .gear-sub[data-tt="infusion-mighty"] { display: flex; }
-.gear-tabs:has(#show-inf:checked) .gear-sub[data-tt="infusion-mighty"] { display: flex; }
+.gear-sub[data-tt="infusion-mighty"],
+.gear-tile-sub[data-tt="infusion-mighty"] { display: none; }
+#show-inf:checked ~ .gear-panel .gear-sub[data-tt="infusion-mighty"],
+#show-inf:checked ~ .gear-panel .gear-tile-sub[data-tt="infusion-mighty"] { display: flex; }
+.gear-tabs:has(#show-inf:checked) .gear-sub[data-tt="infusion-mighty"],
+.gear-tabs:has(#show-inf:checked) .gear-tile-sub[data-tt="infusion-mighty"] { display: flex; }
 
 /* ---- Build: layout, skills, pets ---- */
-.bld-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 19rem); gap: 1rem; align-items: start; margin: 1rem 0; }
+.bld-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 21.5rem); gap: 1rem; align-items: start; margin: 1rem 0; }
 @media (max-width: 900px) { .bld-layout { grid-template-columns: 1fr; } }
-.bld-right { display: flex; flex-direction: column; min-width: 0; }
+.bld-right { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
 .bld-slot:empty { display: none; }
-.bld-right .bld-bar { gap: 0.5rem; min-height: 0; margin-bottom: 0; padding: 0.45rem 0.6rem; }
-.bld-right .bld-icons { gap: 0.35rem; }
-.bld-right .bld-icons img { width: 2.1rem; height: 2.1rem; }
-.bld-right .bld-pets .bld-icons img { width: 3rem; height: 3rem; }
-.bld-right .bld-label { font-size: 1rem; }
-.bld-right .bld-note { margin: 0.55rem 0 1rem; }
-.bld-right .bld-note:last-child { margin-bottom: 0; }
+.bld-right .bld-bar { gap: 0.6rem; min-height: 0; margin-bottom: 0; padding: 0.6rem 0.7rem; }
+.bld-right .bld-icons { gap: 0.4rem; }
+.bld-right .bld-icons img { width: 3rem; height: 3rem; }
+.bld-right .bld-pets .bld-icons img { width: 4.75rem; height: 4.75rem; }
+.bld-right .bld-ph { width: 3rem; height: 3rem; }
+.bld-right .bld-label { font-size: 1.2rem; }
+.bld-right .bld-swap { font-size: 1.2rem; }
+.bld-note.bld-merged { padding: 0.6rem 0.7rem 0.7rem; margin: 0; background: rgba(0, 0, 0, 0.28); border: 1px solid var(--md-default-fg-color--lightest); border-radius: 3px; }
+.bld-note.bld-merged .note-body { padding: 0.55rem 0.1rem 0; font-size: 0.82rem; }
 .bld-msg {
   margin-bottom: 0.6rem;
   padding: 1rem;
@@ -562,9 +591,9 @@ body::before {
   background: none;
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
 }
-.bld-def-table { display: table; width: 100%; margin: 0; border-collapse: collapse; font-size: 0.82rem; }
+.bld-def-table { display: table; width: 100%; margin: 0; border-collapse: collapse; font-size: 0.87rem; }
 .bld-def-table th, .bld-def-table td {
-  padding: 0.55rem 0.7rem 0.55rem 0;
+  padding: 0.62rem 0.75rem 0.62rem 0;
   text-align: left;
   vertical-align: middle;
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
@@ -573,7 +602,7 @@ body::before {
 .bld-def-table td:last-child, .bld-def-table th:last-child { padding-right: 0; }
 .bld-def-table tr:nth-child(even) td { background: transparent; }
 .bld-def-table tr:last-child td { border-bottom: 0; }
-.bld-def-table td:last-child { width: 40%; }
+.bld-def-table td:last-child { width: 42%; }
 .bld-def-table .cc { color: #9a8678; }
 .bld-def-table .cnd { color: #e0523a; }
 .bld-def-table .plus { margin: 0 0.25rem; color: var(--md-default-fg-color--light); }
@@ -581,7 +610,7 @@ body::before {
 /* ---- Gameplay: defiance table + compact relic side panel ---- */
 .gp-layout {
   display: grid;
-  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 17.5rem);
   gap: 1.4rem;
   align-items: start;
   margin-top: 0.9rem;

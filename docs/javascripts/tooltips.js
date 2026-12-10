@@ -386,6 +386,7 @@
   function fromDom(el) {
     var tile = el.closest && el.closest('.gear-tile');
     if (tile) {
+      if (tile.classList.contains('is-blank')) { return Promise.resolve(null); }
       var titleEl = tile.querySelector('.gear-tile-name');
       var title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
       var slot = tile.getAttribute('data-slot') || '';

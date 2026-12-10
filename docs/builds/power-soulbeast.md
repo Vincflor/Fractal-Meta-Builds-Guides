@@ -59,9 +59,8 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </div>
 <div class="bld-notes bld-right">
+<div class="bld-note bld-merged">
 <div class="bld-slot bld-slot-skills"></div>
-<div class="bld-note">
-<div class="note-title">Skill Notes</div>
 <div class="note-body">
 <ul>
 <li>Replace <span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> with <span class="tt" data-tt="signet-of-the-wild"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Signet of the Wild</span></span> when the encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
@@ -69,9 +68,8 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </ul>
 </div>
 </div>
+<div class="bld-note bld-merged">
 <div class="bld-slot bld-slot-pets"></div>
-<div class="bld-note">
-<div class="note-title">Pet Notes</div>
 <div class="note-body">
 <ul>
 <li>You can unmerge and swap to Carrion Devourer to use <span class="tt" data-tt="poisonous-cloud"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Poisonous Cloud</span></span> (F2) during encounter phasing for extra dps then merge back. Helpful for encounter like Ensolyss.</li>

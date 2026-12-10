@@ -159,7 +159,7 @@ def _tile_html(item, prefix):
     return ''.join(out)
 
 
-def _panel_html(tab, prefix, notes):
+def _panel_html(tab, prefix, notes='', food_notes=''):
     cols = tab.get('columns') or []
     armor = _col_items(cols[0]) if len(cols) > 0 else []
     trinket_items = _col_items(cols[1]) if len(cols) > 1 else []
@@ -175,9 +175,25 @@ def _panel_html(tab, prefix, notes):
                 consumables.extend(group['items'])
     consumables.extend(relics)
 
-    out = ['<div class="gear-layout">', '<div class="gear-main">']
+    out = ['<div class="gear-layout">']
+    out.append('<div class="gear-armor">')
     if armor:
         out.append(_box_html('Armor', ''.join(_item_html(i, prefix) for i in armor)))
+    out.append('</div>')
+
+    out.append('<div class="gear-trinkets">')
+    if trinkets:
+        tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
+        out.append(_box_html('Trinkets', '<div class="gear-tiles">%s</div>' % tiles))
+    if consumables:
+        tiles = ''.join(_tile_html(i, prefix) for i in consumables)
+        out.append('<div class="gear-box gear-box-plain"><div class="gear-tiles">%s</div></div>' % tiles)
+    out.append('</div>')
+
+    if food_notes:
+        out.append('<div class="gear-notes gear-food-notes">%s</div>' % food_notes.replace('\n', ' '))
+
+    out.append('<div class="gear-weapons">')
     if weapon_groups:
         inner = []
         for group in weapon_groups:
@@ -187,21 +203,13 @@ def _panel_html(tab, prefix, notes):
         out.append(_box_html('Weapons', ''.join(inner)))
     out.append('</div>')
 
-    out.append('<div class="gear-side">')
     if notes:
-        out.append('<div class="gear-notes">%s</div>' % notes.replace('\n', ' '))
-    if trinkets:
-        tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
-        out.append(_box_html('Trinkets', '<div class="gear-tiles">%s</div>' % tiles))
-    if consumables:
-        tiles = ''.join(_tile_html(i, prefix) for i in consumables)
-        out.append('<div class="gear-box gear-box-plain"><div class="gear-tiles">%s</div></div>' % tiles)
-    out.append('</div>')
+        out.append('<div class="gear-notes gear-weapon-notes">%s</div>' % notes.replace('\n', ' '))
     out.append('</div>')
     return ''.join(out)
 
 
-def render_gear(tabs, prefix, note='', buffs=None, notes=''):
+def render_gear(tabs, prefix, note='', buffs=None, notes='', food_notes=''):
     """Render the full gear-tabs block. No newlines: keeps Markdown parsing safe."""
     out = ['<div class="gear-tabs">']
     for i, tab in enumerate(tabs, 1):
@@ -225,7 +233,9 @@ def render_gear(tabs, prefix, note='', buffs=None, notes=''):
         tab_note = tab.get('note') or (note if i == 1 else '')
         if tab_note:
             out.append(tab_note.replace('\n', ' '))
-        out.append(_panel_html(tab, prefix, notes))
+        out.append(_panel_html(tab, prefix,
+                               notes if i == 1 else '',
+                               food_notes if i == 1 else ''))
         out.append('</div>')
     out.append('</div>')
     return ''.join(out)
@@ -259,7 +269,8 @@ def on_page_markdown(markdown, page, config, files):
         note = gear.get('note') or ''
         buffs = gear.get('buffs') or []
         notes = gear.get('notes') or ''
+        food_notes = gear.get('food_notes') or ''
         prefix = _prefix_for(page.file.src_path)
-        return render_gear(tabs, prefix, note, buffs, notes)
+        return render_gear(tabs, prefix, note, buffs, notes, food_notes)
 
     return MARKER.sub(replace, markdown)
