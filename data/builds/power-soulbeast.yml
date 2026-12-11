@@ -9,77 +9,81 @@ gear:
   - name: 'Jade Bot Core: Tier 10'
     icon: icons/gear/jade-bot-core.png
     tt: jade-bot-core
-  notes: |
-    <div class="bld-note">
-    <div class="note-title">Situational Weapons</div>
-    <div class="note-body">
-    <div class="note-label">Weapon Set 1</div>
-    <ul>
-    <li><strong>Hammer</strong> — the standard pick for most encounters. It deals strong damage, offers optional CC, and can strip boons.</li>
-    </ul>
-    <p class="skill-line">Hammer skills: <span class="skill-strip" data-weapon="Hammer" data-unleashed="2,4,5"></span></p>
-    <ul class="note-sub">
-    <li>Need extra CC? Swap Hammer 5 → <span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span>. Useful on Artsariiv and MAMA.</li>
-    <li>Don’t need the CC or the <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span> proc? Swap Hammer 3 → <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
-    </ul>
-    <ul>
-    <li><strong>Longbow</strong> — use it when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase (e.g. Ensolyss).</li>
-    </ul>
-    <div class="note-label">Weapon Set 2</div>
-    <ul>
-    <li><strong>Sword/Axe</strong> — an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary <span class="tt" data-tt="power">120 Power</span> from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="../../icons/gear/skill-serpent-strike.png" alt=""><span class="t-skill">Serpent’s Strike</span></span> (Sword 3). In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
-    </ul>
-    </div>
-    </div>
-  food_notes: |
-    <div class="bld-note">
-    <div class="note-title">Food Notes</div>
-    <div class="note-body">
-    <ul>
-    <li>At Arkk, swap <span class="tt" data-tt="sharpening-stone"><img class="inline-icon" src="../../icons/gear/sharpening-stone.png" alt=""><span class="t-item">Superior Sharpening Stone</span></span> for <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span>.</li>
-    <li><em>Optional:</em> use foods that grant a temporary Power buff after killing an add. They stack with your normal food and are only worth it on fights with adds:</li>
-    </ul>
-    <div class="food-row">
-    <span class="tt" data-tt="food-tofu"><img class="inline-icon" src="../../icons/gear/food-tofu.png" alt=""><span class="t-item">Block of Tofu</span></span>
-    <span class="food-sep">|</span>
-    <span class="tt" data-tt="food-coriander"><img class="inline-icon" src="../../icons/gear/food-coriander-dinner.png" alt=""><span class="t-item">Plate of Coriander Crusted Meat Dinner</span></span>
-    <span class="food-sep">|</span>
-    <span class="tt" data-tt="food-steak-asparagus"><img class="inline-icon" src="../../icons/gear/food-steak-asparagus.png" alt=""><span class="t-item">Plate of Steak and Asparagus Dinner</span></span>
-    <span class="food-sep">|</span>
-    <span class="tt" data-tt="food-dragon-bun"><img class="inline-icon" src="../../icons/gear/food-dragon-bun.png" alt=""><span class="t-item">Dragon’s Breath Bun</span></span>
-    </div>
-    </div>
-    </div>
-  relic_note: |
-    <div class="bld-note">
-    <div class="note-title">Relic Note</div>
-    <div class="note-body">
-    <ul>
-    <li>Take <span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon" src="../../icons/gear/relic-dragonhunter.png" alt=""><span class="t-item">Relic of the Dragonhunter</span></span> when your trap can trigger it.</li>
-    <li>Otherwise use <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gameplay/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> with the skills listed in Gameplay.</li>
-    </ul>
-    </div>
-    </div>
+  notes:
+  - title: Situational Weapons
+    body: |
+      <div class="note-label">Weapon Set 1</div>
+      <ul>
+      <li><strong>Hammer</strong> — the standard pick for most encounters. It deals strong damage, offers optional CC, and can strip boons.</li>
+      </ul>
+      <p class="skill-line">Hammer skills: <span class="skill-strip" data-weapon="Hammer" data-unleashed="2,4,5"></span></p>
+      <ul class="note-sub">
+      <li>Need extra CC? Swap Hammer 5 → <span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span>. Useful on Artsariiv and MAMA.</li>
+      <li>Don’t need the CC or the <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span> proc? Swap Hammer 3 → <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. It also strips 2 boons.</li>
+      </ul>
+      <ul>
+      <li><strong>Longbow</strong> — use it when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase (e.g. Ensolyss).</li>
+      </ul>
+      <div class="note-label">Weapon Set 2</div>
+      <ul>
+      <li><strong>Sword/Axe</strong> — an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary <span class="tt" data-tt="power">120 Power</span> from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="../../icons/gear/skill-serpent-strike.png" alt=""><span class="t-skill">Serpent’s Strike</span></span> (Sword 3). In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
+      </ul>
+  - title: Relic Note
+    body: |
+      <ul>
+      <li>Use <span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon" src="../../icons/gear/relic-dragonhunter.png" alt=""><span class="t-item">Relic of the Dragonhunter</span></span> when your trap can trigger it.</li>
+      <li>Otherwise use <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gameplay/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> with the skills listed in Gameplay.</li>
+      </ul>
+  - title: Sigil Note
+    body: |
+      <ul>
+      <li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> where you don’t benefit from Exposed (e.g. Artsariiv).</li>
+      </ul>
+  - title: Food Note
+    body: |
+      <ul>
+      <li>At Arkk, swap <span class="tt" data-tt="sharpening-stone"><img class="inline-icon" src="../../icons/gear/sharpening-stone.png" alt=""><span class="t-item">Superior Sharpening Stone</span></span> for <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span>.</li>
+      <li><em>Optional:</em> use foods that grant a temporary Power buff after killing an add. They stack with your normal food and are only worth it on fights with adds:</li>
+      </ul>
+      <div class="food-row">
+      <span class="tt" data-tt="food-tofu"><img class="inline-icon" src="../../icons/gear/food-tofu.png" alt=""><span class="t-item">Block of Tofu</span></span>
+      <span class="food-sep">|</span>
+      <span class="tt" data-tt="food-coriander"><img class="inline-icon" src="../../icons/gear/food-coriander-dinner.png" alt=""><span class="t-item">Plate of Coriander Crusted Meat Dinner</span></span>
+      <span class="food-sep">|</span>
+      <span class="tt" data-tt="food-steak-asparagus"><img class="inline-icon" src="../../icons/gear/food-steak-asparagus.png" alt=""><span class="t-item">Plate of Steak and Asparagus Dinner</span></span>
+      <span class="food-sep">|</span>
+      <span class="tt" data-tt="food-dragon-bun"><img class="inline-icon" src="../../icons/gear/food-dragon-bun.png" alt=""><span class="t-item">Dragon’s Breath Bun</span></span>
+      </div>
   stats:
   - label: Power
-    value: '3,025'
-  - label: Precision
-    value: '2,285'
-  - label: Ferocity
-    value: '1,312'
+    value: '3301'
   - label: Toughness
-    value: '1,000'
+    value: '1150'
+  - label: Precision
+    value: '2110'
+  - label: Ferocity
+    value: '1955'
+  - label: Condition Damage
+    value: '150'
+  - label: Expertise
+    value: '0'
+  - label: Concentration
+    value: '0'
   - label: Vitality
-    value: '1,000'
-  - label: Crit chance
-    value: '66.2%'
-  - label: Crit damage
-    value: '237.5%'
+    value: '1447'
+  - label: Critical Chance
+    value: '57.85%'
+  - label: Critical Damage
+    value: '280.3%'
+  - label: Healing Power
+    value: '0'
+  - label: Condition Duration
+    value: '0%'
+  - label: Boon Duration
+    value: '0%'
   tabs:
   - num: '#1'
     label: Main
-    note: |
-      <div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span><div class="gear-info-text"><ul class="gear-info-list"><li>Use <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Firework</span></span> if the encounter requires you to kill adds (e.g. Arkk, MAMA).</li><li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> where you don’t benefit from Exposed (e.g. Artsariiv).</li></ul></div></div>
     columns:
     - blocks:
       - items:
@@ -280,8 +284,6 @@ gear:
             text: Superior Sharpening Stone
   - num: '#2'
     label: Pre-cast
-    note: |
-      <div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span><div class="gear-info-text"><span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span> is required for this template.</div></div>
     columns:
     - blocks:
       - items:

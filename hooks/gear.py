@@ -159,13 +159,58 @@ def _tile_html(item, prefix):
     return ''.join(out)
 
 
+_ATTR_ICONS = {
+    'power': '<path d="M13 2 5 13h5l-1 9 8-12h-5l1-8z" fill="currentColor" stroke="none"/>',
+    'precision': '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
+    'toughness': '<path d="M12 3l7 3v5.5c0 4.8-3.4 7.9-7 9.5-3.6-1.6-7-4.7-7-9.5V6z"/>',
+    'vitality': '<path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/>',
+    'ferocity': '<path d="M6 4l3 16M12 4l3 16M18 5l2.5 13"/>',
+    'condition damage': '<path d="M12 3s6 6.8 6 10.8A6 6 0 0 1 6 13.8C6 9.8 12 3 12 3z"/>',
+    'expertise': '<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+    'concentration': '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
+    'critical chance': '<path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/>',
+    'critical damage': '<path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z" fill="currentColor" stroke="none"/>',
+    'healing power': '<path d="M12 5v14M5 12h14"/>',
+    'condition duration': '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.2 1.9"/>',
+    'boon duration': '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/>',
+}
+
+
+def _attr_svg(label):
+    key = (label or '').strip().lower()
+    body = _ATTR_ICONS.get(key, '<circle cx="12" cy="12" r="7"/>')
+    return ('<svg class="gear-attr-ic" viewBox="0 0 24 24" aria-hidden="true" '
+            'focusable="false">%s</svg>' % body)
+
+
 def _stats_html(stats):
     rows = ''.join(
-        '<div class="gear-stat"><span class="gear-stat-label">%s</span>'
-        '<span class="gear-stat-value">%s</span></div>' %
-        (_esc(s.get('label')), _esc(s.get('value'))) for s in stats)
-    return '<div class="gear-box gear-stats"><div class="gear-box-title">Stats</div>' \
-           '<div class="gear-stat-list">%s</div></div>' % rows
+        '<div class="gear-attr">%s'
+        '<span class="gear-attr-name">%s</span>'
+        '<span class="gear-attr-val">%s</span></div>' %
+        (_attr_svg(s.get('label')), _esc(s.get('label')), _esc(s.get('value')))
+        for s in stats)
+    return '<div class="gear-box gear-attributes">' \
+           '<div class="gear-box-title">Attributes</div>' \
+           '<div class="gear-attr-list">%s</div></div>' % rows
+
+
+def _notes_for_tab(notes, num):
+    picked = []
+    for note in notes or []:
+        when = note.get('when')
+        if when and str(when) != str(num):
+            continue
+        picked.append(note)
+    return picked
+
+
+def _note_toggle(note):
+    title = _esc(note.get('title') or 'Note')
+    body = (note.get('body') or '').strip().replace('\n', ' ')
+    return ('<details class="gear-note" open>'
+            '<summary class="gear-note-sum">%s</summary>'
+            '<div class="gear-note-body">%s</div></details>' % (title, body))
 
 
 def _consumable_item(item):
@@ -184,7 +229,7 @@ def _consumable_item(item):
     return new
 
 
-def _panel_html(tab, prefix, notes='', food_notes='', relic_note='', stats=None):
+def _panel_html(tab, prefix, notes=None, stats=None):
     cols = tab.get('columns') or []
     armor = _col_items(cols[0]) if len(cols) > 0 else []
     trinket_items = _col_items(cols[1]) if len(cols) > 1 else []
@@ -200,8 +245,8 @@ def _panel_html(tab, prefix, notes='', food_notes='', relic_note='', stats=None)
                 consumables.extend(group['items'])
     consumables.extend(relics)
 
-    has_notes = bool(notes or food_notes or relic_note)
-    out = ['<div class="gear-layout%s">' % ('' if has_notes else ' gear-lite')]
+    note_list = notes or []
+    out = ['<div class="gear-layout">']
 
     # ---- left: armor + weapons ----
     out.append('<div class="gear-col gear-col-left">')
@@ -221,19 +266,12 @@ def _panel_html(tab, prefix, notes='', food_notes='', relic_note='', stats=None)
     out.append('</div>')
     out.append('</div>')
 
-    # ---- middle: weapon note, then relic + food notes ----
-    if has_notes:
-        out.append('<div class="gear-col gear-col-mid">')
-        if notes:
-            out.append('<div class="gear-weapon-notes">%s</div>' % notes.replace('\n', ' '))
-        if relic_note or food_notes:
-            out.append('<div class="gear-note-row">')
-            if relic_note:
-                out.append('<div class="gear-relic-notes">%s</div>' % relic_note.replace('\n', ' '))
-            if food_notes:
-                out.append('<div class="gear-food-notes">%s</div>' % food_notes.replace('\n', ' '))
-            out.append('</div>')
-        out.append('</div>')
+    # ---- middle: stacked, toggleable notes ----
+    out.append('<div class="gear-col gear-col-mid">')
+    if note_list:
+        out.append('<div class="gear-notes">%s</div>' %
+                   ''.join(_note_toggle(n) for n in note_list))
+    out.append('</div>')
 
     # ---- right: stats + trinkets + consumables ----
     out.append('<div class="gear-col gear-col-right">')
@@ -253,7 +291,7 @@ def _panel_html(tab, prefix, notes='', food_notes='', relic_note='', stats=None)
     return ''.join(out)
 
 
-def render_gear(tabs, prefix, note='', buffs=None, notes='', food_notes='', relic_note='', stats=None):
+def render_gear(tabs, prefix, note='', buffs=None, notes=None, food_notes='', relic_note='', stats=None):
     """Render the full gear-tabs block. No newlines: keeps Markdown parsing safe."""
     out = ['<div class="gear-tabs">']
     for i, tab in enumerate(tabs, 1):
@@ -274,13 +312,8 @@ def render_gear(tabs, prefix, note='', buffs=None, notes='', food_notes='', reli
     out.append('</div>')
     for i, tab in enumerate(tabs, 1):
         out.append('<div class="gear-panel" id="gp%d">' % i)
-        tab_note = tab.get('note') or (note if i == 1 else '')
-        if tab_note:
-            out.append(tab_note.replace('\n', ' '))
         out.append(_panel_html(tab, prefix,
-                               notes if i == 1 else '',
-                               food_notes if i == 1 else '',
-                               relic_note if i == 1 else '',
+                               _notes_for_tab(notes, tab.get('num')),
                                stats))
         out.append('</div>')
     out.append('</div>')
@@ -314,7 +347,7 @@ def on_page_markdown(markdown, page, config, files):
         tabs = gear.get('tabs') or []
         note = gear.get('note') or ''
         buffs = gear.get('buffs') or []
-        notes = gear.get('notes') or ''
+        notes = gear.get('notes') or []
         food_notes = gear.get('food_notes') or ''
         relic_note = gear.get('relic_note') or ''
         stats = gear.get('stats') or []
