@@ -50,6 +50,31 @@ gear:
     </div>
     </div>
     </div>
+  relic_note: |
+    <div class="bld-note">
+    <div class="note-title">Relic Note</div>
+    <div class="note-body">
+    <ul>
+    <li>Take <span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon" src="../../icons/gear/relic-dragonhunter.png" alt=""><span class="t-item">Relic of the Dragonhunter</span></span> when your trap can trigger it.</li>
+    <li>Otherwise use <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gameplay/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> with the skills listed in Gameplay.</li>
+    </ul>
+    </div>
+    </div>
+  stats:
+  - label: Power
+    value: '3,025'
+  - label: Precision
+    value: '2,285'
+  - label: Ferocity
+    value: '1,312'
+  - label: Toughness
+    value: '1,000'
+  - label: Vitality
+    value: '1,000'
+  - label: Crit chance
+    value: '66.2%'
+  - label: Crit damage
+    value: '237.5%'
   tabs:
   - num: '#1'
     label: Main
