@@ -598,6 +598,7 @@
     if (placeRaf) { cancelAnimationFrame(placeRaf); placeRaf = 0; }
   }
   function find(node) {
+    if (node && node.closest && node.closest('.gear-note-wrap')) { return null; }
     while (node && node !== document) {
       if (node.getAttribute && node.getAttribute('data-tt')) { return node; }
       node = node.parentNode;

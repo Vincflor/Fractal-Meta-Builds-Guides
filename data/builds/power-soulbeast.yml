@@ -10,11 +10,10 @@ gear:
     icon: icons/gear/jade-bot-core.png
     tt: jade-bot-core
   notes:
-  - title: Situational Weapons
-    anchor: weapon
+  - title: Weapon Set 1
+    anchor: weapon-1
     when: 1
     body: |
-      <div class="note-label">Weapon Set 1</div>
       <ul>
       <li><strong>Hammer</strong> — the standard pick for most encounters. It deals strong damage, offers optional CC, and can strip boons.</li>
       </ul>
@@ -26,7 +25,10 @@ gear:
       <ul>
       <li><strong>Longbow</strong> — use it when the phase timing lets you precast <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> into the phase (e.g. Ensolyss).</li>
       </ul>
-      <div class="note-label">Weapon Set 2</div>
+  - title: Weapon Set 2
+    anchor: weapon-2
+    when: 1
+    body: |
       <ul>
       <li><strong>Sword/Axe</strong> — an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary <span class="tt" data-tt="power">120 Power</span> from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="../../icons/gear/skill-serpent-strike.png" alt=""><span class="t-skill">Serpent’s Strike</span></span> (Sword 3). In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
       </ul>

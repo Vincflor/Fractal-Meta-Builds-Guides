@@ -35,7 +35,7 @@ def _name_html(item):
     return name
 
 
-def _item_content(item, prefix):
+def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact'):
     """Everything inside an item row, without the row wrapper."""
     tt = item.get('tt')
     generic = bool(tt and re.match(r'^(b|d)-', tt))
@@ -61,7 +61,10 @@ def _item_content(item, prefix):
         out.append('>')
         if sub.get('icon'):
             out.append(_img(sub['icon'], prefix))
-        out.append('%s</div>' % _esc(sub.get('text')))
+        out.append('%s' % _esc(sub.get('text')))
+        if sub_note and sub.get('tt') == sub_note_tt:
+            out.append(sub_note)
+        out.append('</div>')
     out.append('</div>')
     return ''.join(out)
 
@@ -75,8 +78,10 @@ def _item_classes(item):
     return classes
 
 
-def _item_html(item, prefix):
-    return '<div class="%s">%s</div>' % (_item_classes(item), _item_content(item, prefix))
+def _item_html(item, prefix, sub_note=None, sub_note_tt='sigil-impact'):
+    return '<div class="%s">%s</div>' % (
+        _item_classes(item),
+        _item_content(item, prefix, sub_note, sub_note_tt))
 
 
 def _buff_html(buff, prefix):
@@ -215,57 +220,43 @@ def _notes_for_tab(notes, num):
     return picked
 
 
+def _note_lookup(notes, anchor):
+    for note in notes or []:
+        if (note.get('anchor') or '') == anchor:
+            return note
+    return None
+
+
 def _note_body(note):
     title = _esc(note.get('title') or 'Note')
     body = (note.get('body') or '').strip().replace('\n', ' ')
     return title, body
 
 
-def _note_tag(note):
-    anchor = (note.get('anchor') or '').strip()
-    return _esc(anchor.title()) if anchor else 'Note'
-
-
-def _note_card(note, toggle_id=None):
-    """The middle-column button. It toggles a floating note layer."""
-    title = _esc(note.get('title') or 'Note')
-    tag = _note_tag(note)
-    if toggle_id:
-        return ('<label class="gear-note-card" for="%s">'
-                '<span class="gear-note-card-title">%s</span>'
-                '<span class="gear-note-card-hint">'
-                '<span class="gear-note-card-tag">%s</span>'
-                '<span class="gear-note-chev">\u25b8</span>'
-                '</span></label>' % (toggle_id, title, tag))
-    return ('<div class="gear-note-card is-locked">'
-            '<span class="gear-note-card-title">%s</span>'
-            '<span class="gear-note-card-hint">'
-            '<span class="gear-note-card-tag">%s</span>'
-            '<span class="gear-note-card-lock">Locked</span>'
-            '</span></div>' % (title, tag))
-
-
-def _note_layer(panel_index, notes, available_indexes):
-    """One fixed layer per panel, with a pop for every note on this tab."""
-    if not available_indexes:
+def _note_button(note, note_id):
+    """Small NOTE toggle. The panel itself is rendered separately."""
+    if not note:
         return ''
-    out = ['<div class="gear-note-layer">']
-    for idx in available_indexes:
-        out.append('<label class="gear-note-backdrop" for="gn%d-%d" data-note="%d" '
-                   'aria-label="Close note"></label>' % (panel_index, idx, idx))
-    for idx in available_indexes:
-        note = notes[idx - 1]
-        title, body = _note_body(note)
-        out.append('<div class="gear-note-pop" data-note="%d" role="dialog" '
-                   'aria-label="%s">'
-                   '<div class="gear-note-pop-head">'
-                   '<span class="gear-note-pop-title">%s</span>'
-                   '<label class="gear-note-pop-close" for="gn%d-%d" '
-                   'aria-label="Close note">&times;</label></div>'
-                   '<div class="gear-note-pop-body">%s</div></div>'
-                   % (idx, title, title, panel_index, idx, body))
-    out.append('</div>')
-    return ''.join(out)
+    title, _body = _note_body(note)
+    return ('<div class="gear-note-wrap">'
+            '<button type="button" class="gear-note-btn" aria-expanded="false" '
+            'aria-controls="%s" aria-label="Open %s" data-note-panel="%s">Note</button>'
+            '</div>' % (note_id, title, note_id))
+
+
+def _note_panel(note, note_id):
+    """Anchored popover panel, rendered outside any tooltip owner."""
+    if not note:
+        return ''
+    title, body = _note_body(note)
+    return ('<div class="gear-note-panel" id="%s" role="dialog" '
+            'aria-label="%s" hidden>'
+            '<div class="gear-note-panel-head">'
+            '<span class="gear-note-panel-title">%s</span>'
+            '<button type="button" class="gear-note-panel-close" '
+            'aria-label="Close note">&times;</button></div>'
+            '<div class="gear-note-panel-body">%s</div></div>'
+            % (note_id, title, title, body))
 
 
 def _consumable_item(item):
@@ -306,25 +297,15 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
                 consumables.extend(group['items'])
     consumables.extend(relics)
 
-    base_notes = list(notes or [])
-    order = {'weapon': 0, 'sigil': 1, 'food': 2, 'relic': 3}
-    all_notes = [n for _, n in sorted(
-        enumerate(base_notes),
-        key=lambda pair: (order.get((pair[1].get('anchor') or '').lower(), 9), pair[0]))]
-    available = _notes_for_tab(all_notes, tab.get('num'))
-    available_ids = set(id(n) for n in available)
-    available_indexes = [i for i, n in enumerate(all_notes, 1) if id(n) in available_ids]
+    note_list = _notes_for_tab(notes, tab.get('num'))
+    sigil_note = _note_lookup(note_list, 'sigil')
 
     out = []
+    note_panels = []
     info = (tab.get('info') or '').strip().replace('\n', ' ')
     if info:
         out.append('<div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span>'
                    '<div class="gear-info-text">%s</div></div>' % info)
-
-    # hidden toggles: one checkbox per available note, all siblings of the layer
-    for idx in available_indexes:
-        out.append('<input type="checkbox" class="gear-note-toggle" id="gn%d-%d" '
-                   'data-note="%d">' % (panel_index, idx, idx))
 
     out.append('<div class="gear-layout">')
 
@@ -338,23 +319,37 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     out.append('<div class="gear-weapons">')
     if weapon_groups:
         inner = []
+        sigil_count = 0
         for group in weapon_groups:
-            if group.get('heading'):
-                inner.append('<div class="gear-subhead">%s</div>' % _esc(group['heading']))
-            inner.extend(_item_html(i, prefix) for i in group['items'])
+            heading = group.get('heading')
+            if heading:
+                low = heading.lower()
+                anchor = 'weapon-1' if 'primary' in low else ('weapon-2' if 'secondary' in low else None)
+                note = _note_lookup(note_list, anchor) if anchor else None
+                button = ''
+                if note and anchor:
+                    note_id = 'gn%d-%s' % (panel_index, anchor)
+                    button = _note_button(note, note_id)
+                    note_panels.append(_note_panel(note, note_id))
+                inner.append('<div class="gear-subhead">'
+                             '<span class="gear-subhead-label">%s</span>%s</div>'
+                             % (_esc(heading), button))
+            for item in group['items']:
+                sub_note = None
+                has_impact = any((s.get('tt') or '') == 'sigil-impact'
+                                 for s in item.get('subs') or [])
+                if sigil_note and has_impact:
+                    sigil_count += 1
+                    note_id = 'gn%d-sigil-%d' % (panel_index, sigil_count)
+                    sub_note = _note_button(sigil_note, note_id)
+                    note_panels.append(_note_panel(sigil_note, note_id))
+                inner.append(_item_html(item, prefix, sub_note))
         out.append(_box_html('Weapons', ''.join(inner)))
     out.append('</div>')
     out.append('</div>')
 
-    # ---- middle: note buttons that each open a floating layer ----
-    out.append('<div class="gear-col gear-col-mid">')
-    if all_notes:
-        cards = []
-        for idx, note in enumerate(all_notes, 1):
-            toggle_id = ('gn%d-%d' % (panel_index, idx)) if idx in available_indexes else None
-            cards.append(_note_card(note, toggle_id))
-        out.append('<div class="gear-notes">%s</div>' % ''.join(cards))
-    out.append('</div>')
+    # ---- middle: intentionally blank for now ----
+    out.append('<div class="gear-col gear-col-mid"></div>')
 
     # ---- right: attributes + trinkets + consumables ----
     out.append('<div class="gear-col gear-col-right">')
@@ -371,7 +366,7 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     out.append('</div>')
 
     out.append('</div>')
-    out.append(_note_layer(panel_index, all_notes, available_indexes))
+    out.extend(note_panels)
     return ''.join(out)
 
 
