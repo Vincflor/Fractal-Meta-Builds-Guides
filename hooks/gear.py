@@ -27,15 +27,16 @@ def _img(src, prefix, cls=None):
     return '<img%s src="%s%s" alt="">' % (attr, prefix, src.lstrip('/'))
 
 
-def _name_html(item):
+def _name_html(item, note=''):
     name = _esc(item.get('name'))
     slot = item.get('slot')
+    out = '%s%s' % (name, note or '')
     if slot:
-        return '%s <span class="gear-slot">%s</span>' % (name, _esc(slot))
-    return name
+        out += ' <span class="gear-slot">%s</span>' % _esc(slot)
+    return out
 
 
-def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact'):
+def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact', name_note=''):
     """Everything inside an item row, without the row wrapper."""
     tt = item.get('tt')
     generic = bool(tt and re.match(r'^(b|d)-', tt))
@@ -53,7 +54,7 @@ def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact'):
     out.append('<div class="gear-text"><div class="gear-name"')
     if tt and not generic:
         out.append(' data-tt="%s"' % _esc(tt))
-    out.append('>%s</div>' % _name_html(item))
+    out.append('>%s</div>' % _name_html(item, name_note))
     for sub in item.get('subs') or []:
         out.append('<div class="gear-sub"')
         if sub.get('tt'):
@@ -78,10 +79,10 @@ def _item_classes(item):
     return classes
 
 
-def _item_html(item, prefix, sub_note=None, sub_note_tt='sigil-impact'):
+def _item_html(item, prefix, sub_note=None, sub_note_tt='sigil-impact', name_note=''):
     return '<div class="%s">%s</div>' % (
         _item_classes(item),
-        _item_content(item, prefix, sub_note, sub_note_tt))
+        _item_content(item, prefix, sub_note, sub_note_tt, name_note))
 
 
 def _buff_html(buff, prefix):
@@ -117,8 +118,8 @@ def _col_groups(col):
 
 
 def _box_html(title, inner):
-    return ('<div class="gear-box"><div class="gear-box-title">%s</div>%s</div>'
-            % (_esc(title), inner))
+    head = ('<div class="gear-box-title">%s</div>' % _esc(title)) if title else ''
+    return '<div class="gear-box">%s%s</div>' % (head, inner)
 
 
 def _tile_html(item, prefix):
@@ -198,15 +199,18 @@ def _attr_svg(label):
 
 
 def _stats_html(stats):
-    rows = ''.join(
-        '<div class="gear-attr">%s'
-        '<span class="gear-attr-name">%s</span>'
-        '<span class="gear-attr-val">%s</span></div>' %
-        (_attr_svg(s.get('label')), _esc(s.get('label')), _esc(s.get('value')))
-        for s in stats)
+    half = (len(stats) + 1) // 2
+    cols = []
+    for group in (stats[:half], stats[half:]):
+        rows = ''.join(
+            '<div class="gear-attr" title="%s" aria-label="%s">%s'
+            '<span class="gear-attr-val">%s</span></div>' %
+            (_esc(s.get('label')), _esc(s.get('label')),
+             _attr_svg(s.get('label')), _esc(s.get('value')))
+            for s in group)
+        cols.append('<div class="gear-attr-col">%s</div>' % rows)
     return '<div class="gear-box gear-attributes">' \
-           '<div class="gear-box-title">Attributes</div>' \
-           '<div class="gear-attr-list">%s</div></div>' % rows
+           '<div class="gear-attr-list">%s</div></div>' % ''.join(cols)
 
 
 def _notes_for_tab(notes, num):
@@ -275,10 +279,11 @@ def _consumable_item(item):
     return new
 
 
-def _cons_row_html(item, prefix):
+def _cons_row_html(item, prefix, name_note=''):
     item = _consumable_item(item)
     classes = _item_classes(item) + ' gear-cons-item'
-    return '<div class="%s">%s</div>' % (classes, _item_content(item, prefix))
+    return '<div class="%s">%s</div>' % (
+        classes, _item_content(item, prefix, name_note=name_note))
 
 
 def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
@@ -313,7 +318,7 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     out.append('<div class="gear-col gear-col-left">')
     out.append('<div class="gear-armor">')
     if armor:
-        out.append(_box_html('Armor', ''.join(_item_html(i, prefix) for i in armor)))
+        out.append(_box_html('', ''.join(_item_html(i, prefix) for i in armor)))
     out.append('</div>')
 
     out.append('<div class="gear-weapons">')
@@ -321,20 +326,15 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
         inner = []
         sigil_count = 0
         for group in weapon_groups:
-            heading = group.get('heading')
-            if heading:
-                low = heading.lower()
-                anchor = 'weapon-1' if 'primary' in low else ('weapon-2' if 'secondary' in low else None)
-                note = _note_lookup(note_list, anchor) if anchor else None
-                button = ''
-                if note and anchor:
+            low = (group.get('heading') or '').lower()
+            anchor = 'weapon-1' if 'primary' in low else ('weapon-2' if 'secondary' in low else None)
+            group_note = _note_lookup(note_list, anchor) if anchor else None
+            for pos, item in enumerate(group['items']):
+                name_note = ''
+                if pos == 0 and group_note and anchor:
                     note_id = 'gn%d-%s' % (panel_index, anchor)
-                    button = _note_button(note, note_id)
-                    note_panels.append(_note_panel(note, note_id))
-                inner.append('<div class="gear-subhead">'
-                             '<span class="gear-subhead-label">%s</span>%s</div>'
-                             % (_esc(heading), button))
-            for item in group['items']:
+                    name_note = _note_button(group_note, note_id)
+                    note_panels.append(_note_panel(group_note, note_id))
                 sub_note = None
                 has_impact = any((s.get('tt') or '') == 'sigil-impact'
                                  for s in item.get('subs') or [])
@@ -343,8 +343,8 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
                     note_id = 'gn%d-sigil-%d' % (panel_index, sigil_count)
                     sub_note = _note_button(sigil_note, note_id)
                     note_panels.append(_note_panel(sigil_note, note_id))
-                inner.append(_item_html(item, prefix, sub_note))
-        out.append(_box_html('Weapons', ''.join(inner)))
+                inner.append(_item_html(item, prefix, sub_note, name_note=name_note))
+        out.append(_box_html('', ''.join(inner)))
     out.append('</div>')
     out.append('</div>')
 
@@ -358,11 +358,22 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     if trinkets:
         tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
         out.append('<div class="gear-trinkets">%s</div>' %
-                   _box_html('Trinkets and rings', '<div class="gear-tiles">%s</div>' % tiles))
+                   _box_html('', '<div class="gear-tiles">%s</div>' % tiles))
     if consumables:
-        rows = ''.join(_cons_row_html(i, prefix) for i in consumables)
+        rows = []
+        for item in consumables:
+            slot = (item.get('slot') or '').lower()
+            name = (item.get('name') or '').strip().lower()
+            anchor = 'relic' if slot == 'relic' else ('food' if name == 'food' else None)
+            note = _note_lookup(note_list, anchor) if anchor else None
+            name_note = ''
+            if note:
+                note_id = 'gn%d-%s' % (panel_index, anchor)
+                name_note = _note_button(note, note_id)
+                note_panels.append(_note_panel(note, note_id))
+            rows.append(_cons_row_html(item, prefix, name_note))
         out.append('<div class="gear-consumables"><div class="gear-box gear-box-plain">%s</div></div>'
-                   % rows)
+                   % ''.join(rows))
     out.append('</div>')
 
     out.append('</div>')
