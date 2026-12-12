@@ -47,18 +47,6 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 
 <div class="bld-layout">
 <div class="bld-left">
-<div class="bld-auto" data-build="[&DQQgPx45Nzp5AHkApQGlAbYAtQC1AKwBLhYuFi8GLwYAAAAAAAAAAAAAAAACMwAFAANn9wAAm/YAAOj2AAA=]">Loading build…</div>
-<div class="bld-note">
-<div class="note-title">Situational Trait Options</div>
-<div class="note-body">
-<div class="trait-row">
-<span class="tt trait-icon" data-tt="predators-cunning"><img class="trait-big auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></span>
-<div class="trait-text">Can be taken instead of <span class="tt" data-tt="essence-of-speed"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Essence of Speed</span></span> if boons are not a problem and you are playing Sword for a very slight DPS increase.</div>
-</div>
-</div>
-</div>
-</div>
-<div class="bld-notes bld-right">
 <div class="bld-note bld-merged">
 <div class="bld-slot bld-slot-skills"></div>
 <div class="note-body">
@@ -76,25 +64,18 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </ul>
 </div>
 </div>
+<div class="bld-auto" data-build="[&DQQgPx45Nzp5AHkApQGlAbYAtQC1AKwBLhYuFi8GLwYAAAAAAAAAAAAAAAACMwAFAANn9wAAm/YAAOj2AAA=]">Loading build…</div>
+<div class="bld-note">
+<div class="note-title">Situational Trait Options</div>
+<div class="note-body">
+<div class="trait-row">
+<span class="tt trait-icon" data-tt="predators-cunning"><img class="trait-big auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""></span>
+<div class="trait-text">Can be taken instead of <span class="tt" data-tt="essence-of-speed"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Essence of Speed</span></span> if boons are not a problem and you are playing Sword for a very slight DPS increase.</div>
 </div>
 </div>
-
-## Gameplay { .section-divider }
-
-<img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> focuses on fitting damage into the 10 second burst window of <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../icons/overview/sic-em.png" alt=""><span class="t-skill">“Sic ’Em!”</span></span>. Stack these modifiers:
-
-- <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon" src="../../icons/gameplay/twice-as-vicious.png" alt=""><span class="t-skill">Twice as Vicious</span></span> is gained for 10 seconds after using any hard CC skill. See the defiance bar damage table below.
-- <span class="tt" data-tt="lesser-sic-em"><img class="inline-icon" src="../../icons/gameplay/lesser-sic-em.png" alt=""><span class="t-skill">Lesser “Sic ’Em!”</span></span> is cast on your target when you hit with a Beast skill through <span class="tt" data-tt="go-for-the-throat"><img class="inline-icon" src="../../icons/gameplay/go-for-the-throat.png" alt=""><span class="t-skill">Go for the Throat</span></span>, giving you the same damage bonus for 8 seconds.
-- <span class="tt" data-tt="loud-whistle"><img class="inline-icon" src="../../icons/gameplay/loud-whistle.png" alt=""><span class="t-skill">Loud Whistle</span></span> is active while you are above 90% health, increasing your pet’s strike damage.
-- <span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon" src="../../icons/gear/relic-dragonhunter.png" alt=""><span class="t-item">Relic of the Dragonhunter</span></span> or <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gameplay/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> — take Dragonhunter when your trap can trigger it, otherwise Firework with the skills listed below.
-
-You want to **always** be in <span class="tt" data-tt="beastmode"><img class="inline-icon" src="../../icons/gameplay/beastmode.png" alt=""><span class="t-skill">Beastmode</span></span> when dealing damage. A lot of attributes and modifiers are tied to it. Besides manually using <span class="tt" data-tt="leave-beastmode"><img class="inline-icon" src="../../icons/gameplay/leave-beastmode.png" alt=""><span class="t-skill">Leave Beastmode</span></span>, you will get kicked out of <span class="tt" data-tt="beastmode"><img class="inline-icon" src="../../icons/gameplay/beastmode.png" alt=""><span class="t-skill">Beastmode</span></span> when your <span class="t-skill">Rigorous Certainty</span> granted by a <em>Mistlock Singularity</em> activates.
-
-For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../icons/overview/sic-em.png" alt=""><span class="t-skill">“Sic ’Em!”</span></span> burst make sure you are in <span class="tt" data-tt="beastmode"><img class="inline-icon" src="../../icons/gameplay/beastmode.png" alt=""><span class="t-skill">Beastmode</span></span> and, if possible, have all of the modifiers mentioned above. On top of that it is beneficial to align the burst with moments where the target takes increased damage, for example when <span class="tt" data-tt="exposed"><img class="inline-icon" src="../../icons/gameplay/exposed.png" alt=""><span class="t-effect">Exposed</span></span> or <span class="tt" data-tt="stun"><img class="inline-icon" src="../../icons/gameplay/stun.png" alt=""><span class="t-cc">Stun</span></span> are present on the target. <span class="t-cc">Stun</span> increases your damage dealt when playing with <span class="tt" data-tt="sigil-impact"><img class="inline-icon" src="../../icons/gear/sigil-impact.png" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span>. Your skills will also deal slightly more damage when hitting on a weapon set with Axe or Sword due to <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>.
-
-<div class="gp-layout">
-<div class="gp-main">
-
+</div>
+</div>
+<div class="bld-right">
 <div class="bld-defiance">
 <div class="bld-def-title">Defiance Bar Damage</div>
 <table class="bld-def-table">
@@ -109,8 +90,23 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 <tr><td><span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span> (Hammer&nbsp;3)</td><td>33/s <span class="cnd"><img class="status-icon" src="../../icons/status/blinded.png" alt="">Blinded</span></td></tr>
 </table>
 </div>
-
 </div>
+</div>
+
+## Gameplay { .section-divider }
+
+<img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> focuses on fitting damage into the 10 second burst window of <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../icons/overview/sic-em.png" alt=""><span class="t-skill">“Sic ’Em!”</span></span>. Stack these modifiers:
+
+- <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon" src="../../icons/gameplay/twice-as-vicious.png" alt=""><span class="t-skill">Twice as Vicious</span></span> is gained for 10 seconds after using any hard CC skill. See the Defiance Bar Damage table above.
+- <span class="tt" data-tt="lesser-sic-em"><img class="inline-icon" src="../../icons/gameplay/lesser-sic-em.png" alt=""><span class="t-skill">Lesser “Sic ’Em!”</span></span> is cast on your target when you hit with a Beast skill through <span class="tt" data-tt="go-for-the-throat"><img class="inline-icon" src="../../icons/gameplay/go-for-the-throat.png" alt=""><span class="t-skill">Go for the Throat</span></span>, giving you the same damage bonus for 8 seconds.
+- <span class="tt" data-tt="loud-whistle"><img class="inline-icon" src="../../icons/gameplay/loud-whistle.png" alt=""><span class="t-skill">Loud Whistle</span></span> is active while you are above 90% health, increasing your pet’s strike damage.
+- <span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon" src="../../icons/gear/relic-dragonhunter.png" alt=""><span class="t-item">Relic of the Dragonhunter</span></span> or <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gameplay/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> — take Dragonhunter when your trap can trigger it, otherwise Firework with the skills listed below.
+
+You want to **always** be in <span class="tt" data-tt="beastmode"><img class="inline-icon" src="../../icons/gameplay/beastmode.png" alt=""><span class="t-skill">Beastmode</span></span> when dealing damage. A lot of attributes and modifiers are tied to it. Besides manually using <span class="tt" data-tt="leave-beastmode"><img class="inline-icon" src="../../icons/gameplay/leave-beastmode.png" alt=""><span class="t-skill">Leave Beastmode</span></span>, you will get kicked out of <span class="tt" data-tt="beastmode"><img class="inline-icon" src="../../icons/gameplay/beastmode.png" alt=""><span class="t-skill">Beastmode</span></span> when your <span class="t-skill">Rigorous Certainty</span> granted by a <em>Mistlock Singularity</em> activates.
+
+For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../icons/overview/sic-em.png" alt=""><span class="t-skill">“Sic ’Em!”</span></span> burst make sure you are in <span class="tt" data-tt="beastmode"><img class="inline-icon" src="../../icons/gameplay/beastmode.png" alt=""><span class="t-skill">Beastmode</span></span> and, if possible, have all of the modifiers mentioned above. On top of that it is beneficial to align the burst with moments where the target takes increased damage, for example when <span class="tt" data-tt="exposed"><img class="inline-icon" src="../../icons/gameplay/exposed.png" alt=""><span class="t-effect">Exposed</span></span> or <span class="tt" data-tt="stun"><img class="inline-icon" src="../../icons/gameplay/stun.png" alt=""><span class="t-cc">Stun</span></span> are present on the target. <span class="t-cc">Stun</span> increases your damage dealt when playing with <span class="tt" data-tt="sigil-impact"><img class="inline-icon" src="../../icons/gear/sigil-impact.png" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span>. Your skills will also deal slightly more damage when hitting on a weapon set with Axe or Sword due to <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>.
+
+<div class="gp-layout gp-layout-single">
 <div class="gp-side">
 <div class="gp-side-title">Relic of Fireworks Skills</div>
 <div class="gp-side-desc"><span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gameplay/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> activates when you use a skill with a recharge of 20 seconds or longer.</div>

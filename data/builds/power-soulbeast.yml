@@ -11,6 +11,8 @@ gear:
     tt: jade-bot-core
   notes:
   - title: Situational Weapons
+    anchor: weapon
+    when: 1
     body: |
       <div class="note-label">Weapon Set 1</div>
       <ul>
@@ -29,17 +31,23 @@ gear:
       <li><strong>Sword/Axe</strong> — an alternative to Axe/Axe. You get stronger auto attacks, extra mobility, a temporary <span class="tt" data-tt="power">120 Power</span> from <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span>, and an evade with <span class="tt" data-tt="sword-3"><img class="inline-icon" src="../../icons/gear/skill-serpent-strike.png" alt=""><span class="t-skill">Serpent’s Strike</span></span> (Sword 3). In return you lose the ranged option, your skills are weaker, you must stay in melee range, and you get animation locks. Do not use mainhand Sword in low gravity.</li>
       </ul>
   - title: Relic Note
+    anchor: relic
+    when: 1
     body: |
       <ul>
       <li>Use <span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon" src="../../icons/gear/relic-dragonhunter.png" alt=""><span class="t-item">Relic of the Dragonhunter</span></span> when your trap can trigger it.</li>
       <li>Otherwise use <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gameplay/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> with the skills listed in Gameplay.</li>
       </ul>
   - title: Sigil Note
+    anchor: sigil
+    when: 1
     body: |
       <ul>
       <li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> where you don’t benefit from Exposed (e.g. Artsariiv).</li>
       </ul>
   - title: Food Note
+    anchor: food
+    when: 1
     body: |
       <ul>
       <li>At Arkk, swap <span class="tt" data-tt="sharpening-stone"><img class="inline-icon" src="../../icons/gear/sharpening-stone.png" alt=""><span class="t-item">Superior Sharpening Stone</span></span> for <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span>.</li>
@@ -284,6 +292,8 @@ gear:
             text: Superior Sharpening Stone
   - num: '#2'
     label: Pre-cast
+    info: |
+      <span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span> is required for this template.
     columns:
     - blocks:
       - items:

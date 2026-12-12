@@ -35,12 +35,8 @@ def _name_html(item):
     return name
 
 
-def _item_html(item, prefix):
-    classes = 'gear-item'
-    if item.get('icon'):
-        classes += ' has-icon'
-    if item.get('blank'):
-        classes += ' is-blank'
+def _item_content(item, prefix):
+    """Everything inside an item row, without the row wrapper."""
     tt = item.get('tt')
     generic = bool(tt and re.match(r'^(b|d)-', tt))
     icon_tt = tt
@@ -49,7 +45,7 @@ def _item_html(item, prefix):
             if sub.get('tt'):
                 icon_tt = sub['tt']
                 break
-    out = ['<div class="%s">' % classes]
+    out = []
     if item.get('icon'):
         icon_attr = (' data-tt="%s"' % _esc(icon_tt)) if icon_tt else ''
         out.append('<img class="gear-icon" src="%s%s" alt=""%s>' %
@@ -66,8 +62,21 @@ def _item_html(item, prefix):
         if sub.get('icon'):
             out.append(_img(sub['icon'], prefix))
         out.append('%s</div>' % _esc(sub.get('text')))
-    out.append('</div></div>')
+    out.append('</div>')
     return ''.join(out)
+
+
+def _item_classes(item):
+    classes = 'gear-item'
+    if item.get('icon'):
+        classes += ' has-icon'
+    if item.get('blank'):
+        classes += ' is-blank'
+    return classes
+
+
+def _item_html(item, prefix):
+    return '<div class="%s">%s</div>' % (_item_classes(item), _item_content(item, prefix))
 
 
 def _buff_html(buff, prefix):
@@ -184,33 +193,63 @@ def _attr_svg(label):
 
 
 def _stats_html(stats):
-    rows = ''.join(
-        '<div class="gear-attr">%s'
-        '<span class="gear-attr-name">%s</span>'
-        '<span class="gear-attr-val">%s</span></div>' %
-        (_attr_svg(s.get('label')), _esc(s.get('label')), _esc(s.get('value')))
-        for s in stats)
+    half = (len(stats) + 1) // 2
+    columns = (stats[:half], stats[half:])
+    cols_html = ''
+    for group in columns:
+        rows = ''.join(
+            '<div class="gear-attr">%s'
+            '<span class="gear-attr-name">%s</span>'
+            '<span class="gear-attr-val">%s</span></div>' %
+            (_attr_svg(s.get('label')), _esc(s.get('label')), _esc(s.get('value')))
+            for s in group)
+        cols_html += '<div class="gear-attr-col">%s</div>' % rows
     return '<div class="gear-box gear-attributes">' \
            '<div class="gear-box-title">Attributes</div>' \
-           '<div class="gear-attr-list">%s</div></div>' % rows
+           '<div class="gear-attr-list">%s</div></div>' % cols_html
 
 
 def _notes_for_tab(notes, num):
     picked = []
+    tab = str(num or '').lstrip('#')
     for note in notes or []:
         when = note.get('when')
-        if when and str(when) != str(num):
+        if when and str(when).lstrip('#') != tab:
             continue
         picked.append(note)
     return picked
 
 
-def _note_toggle(note):
+def _note_lookup(notes, anchor):
+    for note in notes or []:
+        if (note.get('anchor') or '') == anchor:
+            return note
+    return None
+
+
+def _note_body(note):
     title = _esc(note.get('title') or 'Note')
     body = (note.get('body') or '').strip().replace('\n', ' ')
-    return ('<details class="gear-note" open>'
-            '<summary class="gear-note-sum">%s</summary>'
-            '<div class="gear-note-body">%s</div></details>' % (title, body))
+    return title, body
+
+
+def _note_chip():
+    return '<span class="gear-note-chip">Note <span class="gear-note-chev">\u25be</span></span>'
+
+
+def _note_details(note, head, head_class='gear-subhead gear-note-head'):
+    """A collapsible header: the note opens directly under the related section."""
+    head_html = '<span class="gear-note-head-label">%s</span>' % _esc(head)
+    if not note:
+        return ('<div class="%s is-locked">%s'
+                '<span class="gear-note-chip is-off">Note</span></div>'
+                % (head_class, head_html))
+    title, body = _note_body(note)
+    return ('<details class="gear-note gear-note-inline" open>'
+            '<summary class="%s">%s%s</summary>'
+            '<div class="gear-note-body">'
+            '<div class="gear-note-title">%s</div>%s</div></details>'
+            % (head_class, head_html, _note_chip(), title, body))
 
 
 def _consumable_item(item):
@@ -227,6 +266,25 @@ def _consumable_item(item):
     subs.append({'text': name, 'tt': item.get('tt'), 'icon': None})
     new['subs'] = subs
     return new
+
+
+def _cons_row_html(item, prefix, note=None, chip=False):
+    """Food/Relic rows double as the note toggle; the note expands underneath."""
+    item = _consumable_item(item)
+    classes = _item_classes(item) + ' gear-cons-item'
+    content = _item_content(item, prefix)
+    if note:
+        title, body = _note_body(note)
+        return ('<details class="gear-note gear-note-row" open>'
+                '<summary class="%s">%s%s</summary>'
+                '<div class="gear-note-body">'
+                '<div class="gear-note-title">%s</div>%s</div></details>'
+                % (classes, content, _note_chip(), title, body))
+    if chip:
+        return ('<div class="%s is-locked">%s'
+                '<span class="gear-note-chip is-off">Note</span></div>'
+                % (classes, content))
+    return '<div class="%s">%s</div>' % (classes, content)
 
 
 def _panel_html(tab, prefix, notes=None, stats=None):
@@ -246,9 +304,15 @@ def _panel_html(tab, prefix, notes=None, stats=None):
     consumables.extend(relics)
 
     note_list = notes or []
-    out = ['<div class="gear-layout">']
+    out = []
+    info = (tab.get('info') or '').strip().replace('\n', ' ')
+    if info:
+        out.append('<div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span>'
+                   '<div class="gear-info-text">%s</div></div>' % info)
 
-    # ---- left: armor + weapons ----
+    out.append('<div class="gear-layout">')
+
+    # ---- left: armor + weapons (notes expand inside the weapon set headers) ----
     out.append('<div class="gear-col gear-col-left">')
     out.append('<div class="gear-armor">')
     if armor:
@@ -259,21 +323,18 @@ def _panel_html(tab, prefix, notes=None, stats=None):
     if weapon_groups:
         inner = []
         for group in weapon_groups:
-            if group.get('heading'):
-                inner.append('<div class="gear-subhead">%s</div>' % _esc(group['heading']))
+            heading = group.get('heading')
+            if heading:
+                low = heading.lower()
+                anchor = 'weapon' if 'primary' in low else ('sigil' if 'secondary' in low else None)
+                note = _note_lookup(note_list, anchor) if anchor else None
+                inner.append(_note_details(note, heading))
             inner.extend(_item_html(i, prefix) for i in group['items'])
         out.append(_box_html('Weapons', ''.join(inner)))
     out.append('</div>')
     out.append('</div>')
 
-    # ---- middle: stacked, toggleable notes ----
-    out.append('<div class="gear-col gear-col-mid">')
-    if note_list:
-        out.append('<div class="gear-notes">%s</div>' %
-                   ''.join(_note_toggle(n) for n in note_list))
-    out.append('</div>')
-
-    # ---- right: stats + trinkets + consumables ----
+    # ---- right: attributes + trinkets + consumables (food/relic notes in rows) ----
     out.append('<div class="gear-col gear-col-right">')
     if stats:
         out.append(_stats_html(stats))
@@ -282,9 +343,19 @@ def _panel_html(tab, prefix, notes=None, stats=None):
         out.append('<div class="gear-trinkets">%s</div>' %
                    _box_html('Trinkets and rings', '<div class="gear-tiles">%s</div>' % tiles))
     if consumables:
-        rows = ''.join(_item_html(_consumable_item(i), prefix) for i in consumables)
+        rows = []
+        for item in consumables:
+            low_name = (item.get('name') or '').lower()
+            low_slot = (item.get('slot') or '').lower()
+            anchor = None
+            if low_slot == 'relic' or low_name == 'relic':
+                anchor = 'relic'
+            elif low_name == 'food':
+                anchor = 'food'
+            note = _note_lookup(note_list, anchor) if anchor else None
+            rows.append(_cons_row_html(item, prefix, note, chip=anchor is not None))
         out.append('<div class="gear-consumables"><div class="gear-box gear-box-plain">%s</div></div>'
-                   % rows)
+                   % ''.join(rows))
     out.append('</div>')
 
     out.append('</div>')
