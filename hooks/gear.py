@@ -341,10 +341,8 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     out.append('</div>')
     out.append('</div>')
 
-    out.append('<div class="gear-col gear-col-mid">'
-               '<div class="gear-art-wrap">'
-               '<img class="gear-art" src="%sassets/soulbeast-art.png" alt="" loading="lazy">'
-               '</div></div>' % prefix)
+    out.append('<div class="gear-col gear-col-mid" '
+               'style="background-image:url(\'%sassets/soulbeast-art.png\')"></div>' % prefix)
 
     # ---- right: attributes + trinkets + consumables ----
     out.append('<div class="gear-col gear-col-right">')
@@ -359,7 +357,14 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
         for item in consumables:
             slot = (item.get('slot') or '').lower()
             name = (item.get('name') or '').strip().lower()
-            anchor = 'relic' if slot == 'relic' else ('food' if name == 'food' else None)
+            if slot == 'relic':
+                anchor = 'relic'
+            elif name == 'food':
+                anchor = 'food'
+            elif name == 'utility':
+                anchor = 'utility'
+            else:
+                anchor = None
             note = _note_lookup(note_list, anchor) if anchor else None
             name_note = ''
             if note:

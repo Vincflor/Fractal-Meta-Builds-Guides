@@ -90,8 +90,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </div>
 <div class="bld-right">
-<!-- gear-note: power-soulbeast weapon-1 -->
-<!-- gear-note: power-soulbeast weapon-2 -->
+<!-- gear-note: power-soulbeast situational-weapons -->
 </div>
 </div>
 
