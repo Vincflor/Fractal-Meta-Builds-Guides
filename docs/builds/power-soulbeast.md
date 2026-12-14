@@ -74,8 +74,6 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </div>
 </div>
-</div>
-<div class="bld-right">
 <div class="bld-defiance">
 <div class="bld-def-title">Defiance Bar Damage</div>
 <table class="bld-def-table">
@@ -90,6 +88,10 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <tr><td><span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span> (Hammer&nbsp;3)</td><td>33/s <span class="cnd"><img class="status-icon" src="../../icons/status/blinded.png" alt="">Blinded</span></td></tr>
 </table>
 </div>
+</div>
+<div class="bld-right">
+<!-- gear-note: power-soulbeast weapon-1 -->
+<!-- gear-note: power-soulbeast weapon-2 -->
 </div>
 </div>
 

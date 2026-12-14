@@ -16,6 +16,8 @@ except ImportError:  # pragma: no cover
     yaml = None
 
 MARKER = re.compile(r'<!--\s*gear:\s*([A-Za-z0-9_-]+)\s*-->')
+NOTE_MARKER = re.compile(
+    r'<!--\s*gear-note:\s*([A-Za-z0-9_-]+)\s+([A-Za-z0-9_-]+)\s*-->')
 
 
 def _esc(value):
@@ -175,42 +177,41 @@ def _tile_html(item, prefix):
 
 
 _ATTR_ICONS = {
-    'power': '<path d="M13 2 5 13h5l-1 9 8-12h-5l1-8z" fill="currentColor" stroke="none"/>',
-    'precision': '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
-    'toughness': '<path d="M12 3l7 3v5.5c0 4.8-3.4 7.9-7 9.5-3.6-1.6-7-4.7-7-9.5V6z"/>',
-    'vitality': '<path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/>',
-    'ferocity': '<path d="M6 4l3 16M12 4l3 16M18 5l2.5 13"/>',
-    'condition damage': '<path d="M12 3s6 6.8 6 10.8A6 6 0 0 1 6 13.8C6 9.8 12 3 12 3z"/>',
-    'expertise': '<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
-    'concentration': '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>',
-    'critical chance': '<path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/>',
-    'critical damage': '<path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z" fill="currentColor" stroke="none"/>',
-    'healing power': '<path d="M12 5v14M5 12h14"/>',
-    'condition duration': '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3.2 1.9"/>',
-    'boon duration': '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/>',
+    'power': 'attr-power',
+    'toughness': 'attr-toughness',
+    'vitality': 'attr-vitality',
+    'precision': 'attr-precision',
+    'ferocity': 'attr-ferocity',
+    'condition damage': 'attr-condition-damage',
+    'expertise': 'attr-expertise',
+    'concentration': 'attr-concentration',
+    'critical chance': 'attr-critical-chance',
+    'critical damage': 'attr-critical-damage',
+    'healing power': 'attr-healing-power',
+    'condition duration': 'attr-condition-duration',
+    'boon duration': 'attr-boon-duration',
 }
 
 
-def _attr_svg(label):
+def _attr_icon(label, prefix):
     key = (label or '').strip().lower()
-    body = _ATTR_ICONS.get(key, '<circle cx="12" cy="12" r="7"/>')
-    return ('<svg class="gear-attr-ic" viewBox="0 0 24 24" aria-hidden="true" '
-            'focusable="false">%s</svg>' % body)
+    name = _ATTR_ICONS.get(key, 'attr-power')
+    return ('<img class="gear-attr-ic" src="%sicons/gear/%s.png" alt="" '
+            'aria-hidden="true">' % (prefix, name))
 
 
-def _stats_html(stats):
-    half = (len(stats) + 1) // 2
-    cols = []
-    for group in (stats[:half], stats[half:]):
-        rows = ''.join(
-            '<div class="gear-attr" title="%s" aria-label="%s">%s'
-            '<span class="gear-attr-val">%s</span></div>' %
-            (_esc(s.get('label')), _esc(s.get('label')),
-             _attr_svg(s.get('label')), _esc(s.get('value')))
-            for s in group)
-        cols.append('<div class="gear-attr-col">%s</div>' % rows)
-    return '<div class="gear-box gear-attributes">' \
-           '<div class="gear-attr-list">%s</div></div>' % ''.join(cols)
+def _stats_html(stats, prefix):
+    rows = ''.join(
+        '<div class="gear-attr" title="%s">%s'
+        '<span class="gear-attr-name">%s</span>'
+        '<span class="gear-attr-val">%s</span></div>' %
+        (_esc(s.get('label')),
+         _attr_icon(s.get('label'), prefix),
+         _esc(s.get('label')), _esc(s.get('value')))
+        for s in stats)
+    return ('<div class="gear-box gear-attributes">'
+            '<div class="gear-attr-head">Attributes</div>'
+            '<div class="gear-attr-list">%s</div></div>' % rows)
 
 
 def _notes_for_tab(notes, num):
@@ -326,15 +327,7 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
         inner = []
         sigil_count = 0
         for group in weapon_groups:
-            low = (group.get('heading') or '').lower()
-            anchor = 'weapon-1' if 'primary' in low else ('weapon-2' if 'secondary' in low else None)
-            group_note = _note_lookup(note_list, anchor) if anchor else None
-            for pos, item in enumerate(group['items']):
-                name_note = ''
-                if pos == 0 and group_note and anchor:
-                    note_id = 'gn%d-%s' % (panel_index, anchor)
-                    name_note = _note_button(group_note, note_id)
-                    note_panels.append(_note_panel(group_note, note_id))
+            for item in group['items']:
                 sub_note = None
                 has_impact = any((s.get('tt') or '') == 'sigil-impact'
                                  for s in item.get('subs') or [])
@@ -343,18 +336,20 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
                     note_id = 'gn%d-sigil-%d' % (panel_index, sigil_count)
                     sub_note = _note_button(sigil_note, note_id)
                     note_panels.append(_note_panel(sigil_note, note_id))
-                inner.append(_item_html(item, prefix, sub_note, name_note=name_note))
+                inner.append(_item_html(item, prefix, sub_note))
         out.append(_box_html('', ''.join(inner)))
     out.append('</div>')
     out.append('</div>')
 
-    # ---- middle: intentionally blank for now ----
-    out.append('<div class="gear-col gear-col-mid"></div>')
+    out.append('<div class="gear-col gear-col-mid">'
+               '<div class="gear-art-wrap">'
+               '<img class="gear-art" src="%sassets/soulbeast-art.png" alt="" loading="lazy">'
+               '</div></div>' % prefix)
 
     # ---- right: attributes + trinkets + consumables ----
     out.append('<div class="gear-col gear-col-right">')
     if stats:
-        out.append(_stats_html(stats))
+        out.append(_stats_html(stats, prefix))
     if trinkets:
         tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
         out.append('<div class="gear-trinkets">%s</div>' %
@@ -424,8 +419,15 @@ def _load(config, name):
         return yaml.safe_load(fh)
 
 
+def _note_card_html(note):
+    title, body = _note_body(note)
+    return ('<div class="bld-note bld-weapon-note">'
+            '<div class="note-title">%s</div>'
+            '<div class="note-body">%s</div></div>' % (title, body))
+
+
 def on_page_markdown(markdown, page, config, files):
-    if '<!-- gear:' not in markdown:
+    if '<!-- gear:' not in markdown and '<!-- gear-note:' not in markdown:
         return markdown
 
     def replace(match):
@@ -442,4 +444,14 @@ def on_page_markdown(markdown, page, config, files):
         prefix = _prefix_for(page.file.src_path)
         return render_gear(tabs, prefix, note, buffs, notes, food_notes, relic_note, stats)
 
-    return MARKER.sub(replace, markdown)
+    def replace_note(match):
+        name, anchor = match.group(1), match.group(2)
+        data = _load(config, name)
+        notes = (data.get('gear') or {}).get('notes') or []
+        note = _note_lookup(notes, anchor)
+        if not note:
+            return ''
+        return _note_card_html(note)
+
+    markdown = MARKER.sub(replace, markdown)
+    return NOTE_MARKER.sub(replace_note, markdown)
