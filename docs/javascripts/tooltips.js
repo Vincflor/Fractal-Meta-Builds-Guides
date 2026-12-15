@@ -384,15 +384,16 @@
     }).catch(function () { return out; });
   }
   function fromDom(el) {
-    var tile = el.closest && el.closest('.gear-tile');
+    var tile = el.closest && el.closest('.gear-tile, .gear-trinket');
     if (tile) {
       if (tile.classList.contains('is-blank')) { return Promise.resolve(null); }
-      var titleEl = tile.querySelector('.gear-tile-name');
-      var title = titleEl ? titleEl.textContent.replace(/\s+/g, ' ').trim() : '';
+      var titleEl = tile.querySelector('.gear-tile-name, .gear-trinket-name');
+      var title = (tile.getAttribute('data-name') ||
+        (titleEl ? titleEl.textContent : '')).replace(/\s+/g, ' ').trim();
       var slot = tile.getAttribute('data-slot') || '';
       var category = slotType(slot);
       var tprefix = title.split(' ')[0];
-      var ticon = tile.querySelector('.gear-tile-icon');
+      var ticon = tile.querySelector('.gear-tile-icon, .gear-trinket-icon');
       var tentry = {
         kind: 'item', category: category, title: title, rarity: category ? 'Ascended' : '',
         icon: ticon ? ticon.getAttribute('src') : '',
