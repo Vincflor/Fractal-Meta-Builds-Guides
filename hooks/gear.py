@@ -124,56 +124,34 @@ def _box_html(title, inner):
     return '<div class="gear-box">%s%s</div>' % (head, inner)
 
 
-def _tile_html(item, prefix):
-    """Pic-2 style tile: icon on top, name underneath."""
-    classes = 'gear-tile'
-    if item.get('blank'):
-        classes += ' is-blank'
-    name = item.get('name') or ''
-    slot = item.get('slot') or ''
-    if slot.lower() == 'relic':
-        name = 'Relic'
+_CONS_TYPES = {
+    'food': ('Food', 'nourishment-food'),
+    'utility': ('Utility', 'nourishment-utility'),
+    'relic': ('Relic', None),
+}
+
+
+def _cons_cell_html(item, prefix, kind, note_html=''):
+    """One consumable: icon on top, the note and the item type underneath."""
+    label, type_icon = _CONS_TYPES.get(kind, (item.get('name') or '', None))
     tt = item.get('tt')
     if not tt:
         for sub in item.get('subs') or []:
             if sub.get('tt'):
                 tt = sub['tt']
                 break
-    out = ['<div class="%s" data-slot="%s"%s>' % (classes, _esc(slot),
-           (' data-tt="%s"' % _esc(tt)) if tt else '')]
-    out.append('<div class="gear-tile-name">%s</div>' % _esc(name))
+    icon = ''
     if item.get('icon'):
-        out.append('<img class="gear-tile-icon" src="%s%s" alt="">' %
-                   (prefix, item['icon'].lstrip('/')))
-    else:
-        out.append('<span class="gear-tile-blank"></span>')
-
-    lines = []
-    for sub in item.get('subs') or []:
-        text = sub.get('text') or ''
-        for line in lines:
-            if line['text'] == text:
-                line['count'] += 1
-                break
-        else:
-            lines.append({'text': text, 'count': 1, 'sub': sub})
-    if slot.lower() == 'relic' and item.get('name'):
-        lines.append({'text': item['name'], 'count': 1, 'sub': {'tt': item.get('tt'), 'icon': None}})
-    if lines:
-        out.append('<div class="gear-tile-subs">')
-        for line in lines:
-            sub = line['sub']
-            attr = (' data-tt="%s"' % _esc(sub['tt'])) if sub.get('tt') else ''
-            if line['count'] > 1:
-                attr += ' data-count="%d"' % line['count']
-            ic = ''
-            if sub.get('icon'):
-                ic = '<img src="%s%s" alt="">' % (prefix, sub['icon'].lstrip('/'))
-            out.append('<div class="gear-tile-sub"%s>%s<span>%s</span></div>' %
-                       (attr, ic, _esc(line['text'])))
-        out.append('</div>')
-    out.append('</div>')
-    return ''.join(out)
+        attr = (' data-tt="%s"' % _esc(tt)) if tt else ''
+        icon = ('<img class="gear-cons-icon" src="%s%s" alt=""%s>' %
+                (prefix, item['icon'].lstrip('/'), attr))
+    label_icon = ''
+    if type_icon:
+        label_icon = ('<img class="gear-cons-type" src="%sicons/gear/%s.png" alt="">'
+                      % (prefix, type_icon))
+    return ('<div class="gear-cons-cell" data-kind="%s">%s'
+            '<div class="gear-cons-label">%s<span>%s</span></div>%s</div>' %
+            (_esc(kind), icon, label_icon, _esc(label), note_html))
 
 
 _ATTR_ICONS = {
@@ -264,29 +242,6 @@ def _note_panel(note, note_id):
             % (note_id, title, title, body))
 
 
-def _consumable_item(item):
-    """Relic rows read as "Relic" with the actual relic name underneath."""
-    if (item.get('slot') or '').lower() != 'relic':
-        return item
-    name = item.get('name') or ''
-    if name == 'Relic':
-        return item
-    new = dict(item)
-    new['name'] = 'Relic'
-    new['slot'] = None
-    subs = list(item.get('subs') or [])
-    subs.append({'text': name, 'tt': item.get('tt'), 'icon': None})
-    new['subs'] = subs
-    return new
-
-
-def _cons_row_html(item, prefix, name_note=''):
-    item = _consumable_item(item)
-    classes = _item_classes(item) + ' gear-cons-item'
-    return '<div class="%s">%s</div>' % (
-        classes, _item_content(item, prefix, name_note=name_note))
-
-
 def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     cols = tab.get('columns') or []
     armor = _col_items(cols[0]) if len(cols) > 0 else []
@@ -327,6 +282,10 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
         inner = []
         sigil_count = 0
         for group in weapon_groups:
+            heading = (group.get('heading') or '').strip()
+            if heading:
+                inner.append('<div class="gear-subhead"><span class="gear-subhead-label">%s</span></div>'
+                             % _esc(heading))
             for item in group['items']:
                 sub_note = None
                 has_impact = any((s.get('tt') or '') == 'sigil-impact'
@@ -349,31 +308,28 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     if stats:
         out.append(_stats_html(stats, prefix))
     if trinkets:
-        tiles = ''.join(_tile_html(i, prefix) for i in trinkets)
         out.append('<div class="gear-trinkets">%s</div>' %
-                   _box_html('', '<div class="gear-tiles">%s</div>' % tiles))
+                   _box_html('', ''.join(_item_html(i, prefix) for i in trinkets)))
     if consumables:
-        rows = []
+        cells = []
         for item in consumables:
             slot = (item.get('slot') or '').lower()
             name = (item.get('name') or '').strip().lower()
             if slot == 'relic':
-                anchor = 'relic'
-            elif name == 'food':
-                anchor = 'food'
-            elif name == 'utility':
-                anchor = 'utility'
+                kind = 'relic'
+            elif name in ('food', 'utility'):
+                kind = name
             else:
-                anchor = None
-            note = _note_lookup(note_list, anchor) if anchor else None
-            name_note = ''
+                kind = 'item'
+            note = _note_lookup(note_list, kind) if kind in ('food', 'utility') else None
+            note_html = ''
             if note:
-                note_id = 'gn%d-%s' % (panel_index, anchor)
-                name_note = _note_button(note, note_id)
+                note_id = 'gn%d-%s' % (panel_index, kind)
+                note_html = _note_button(note, note_id)
                 note_panels.append(_note_panel(note, note_id))
-            rows.append(_cons_row_html(item, prefix, name_note))
-        out.append('<div class="gear-consumables"><div class="gear-box gear-box-plain">%s</div></div>'
-                   % ''.join(rows))
+            cells.append(_cons_cell_html(item, prefix, kind, note_html))
+        out.append('<div class="gear-consumables"><div class="gear-box gear-box-plain gear-cons-strip">%s</div></div>'
+                   % ''.join(cells))
     out.append('</div>')
 
     out.append('</div>')
