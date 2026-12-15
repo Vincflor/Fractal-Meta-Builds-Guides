@@ -131,6 +131,39 @@ _CONS_TYPES = {
 }
 
 
+def _trinket_tile_html(item, prefix, index=0):
+    """Pic-2 style tile: infusion line, name and a large icon.
+
+    The first grid row keeps the infusion line on top; the second row puts it
+    underneath so the text mirrors around the middle of the 3x2 grid.
+    """
+    name = (item.get('name') or '').strip()
+    short = re.sub(r"['\u2019]s$", '', name)
+    slot = item.get('slot') or ''
+    tt = item.get('tt')
+    infs = [s for s in item.get('subs') or []
+            if (s.get('tt') or '') == 'infusion-mighty']
+    inf = ''
+    if infs:
+        first = infs[0]
+        ic = ''
+        if first.get('icon'):
+            ic = '<img src="%s%s" alt="">' % (prefix, first['icon'].lstrip('/'))
+        inf = ('<div class="gear-trinket-inf" data-tt="infusion-mighty">'
+               '<span class="gear-trinket-count">%dx</span>%s'
+               '<span class="gear-trinket-stat">Mighty +9</span></div>'
+               % (len(infs), ic))
+    icon = ''
+    if item.get('icon'):
+        attr = (' data-tt="%s"' % _esc(tt)) if tt else ''
+        icon = ('<img class="gear-trinket-icon" src="%s%s" alt=""%s>' %
+                (prefix, item['icon'].lstrip('/'), attr))
+    name_html = '<div class="gear-trinket-name">%s</div>' % _esc(short)
+    inner = (inf + name_html + icon) if index < 3 else (icon + name_html + inf)
+    return ('<div class="gear-trinket" data-slot="%s" data-name="%s">%s</div>'
+            % (_esc(slot), _esc(name), inner))
+
+
 def _cons_cell_html(item, prefix, kind, note_html=''):
     """One consumable: icon on top, the note and the item type underneath."""
     label, type_icon = _CONS_TYPES.get(kind, (item.get('name') or '', None))
@@ -281,9 +314,11 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     if weapon_groups:
         inner = []
         sigil_count = 0
-        for gi, group in enumerate(weapon_groups):
-            if gi > 0:
-                inner.append('<div class="gear-group-gap" aria-hidden="true"></div>')
+        for group in weapon_groups:
+            heading = (group.get('heading') or '').strip()
+            if heading:
+                inner.append('<div class="gear-subhead"><span class="gear-subhead-label">%s</span></div>'
+                             % _esc(heading))
             for item in group['items']:
                 sub_note = None
                 has_impact = any((s.get('tt') or '') == 'sigil-impact'
@@ -307,8 +342,10 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     if stats:
         out.append(_stats_html(stats, prefix))
     if trinkets:
+        tiles = ''.join(_trinket_tile_html(i, prefix, n)
+                        for n, i in enumerate(trinkets))
         out.append('<div class="gear-trinkets">%s</div>' %
-                   _box_html('', ''.join(_item_html(i, prefix) for i in trinkets)))
+                   _box_html('', '<div class="gear-trinket-grid">%s</div>' % tiles))
     if consumables:
         cells = []
         for item in consumables:
