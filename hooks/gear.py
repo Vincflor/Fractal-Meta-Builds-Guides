@@ -132,18 +132,17 @@ _CONS_TYPES = {
 
 
 def _trinket_tile_html(item, prefix, index=0):
-    """Pic-2 style tile: infusion line, name and a large icon.
+    """Pic-2 style tile: infusion line, name and icon.
 
     The first grid row keeps the infusion line on top; the second row puts it
     underneath so the text mirrors around the middle of the 3x2 grid.
     """
     name = (item.get('name') or '').strip()
-    short = re.sub(r"['\u2019]s$", '', name)
     slot = item.get('slot') or ''
     tt = item.get('tt')
     infs = [s for s in item.get('subs') or []
             if (s.get('tt') or '') == 'infusion-mighty']
-    inf = ''
+    inf = '<div class="gear-trinket-inf-empty" aria-hidden="true"></div>'
     if infs:
         first = infs[0]
         ic = ''
@@ -158,8 +157,8 @@ def _trinket_tile_html(item, prefix, index=0):
         attr = (' data-tt="%s"' % _esc(tt)) if tt else ''
         icon = ('<img class="gear-trinket-icon" src="%s%s" alt=""%s>' %
                 (prefix, item['icon'].lstrip('/'), attr))
-    name_html = '<div class="gear-trinket-name">%s</div>' % _esc(short)
-    inner = (inf + name_html + icon) if index < 3 else (icon + name_html + inf)
+    name_html = '<div class="gear-trinket-name">%s</div>' % _esc(name)
+    inner = inf + name_html + icon
     return ('<div class="gear-trinket" data-slot="%s" data-name="%s">%s</div>'
             % (_esc(slot), _esc(name), inner))
 
@@ -314,11 +313,9 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     if weapon_groups:
         inner = []
         sigil_count = 0
-        for group in weapon_groups:
-            heading = (group.get('heading') or '').strip()
-            if heading:
-                inner.append('<div class="gear-subhead"><span class="gear-subhead-label">%s</span></div>'
-                             % _esc(heading))
+        for gi, group in enumerate(weapon_groups):
+            if gi > 0:
+                inner.append('<div class="gear-group-gap" aria-hidden="true"></div>')
             for item in group['items']:
                 sub_note = None
                 has_impact = any((s.get('tt') or '') == 'sigil-impact'
