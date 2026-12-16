@@ -131,12 +131,8 @@ _CONS_TYPES = {
 }
 
 
-def _trinket_tile_html(item, prefix, index=0):
-    """Pic-2 style tile: infusion line, name and icon.
-
-    The first grid row keeps the infusion line on top; the second row puts it
-    underneath so the text mirrors around the middle of the 3x2 grid.
-    """
+def _trinket_tile_html(item, prefix):
+    """Pic-2 style tile: name, icon, then the infusion line underneath."""
     name = (item.get('name') or '').strip()
     slot = item.get('slot') or ''
     tt = item.get('tt')
@@ -158,7 +154,7 @@ def _trinket_tile_html(item, prefix, index=0):
         icon = ('<img class="gear-trinket-icon" src="%s%s" alt=""%s>' %
                 (prefix, item['icon'].lstrip('/'), attr))
     name_html = '<div class="gear-trinket-name">%s</div>' % _esc(name)
-    inner = inf + name_html + icon
+    inner = name_html + icon + inf
     return ('<div class="gear-trinket" data-slot="%s" data-name="%s">%s</div>'
             % (_esc(slot), _esc(name), inner))
 
@@ -200,6 +196,11 @@ _ATTR_ICONS = {
     'healing power': 'attr-healing-power',
     'condition duration': 'attr-condition-duration',
     'boon duration': 'attr-boon-duration',
+    'armor': 'attr-armor',
+    'health': 'attr-health',
+    'agony resistance': 'attr-agony-resistance',
+    'magic find': 'attr-magic-find',
+    'pet attribute bonus': 'attr-profession',
 }
 
 
@@ -213,14 +214,12 @@ def _attr_icon(label, prefix):
 def _stats_html(stats, prefix):
     rows = ''.join(
         '<div class="gear-attr" title="%s">%s'
-        '<span class="gear-attr-name">%s</span>'
         '<span class="gear-attr-val">%s</span></div>' %
         (_esc(s.get('label')),
          _attr_icon(s.get('label'), prefix),
-         _esc(s.get('label')), _esc(s.get('value')))
+         _esc(s.get('value')))
         for s in stats)
     return ('<div class="gear-box gear-attributes">'
-            '<div class="gear-attr-head">Attributes</div>'
             '<div class="gear-attr-list">%s</div></div>' % rows)
 
 
@@ -339,8 +338,8 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     if stats:
         out.append(_stats_html(stats, prefix))
     if trinkets:
-        tiles = ''.join(_trinket_tile_html(i, prefix, n)
-                        for n, i in enumerate(trinkets))
+        tiles = ''.join(_trinket_tile_html(i, prefix)
+                        for i in trinkets)
         out.append('<div class="gear-trinkets">%s</div>' %
                    _box_html('', '<div class="gear-trinket-grid">%s</div>' % tiles))
     if consumables:
@@ -355,6 +354,9 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
             else:
                 kind = 'item'
             note = _note_lookup(note_list, kind) if kind in ('food', 'utility') else None
+            if (kind == 'relic' and
+                    (item.get('name') or '').strip() == 'Relic of the Dragonhunter'):
+                note = _note_lookup(note_list, 'relic')
             note_html = ''
             if note:
                 note_id = 'gn%d-%s' % (panel_index, kind)

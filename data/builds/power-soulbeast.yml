@@ -56,33 +56,49 @@ gear:
       <span class="food-sep">|</span>
       <span class="tt" data-tt="food-dragon-bun"><img class="inline-icon" src="../../icons/gear/food-dragon-bun.png" alt=""><span class="t-item">Dragon’s Breath Bun</span></span>
       </div>
+  - title: Relic Note
+    anchor: relic
+    body: |
+      <ul>
+      <li>Replace with <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gear/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> if an encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
+      </ul>
   stats:
   - label: Power
-    value: '3301'
+    value: '3,301'
+  - label: Pet Attribute Bonus
+    value: '0%'
   - label: Toughness
-    value: '1150'
-  - label: Precision
-    value: '2110'
-  - label: Ferocity
-    value: '1955'
-  - label: Condition Damage
-    value: '150'
-  - label: Expertise
-    value: '0'
-  - label: Concentration
-    value: '0'
+    value: '1,150'
+  - label: Armor
+    value: '2,154'
   - label: Vitality
-    value: '1447'
+    value: '1,447'
+  - label: Health
+    value: '19,552'
+  - label: Precision
+    value: '2,110'
   - label: Critical Chance
     value: '57.85%'
+  - label: Ferocity
+    value: '1,955'
   - label: Critical Damage
     value: '280.3%'
+  - label: Condition Damage
+    value: '150'
   - label: Healing Power
+    value: '0'
+  - label: Expertise
     value: '0'
   - label: Condition Duration
     value: '0%'
+  - label: Concentration
+    value: '0'
   - label: Boon Duration
     value: '0%'
+  - label: Agony Resistance
+    value: '169'
+  - label: Magic Find
+    value: '189%'
   tabs:
   - num: '#1'
     label: Main
@@ -474,76 +490,64 @@ gear:
       - items:
         - name: Helm
           slot: null
-          icon: icons/gear/helm.png
-          blank: true
+          icon: icons/gear/slot-head.png
           tt: null
           subs: []
         - name: Shoulders
           slot: null
-          icon: icons/gear/shoulders.png
-          blank: true
+          icon: icons/gear/slot-shoulder.png
           tt: null
           subs: []
         - name: Coat
           slot: null
-          icon: icons/gear/coat.png
-          blank: true
+          icon: icons/gear/slot-chest.png
           tt: null
           subs: []
         - name: Gloves
           slot: null
-          icon: icons/gear/gloves.png
-          blank: true
+          icon: icons/gear/slot-hand.png
           tt: null
           subs: []
         - name: Leggings
           slot: null
-          icon: icons/gear/leggings.png
-          blank: true
+          icon: icons/gear/slot-leg.png
           tt: null
           subs: []
         - name: Boots
           slot: null
-          icon: icons/gear/boots.png
-          blank: true
+          icon: icons/gear/slot-feet.png
           tt: null
           subs: []
     - blocks:
       - items:
         - name: Backpiece
           slot: null
-          icon: icons/gear/backpiece.png
-          blank: true
+          icon: icons/gear/slot-back.png
           tt: null
           subs: []
         - name: Accessory
           slot: null
-          icon: icons/gear/accessory-1.png
-          blank: true
+          icon: icons/gear/slot-accessory-bear.png
           tt: null
           subs: []
         - name: Accessory
           slot: null
-          icon: icons/gear/accessory-2.png
-          blank: true
+          icon: icons/gear/slot-accessory-cube.png
           tt: null
           subs: []
         - name: Amulet
           slot: null
-          icon: icons/gear/amulet.png
-          blank: true
+          icon: icons/gear/slot-amulet.png
           tt: null
           subs: []
         - name: Ring
           slot: null
-          icon: icons/gear/ring-1.png
-          blank: true
+          icon: icons/gear/slot-ring-left.png
           tt: null
           subs: []
         - name: Ring
           slot: null
-          icon: icons/gear/ring-2.png
-          blank: true
+          icon: icons/gear/slot-ring-right.png
           tt: null
           subs: []
         - name: Relic of the Director
@@ -584,76 +588,64 @@ gear:
       - items:
         - name: Helm
           slot: null
-          icon: icons/gear/helm.png
-          blank: true
+          icon: icons/gear/slot-head.png
           tt: null
           subs: []
         - name: Shoulders
           slot: null
-          icon: icons/gear/shoulders.png
-          blank: true
+          icon: icons/gear/slot-shoulder.png
           tt: null
           subs: []
         - name: Coat
           slot: null
-          icon: icons/gear/coat.png
-          blank: true
+          icon: icons/gear/slot-chest.png
           tt: null
           subs: []
         - name: Gloves
           slot: null
-          icon: icons/gear/gloves.png
-          blank: true
+          icon: icons/gear/slot-hand.png
           tt: null
           subs: []
         - name: Leggings
           slot: null
-          icon: icons/gear/leggings.png
-          blank: true
+          icon: icons/gear/slot-leg.png
           tt: null
           subs: []
         - name: Boots
           slot: null
-          icon: icons/gear/boots.png
-          blank: true
+          icon: icons/gear/slot-feet.png
           tt: null
           subs: []
     - blocks:
       - items:
         - name: Backpiece
           slot: null
-          icon: icons/gear/backpiece.png
-          blank: true
+          icon: icons/gear/slot-back.png
           tt: null
           subs: []
         - name: Accessory
           slot: null
-          icon: icons/gear/accessory-1.png
-          blank: true
+          icon: icons/gear/slot-accessory-bear.png
           tt: null
           subs: []
         - name: Accessory
           slot: null
-          icon: icons/gear/accessory-2.png
-          blank: true
+          icon: icons/gear/slot-accessory-cube.png
           tt: null
           subs: []
         - name: Amulet
           slot: null
-          icon: icons/gear/amulet.png
-          blank: true
+          icon: icons/gear/slot-amulet.png
           tt: null
           subs: []
         - name: Ring
           slot: null
-          icon: icons/gear/ring-1.png
-          blank: true
+          icon: icons/gear/slot-ring-left.png
           tt: null
           subs: []
         - name: Ring
           slot: null
-          icon: icons/gear/ring-2.png
-          blank: true
+          icon: icons/gear/slot-ring-right.png
           tt: null
           subs: []
         - name: Relic of the Brawler
