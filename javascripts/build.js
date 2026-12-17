@@ -11,9 +11,6 @@
   };
   /* Per-spec fine-tune: where the art sits inside the big hex badge. */
   var SPEC_ART_POS = { 55: '7% 85%' };
-  var REG = {};          // tooltip data, keyed by data-bt
-  var counter = 0;
-
   function getJSON(path) {
     return fetch(API + path).then(function (r) {
       if (!r.ok) { throw new Error(path + ' ' + r.status); }
@@ -24,109 +21,21 @@
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function clean(s) {
-    s = String(s == null ? '' : s).replace(/<\/?c(=[^>]*)?>/gi, '').replace(/<br\s*\/?>/gi, '\n');
-    return esc(s).replace(/\n/g, '<br>');
-  }
-
-  /* ---------- tooltip content ---------- */
-  var ATTR_NAMES = {
-    CritDamage: 'Ferocity', BoonDuration: 'Concentration', ConditionDuration: 'Expertise',
-    Healing: 'Healing Power', ConditionDamage: 'Condition Damage'
-  };
-  function attrFact(text, f) {
-    var name = f.target ? (ATTR_NAMES[f.target] || f.target) : '';
-    if (text) { return text + ': ' + f.value; }
-    return '+' + f.value + (name ? ' ' + name : '');
-  }
-  function factText(f) {
-    var t = f.text || '';
-    switch (f.type) {
-      case 'Range': return 'Range: ' + f.value;
-      case 'Recharge': return 'Recharge: ' + f.value + 's';
-      case 'Time':
-      case 'Duration': return t + ': ' + f.duration + 's';
-      case 'Number': return t + ': ' + f.value;
-      case 'Distance':
-      case 'Radius': return t + ': ' + f.distance;
-      case 'Percent': return t + ': ' + f.percent + '%';
-      case 'Damage': return t + ': ' + f.hit_count + '\u00d7';
-      case 'AttributeAdjust': return attrFact(t, f);
-      case 'ComboField': return 'Combo Field: ' + f.field_type;
-      case 'ComboFinisher': return 'Combo Finisher: ' + f.finisher_type;
-      case 'Buff':
-      case 'PrefixedBuff':
-        return (f.apply_count > 1 ? f.apply_count + 'x ' : '') + (f.status || t) +
-          (f.duration ? ' (' + f.duration + 's)' : '') + (f.description ? ': ' + f.description : '');
-      default: return t || f.type;
-    }
-  }
-  /* Extra facts for traits whose API data is too terse to be useful. */
-  var TRAIT_EXTRA = {
-    'go for the throat': [
-      { text: 'Casts Lesser “Sic ’Em!” (8s): your pet rushes the foe and you deal increased damage.' },
-      { text: '10s recharge.' }
-    ],
-    'elevated bond': [
-      { text: 'While merged, you gain your pet’s archetype bonus and its beast skills.' }
-    ],
-    'apex predator': [
-      { text: 'Striking with a merged skill triggers a 6-strike frenzy.' },
-      { text: 'Beast skills trigger a stronger 9-strike frenzy.' }
-    ]
-  };
-  function norm(o) {
-    var recharge = null, facts = [];
-    (o.facts || []).forEach(function (f) {
-      if (f.type === 'Recharge' && recharge === null) { recharge = f.value; return; }
-      facts.push({ icon: f.icon, text: factText(f) });
-    });
-    var extra = TRAIT_EXTRA[String(o.name || '').toLowerCase()];
-    if (extra) { extra.forEach(function (f) { facts.push({ text: f.text }); }); }
-    var seen = {};
-    facts = facts.filter(function (f) {
-      if (seen[f.text]) { return false; }
-      seen[f.text] = 1;
-      return true;
-    });
-    return { title: o.name, desc: o.description, recharge: recharge, facts: facts };
-  }
-  var CLOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.3V8l2.7 1.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function descHtml(desc) {
-    var parts = String(desc || '').split(/\n+|<br\s*\/?>/i).map(function (s) { return s.trim(); }).filter(Boolean);
-    if (!parts.length) { return ''; }
-    var h = '<div class="gw2-tip-desc">' + clean(parts[0]) + '</div>';
-    if (parts.length > 1) {
-      h += '<div class="gw2-tip-note">' + clean(parts.slice(1).join('\n')) + '</div>';
-    }
-    return h;
-  }
-  function tipHtml(e) {
-    var h = '<div class="gw2-tip-head"><span class="gw2-tip-title">' + esc(e.title) + '</span>';
-    if (e.recharge !== null && e.recharge !== undefined) {
-      var rech = String(e.recharge);
-      if (!/[a-z%]/i.test(rech)) { rech += 's'; }
-      h += '<span class="gw2-tip-rech">' + CLOCK + esc(rech) + '</span>';
-    }
-    h += '</div>';
-    if (e.meta) { h += '<div class="gw2-tip-meta">' + esc(e.meta) + '</div>'; }
-    if (e.desc) { h += descHtml(e.desc); }
-    if (e.facts && e.facts.length) {
-      h += '<ul class="gw2-tip-facts">';
-      e.facts.forEach(function (f) {
-        h += '<li>' + (f.icon ? '<img src="' + esc(f.icon) + '" alt="">' : '') +
-          '<span>' + clean(f.text) + '</span></li>';
-      });
-      h += '</ul>';
-    }
-    return h;
+  function norm(o, kind) {
+    return { title: o.name, armoryKind: kind, armoryId: o.id };
   }
   function img(url, entry, cls) {
     if (!url) { return ''; }
-    var key = 'b' + (++counter);
-    REG[key] = entry;
+    if (entry.armoryKind && entry.armoryId) {
+      return '<span class="bld-armory-icon' + (cls ? ' ' + cls : '') +
+        '" data-armory-embed="' + esc(entry.armoryKind) + '" data-armory-ids="' +
+        esc(entry.armoryId) + '" data-armory-size="' +
+        (entry.armoryKind === 'traits' ? '28' : '42') + '" tabindex="0" aria-label="' +
+        esc(entry.title) + '"><img src="' + esc(url) +
+        '" alt="' + esc(entry.title) + '"></span>';
+    }
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(url) + '" alt="' +
-      esc(entry.title) + '" data-bt="' + key + '" tabindex="0">';
+      esc(entry.title) + '">';
   }
 
   /* ---------- build code ---------- */
@@ -196,7 +105,7 @@
     var h = '';
     var skillImgs = d.skillIds.map(function (id) {
       var s = lookup(data.skills, id);
-      return s ? img(s.icon, norm(s)) : '<span class="bld-ph"></span>';
+      return s ? img(s.icon, norm(s, 'skills')) : '<span class="bld-ph"></span>';
     }).join('');
     h += '<div class="bld-bar"><div class="bld-icons">' + skillImgs + '</div><div class="bld-label">Skills</div></div>';
 
@@ -205,7 +114,7 @@
       d.pets.forEach(function (id, idx) {
         if (idx > 0) { petImgs += '<span class="bld-swap">&#8644;</span>'; }
         var p = lookup(data.pets, id);
-        if (p) { petImgs += img(p.icon, { title: p.name, desc: p.description }); }
+        if (p) { petImgs += img(p.icon, { title: p.name }); }
       });
       h += '<div class="bld-bar bld-pets"><div class="bld-icons">' + petImgs +
         '</div><div class="bld-label">Pets</div></div>';
@@ -226,10 +135,8 @@
       var style = art ? ' style="--art: url(' + esc(art) + ')"' : '';
       h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
       if (art) {
-        var bk = 'b' + (++counter);
-        REG[bk] = norm(spec);
         var pos = SPEC_ART_POS[spec.id];
-        h += '<div class="bld-hex has-art" data-bt="' + bk + '" tabindex="0" role="img" aria-label="' + esc(spec.name) + '"' +
+        h += '<div class="bld-hex has-art" role="img" aria-label="' + esc(spec.name) + '"' +
           (pos ? ' style="--art-pos: ' + pos + '"' : '') + '></div>';
       } else {
         h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
@@ -237,10 +144,10 @@
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
         h += '<div class="bld-tier">';
-        h += '<div class="bld-minor">' + (mi ? img(mi.icon, norm(mi)) : '') + '</div>';
+        h += '<div class="bld-minor">' + (mi ? img(mi.icon, norm(mi, 'traits')) : '') + '</div>';
         h += '<div class="bld-col">';
         byTier(majors, tier).forEach(function (t, row) {
-          h += img(t.icon, norm(t), sel.pick[tier - 1] === row + 1 ? 'sel' : '');
+          h += img(t.icon, norm(t, 'traits'), sel.pick[tier - 1] === row + 1 ? 'sel' : '');
         });
         h += '</div>';
         h += '</div>';
@@ -263,10 +170,10 @@
     var d = decode(el.getAttribute('data-build') || '');
     if (!d) {
       el.innerHTML = '<div class="bld-msg">Paste your in-game build code into <code>data-build</code> to show the build here.</div>';
-      return;
+      return Promise.resolve();
     }
     el.innerHTML = '<div class="bld-msg">Loading build\u2026</div>';
-    loadAll(d).then(function (data) {
+    return loadAll(d).then(function (data) {
       el.innerHTML = render(d, data);
       moveBars(el);
     }).catch(function () {
@@ -274,87 +181,11 @@
     });
   }
 
-  /* ---------- hover tooltip ---------- */
-  var tip = null, current = null, lastX = 0, lastY = 0;
-  var tipW = 0, tipH = 0, placeRaf = 0;
-  function ensureTip() {
-    if (!tip) {
-      tip = document.createElement('div');
-      tip.className = 'gw2-tip';
-      tip.style.display = 'none';
-      document.body.appendChild(tip);
-    }
-  }
-  function measure() { tipW = tip.offsetWidth; tipH = tip.offsetHeight; }
-  function place() {
-    if (!tip || tip.style.display === 'none') { return; }
-    var pad = 14, w = tipW, h = tipH;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var left = lastX + pad, top = lastY + pad;
-    if (left + w > vw - 8) { left = lastX - w - pad; }
-    if (left < 8) { left = 8; }
-    if (top + h > vh - 8) { top = lastY - h - pad; }
-    if (top < 8) { top = 8; }
-    tip.style.transform = 'translate3d(' + Math.round(left) + 'px,' + Math.round(top) + 'px,0)';
-  }
-  function queuePlace() {
-    if (placeRaf) { return; }
-    placeRaf = requestAnimationFrame(function () { placeRaf = 0; place(); });
-  }
-  function hide() {
-    current = null;
-    if (tip) { tip.style.display = 'none'; }
-    if (placeRaf) { cancelAnimationFrame(placeRaf); placeRaf = 0; }
-  }
-  function find(node) {
-    while (node && node !== document) {
-      if (node.getAttribute && node.getAttribute('data-bt') && REG[node.getAttribute('data-bt')]) { return node; }
-      node = node.parentNode;
-    }
-    return null;
-  }
-  function show(el, ev) {
-    ensureTip();
-    current = el;
-    var rect = el.getBoundingClientRect();
-    lastX = ev.clientX == null ? rect.left + rect.width / 2 : ev.clientX;
-    lastY = ev.clientY == null ? rect.top + rect.height / 2 : ev.clientY;
-    tip.innerHTML = tipHtml(REG[el.getAttribute('data-bt')]);
-    tip.style.display = 'block';
-    measure();
-    place();
-  }
-  document.addEventListener('mouseover', function (ev) {
-    var el = find(ev.target);
-    if (el && el !== current) { show(el, ev); }
-  });
-  document.addEventListener('focusin', function (ev) {
-    var el = find(ev.target);
-    if (el && el !== current) { show(el, {}); }
-  });
-  document.addEventListener('focusout', function (ev) {
-    var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
-    if (next !== current) { hide(); }
-  });
-  document.addEventListener('mousemove', function (ev) {
-    if (current) { lastX = ev.clientX; lastY = ev.clientY; queuePlace(); }
-  });
-  window.addEventListener('scroll', function () { if (current) { hide(); } }, { passive: true });
-  document.addEventListener('mouseout', function (ev) {
-    if (!current) { return; }
-    var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
-    if (next !== current) { hide(); }
-  });
-  document.addEventListener('click', function (ev) {
-    if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) { return; }
-    var el = find(ev.target);
-    if (!el || el === current) { hide(); return; }
-    show(el, ev);
-  });
-
   function init() {
     var els = document.querySelectorAll('[data-build]');
-    for (var i = 0; i < els.length; i++) { run(els[i]); }
+    var pending = [];
+    for (var i = 0; i < els.length; i++) { pending.push(run(els[i])); }
+    (window.GW2A_EMBED_READY = window.GW2A_EMBED_READY || []).push(Promise.all(pending));
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); }
   else { init(); }

@@ -228,8 +228,8 @@ body::before {
 .t-attr  { color: #dfe6e8; }
 .t-effect { color: #6fd0e6; }
 .t-cc     { color: #d79a72; }
-.tt, [data-tt], [data-bt] { cursor: default; transition: opacity 0.12s ease; }
-.tt:hover, [data-tt]:hover, [data-bt]:hover { opacity: 0.78; }
+.tt-armory { cursor: pointer; transition: opacity 0.12s ease; }
+.tt-armory:hover { opacity: 0.78; }
 
 /* ---- Equipment: tabs ---- */
 .gear-tabs > input { position: absolute; opacity: 0; pointer-events: none; }
@@ -845,7 +845,18 @@ body::before {
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
 .bld-icons img { width: 2.545rem; height: 2.545rem; margin: 0; background: #000; border: 2px solid #000; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .bld-icons img:hover { filter: brightness(1.15); }
-.bld-auto [data-bt]:focus-visible, .tt[tabindex="0"]:focus-visible, .skill-strip img:focus-visible {
+.bld-armory-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 0; }
+.bld-icons > .bld-armory-icon { width: 2.545rem; height: 2.545rem; background: #000; border: 2px solid #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.bld-armory-icon > .gw2a-skills-embed,
+.bld-armory-icon > .gw2a-traits-embed { display: block; width: 100% !important; height: 100% !important; }
+.bld-armory-icon .gw2a-skills-embed > span > div,
+.bld-armory-icon .gw2a-traits-embed > div { width: 100% !important; height: 100% !important; }
+.bld-armory-icon img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
+.bld-col > .bld-armory-icon { width: 1.818rem; height: 1.818rem; background: #000; border: 2px solid #000; opacity: 0.55; filter: grayscale(0.15); transition: opacity 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
+.bld-col > .bld-armory-icon:hover { opacity: 1; filter: none; transform: translateY(-1px); }
+.bld-col > .bld-armory-icon.sel { opacity: 1; filter: none; box-shadow: 0 0 0 1px #e9f5b5, 0 0 0.25rem rgba(233, 245, 181, 0.35); }
+.bld-minor > .bld-armory-icon { width: 100%; height: 100%; padding: 2px; background: #0b0d08; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.tt-armory:focus-visible, .skill-strip-armory:focus-visible, .bld-armory-icon:focus-visible {
   outline: 2px solid #e9f5b5;
   outline-offset: 2px;
 }
@@ -1098,6 +1109,10 @@ body::before {
 .bld-note .note-body p.skill-line { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin: 0.35rem 0 0.35rem 1rem; }
 .skill-line .skill-strip { margin: 0.3rem 0; }
 .skill-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.skill-strip-armory { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 2.545rem; height: 2.545rem; background: #000; border: 3px solid #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); line-height: 0; }
+.skill-strip-armory > .gw2a-skills-embed { display: block; width: 100% !important; height: 100% !important; }
+.skill-strip-armory .gw2a-skills-embed > span > div { width: 100% !important; height: 100% !important; }
+.skill-strip-armory img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
 .skill-strip img {
   width: 2.545rem;
   height: 2.545rem;
@@ -1112,113 +1127,6 @@ body::before {
 .food-row .tt { display: inline-flex; align-items: center; gap: 0.3rem; color: #f0a050; }
 .food-row .inline-icon { margin: 0; }
 .food-sep { color: rgba(255, 255, 255, 0.25); }
-
-/* ---- Hover tooltips ---- */
-.gw2-tip {
-  position: fixed;
-  left: 0;
-  top: 0;
-  will-change: transform;
-  z-index: 10000;
-  min-width: 11.818rem;
-  max-width: 21rem;
-  padding: 0.545rem 0.636rem;
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: #eef1f2;
-  background:
-    radial-gradient(90% 80% at 8% 100%, rgba(80, 64, 50, 0.22), rgba(80, 64, 50, 0) 60%),
-    radial-gradient(130% 120% at 15% 0%, rgba(70, 84, 78, 0.3), rgba(24, 30, 29, 0.94) 55%, rgba(8, 11, 11, 0.98) 100%),
-    #111515;
-  border: 1px solid rgba(0, 0, 0, 0.8);
-  border-radius: 2px;
-  box-shadow: 0 0.273rem 0.818rem rgba(0, 0, 0, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
-  pointer-events: none;
-}
-.gw2-tip-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
-.gw2-tip-title { font-weight: 700; font-size: 1rem; color: #eccf8b; }
-.gw2-tip-rech { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.85rem; color: #e6c97a; white-space: nowrap; }
-.gw2-tip-rech svg { width: 0.75rem; height: 0.75rem; flex-shrink: 0; }
-.gw2-tip-meta { font-size: 0.78rem; color: #b9c0c2; margin-top: 0.15rem; }
-.gw2-tip-desc { margin-top: 0.5rem; color: #f4f6f6; }
-.gw2-tip-note { margin-top: 0.35rem; color: #b6bbbc; }
-.gw2-tip-facts { list-style: none; margin: 0.65rem 0 0 !important; padding: 0 !important; }
-.gw2-tip-facts li { display: flex; align-items: center; gap: 0.65rem; margin: 0.45rem 0 !important; padding: 0 !important; font-size: 0.9rem; color: #eef0f0; }
-.gw2-tip-facts img { width: 1.55rem; height: 1.55rem; margin: 0; flex-shrink: 0; }
-.gw2-tip-title.r-Basic { color: #ffffff; }
-.gw2-tip-title.r-Fine { color: #62a4da; }
-.gw2-tip-title.r-Masterwork { color: #3fc12b; }
-.gw2-tip-title.r-Rare { color: #fcd00b; }
-.gw2-tip-title.r-Exotic { color: #ffa405; }
-.gw2-tip-title.r-Ascended { color: #fb3e8d; }
-.gw2-tip-title.r-Legendary { color: #b07aff; }
-
-/* Item tooltips mirror the in-game panel (see food / utility items). */
-.gw2-tip-itemhead { display: flex; align-items: flex-start; gap: 0.55rem; }
-.gw2-tip-icon {
-  width: 2.7rem;
-  height: 2.7rem;
-  flex-shrink: 0;
-  object-fit: contain;
-  background: rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 2px;
-}
-.gw2-tip-itemhead .gw2-tip-title { font-size: 1rem; line-height: 1.35; padding-top: 0.15rem; }
-.gw2-tip-usage { margin-top: 0.4rem; color: #f2f4f4; }
-.gw2-tip-effect { display: flex; align-items: flex-start; gap: 0.45rem; margin-top: 0.3rem; color: #cfe3ff; }
-.gw2-tip-effect img { width: 1.55rem; height: 1.55rem; margin: 0; flex-shrink: 0; }
-.gw2-tip-effect-label { color: #bcd8ff; font-weight: 600; }
-.gw2-tip-stats {
-  list-style: none;
-  margin: 0.15rem 0 0 !important;
-  padding: 0 0 0 2.05rem !important;
-}
-.gw2-tip-stats li {
-  margin: 0.04rem 0 !important;
-  padding: 0 !important;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: #a9d0f5;
-}
-.gw2-tip-stats li::before { content: none; }
-/* Equipment: coloured stat / upgrade blocks mirroring the in-game panel. */
-.gw2-tip-power { margin-top: 0.3rem; font-size: 0.9rem; line-height: 1.45; color: #eef1f2; }
-.gw2-tip-power-val { color: #8ce06a; font-weight: 600; }
-.gw2-tip-stats.gw2-tip-base { padding-left: 0 !important; margin-top: 0.05rem !important; }
-.gw2-tip-stats.gw2-tip-base li { color: #8ce06a; }
-.gw2-tip-upg { margin-top: 0.7rem; }
-.gw2-tip-upg-name {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: #6ea8e8;
-}
-.gw2-tip-upg-name img { width: 1.35rem; height: 1.35rem; margin: 0; flex-shrink: 0; }
-.gw2-tip-upg-lines {
-  list-style: none;
-  margin: 0.08rem 0 0 !important;
-  padding: 0 !important;
-}
-.gw2-tip-upg-lines li {
-  margin: 0.02rem 0 !important;
-  padding: 0 !important;
-  font-size: 0.88rem;
-  line-height: 1.4;
-  color: #86b7f0;
-}
-.gw2-tip-bonus-num { color: #6ea8e8; }
-.gw2-tip-upg.is-infusion .gw2-tip-upg-lines li { color: #8ce06a; }
-.gw2-tip-foot {
-  margin-top: 0.65rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: #d3d9da;
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
