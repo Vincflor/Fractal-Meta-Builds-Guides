@@ -3,6 +3,11 @@
   var API = 'https://api.guildwars2.com/v2/';
   var PROF = { 1: 'Guardian', 2: 'Warrior', 3: 'Engineer', 4: 'Ranger', 5: 'Thief',
                6: 'Elementalist', 7: 'Mesmer', 8: 'Necromancer', 9: 'Revenant' };
+  var SPEC_ART = {
+    beastmastery: '../../assets/spec/beastmastery.png',
+    skirmishing: '../../assets/spec/skirmishing.png',
+    soulbeast: '../../assets/spec/soulbeast.png'
+  };
   function getJSON(path) {
     return fetch(API + path).then(function (r) {
       if (!r.ok) { throw new Error(path + ' ' + r.status); }
@@ -27,7 +32,7 @@
         '" alt="' + esc(entry.title) + '"></span>';
     }
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(url) + '" alt="' +
-      esc(entry.title) + '">';
+      esc(entry.title) + '" title="' + esc(entry.title) + '">';
   }
 
   /* ---------- build code ---------- */
@@ -122,16 +127,20 @@
         else if (majorIds.indexOf(t.id) > -1) { majors.push(t); }
       });
       minors.sort(function (a, b) { return a.tier - b.tier; });
-      var art = spec.background || '';
+      var art = SPEC_ART[String(spec.name || '').toLowerCase()] || spec.background || '';
       if (art && art.indexOf('://') < 0) { art = new URL(art, location.href).href; }
       var style = art ? ' style="--art: url(' + esc(art) + ')"' : '';
       h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
-      h += '<div class="bld-hex" role="img" aria-label="' + esc(spec.name) + '">' +
+      if (art) { h += '<div class="bld-art" aria-hidden="true"></div>'; }
+      h += '<div class="bld-hex" role="img" tabindex="0" title="Specialization: ' + esc(spec.name) +
+        '" aria-label="' + esc(spec.name + ' specialization') + '">' +
         img(spec.icon, { title: spec.name }) + '</div>';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
         h += '<div class="bld-tier">';
-        h += '<div class="bld-minor">' + (mi ? img(mi.icon, norm(mi, 'traits')) : '') + '</div>';
+        h += '<div class="bld-minor">' + (mi ? img(mi.icon, {
+          title: mi.name
+        }) : '') + '</div>';
         h += '<div class="bld-col">';
         byTier(majors, tier).forEach(function (t, row) {
           h += img(t.icon, norm(t, 'traits'), sel.pick[tier - 1] === row + 1 ? 'sel' : '');
