@@ -6,7 +6,7 @@
   var WIKI = 'https://wiki.guildwars2.com/api.php';
   /* Unleashed variants that are separate skills and not listed in the weapon's skill list. */
   var UNLEASHED_IDS = {
-    Hammer: { 1: 63131, 2: 63438, 3: 63197, 4: 63335, 5: 63208 }
+    Hammer: { 1: 63438, 2: 63335, 3: 63197, 4: 63131, 5: 63208 }
   };
   var cache = {}, nameCache = {}, idxPromise = null;
 
