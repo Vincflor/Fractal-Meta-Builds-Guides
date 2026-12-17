@@ -998,11 +998,11 @@ body::before {
 }
 .rotation-warning-icon { flex: 0 0 auto; width: 1.65rem; height: 1.65rem; margin-top: 0.1rem; color: #d7d9dc; }
 .rotation-warning p { margin: 0; line-height: 1.5; }
-.rotation-opener h3 { margin: 0 0 0.7rem; font-size: 1.2rem; }
-.rotation-opener p { margin: 0.4rem 0 0.75rem; font-size: 1rem; line-height: 1.5; }
-.rotation-opener ol { margin: 0.4rem 0 0; padding-left: 2.2rem; }
-.rotation-opener li { margin: 0.35rem 0; font-size: 1rem; line-height: 1.5; }
-.rotation-opener .inline-icon { width: 1.4rem; height: 1.4rem; vertical-align: -0.33rem; }
+.rotation-opener h3 { margin: 0 0 0.6rem; font-size: 1.1rem; }
+.rotation-opener p { margin: 0.35rem 0 0.65rem; font-size: 0.92rem; line-height: 1.45; }
+.rotation-opener ol { margin: 0.35rem 0 0; padding-left: 2.1rem; }
+.rotation-opener li { margin: 0.3rem 0; font-size: 0.92rem; line-height: 1.45; }
+.rotation-opener .inline-icon { width: 1.3rem; height: 1.3rem; vertical-align: -0.3rem; }
 .rotation-panel {
   overflow: hidden;
   background: rgba(0, 0, 0, 0.42);
