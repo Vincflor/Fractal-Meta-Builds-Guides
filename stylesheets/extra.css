@@ -1072,7 +1072,7 @@ body::before {
 .rotation-warning-icon { flex: 0 0 auto; width: 1.65rem; height: 1.65rem; margin-top: 0.1rem; color: #d7d9dc; }
 .rotation-warning p { margin: 0; line-height: 1.5; }
 .rotation-opener h3 { margin: 0 0 0.6rem; font-size: 1.1rem; }
-.rotation-opener .rotation-relic-title { margin: 0 0 0.1rem; font-size: 1.15rem; line-height: 1.25; }
+.rotation-opener .rotation-relic-title { margin: 0 0 0.1rem; font-size: 1.3rem; line-height: 1.25; }
 .rotation-opener .rotation-warning { margin: 0.35rem 0 0.65rem; }
 .rotation-opener .rotation-warning p { margin: 0; }
 .rotation-note .rotation-warning-icon { display: none; }
