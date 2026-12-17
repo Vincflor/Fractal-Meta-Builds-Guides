@@ -524,6 +524,21 @@
     if (!strips.length) { return Promise.resolve(); }
     var pending = [];
     Array.prototype.forEach.call(strips, function (strip) {
+      var skillIds = strip.getAttribute('data-skill-ids');
+      if (skillIds) {
+        var ids = skillIds.split(',').map(function (id) {
+          return parseInt(id.trim(), 10);
+        }).filter(function (id) { return id > 0; });
+        pending.push(allOf('skills', ids).then(function (skills) {
+          var byId = {};
+          skills.forEach(function (skill) { byId[skill.id] = skill; });
+          strip.innerHTML = ids.map(function (id) {
+            var skill = byId[id];
+            return skill ? stripImg(skill.icon, skill.name, skill.id) : '';
+          }).join('');
+        }));
+        return;
+      }
       var names = strip.getAttribute('data-skills');
       if (names) {
         var list = names.split('|').map(function (n) { return n.trim(); });
