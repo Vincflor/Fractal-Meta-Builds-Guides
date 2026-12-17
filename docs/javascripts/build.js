@@ -3,12 +3,6 @@
   var API = 'https://api.guildwars2.com/v2/';
   var PROF = { 1: 'Guardian', 2: 'Warrior', 3: 'Engineer', 4: 'Ranger', 5: 'Thief',
                6: 'Elementalist', 7: 'Mesmer', 8: 'Necromancer', 9: 'Revenant' };
-  /* Specialization artwork is used only as the banner background. */
-  var SPEC_ART = {
-    32: '../../assets/spec/beastmastery.png?v=2',
-    30: '../../assets/spec/skirmishing.png?v=2',
-    55: '../../assets/spec/soulbeast.png?v=2'
-  };
   function getJSON(path) {
     return fetch(API + path).then(function (r) {
       if (!r.ok) { throw new Error(path + ' ' + r.status); }
@@ -128,7 +122,7 @@
         else if (majorIds.indexOf(t.id) > -1) { majors.push(t); }
       });
       minors.sort(function (a, b) { return a.tier - b.tier; });
-      var art = SPEC_ART[spec.id] || spec.background || '';
+      var art = spec.background || '';
       if (art && art.indexOf('://') < 0) { art = new URL(art, location.href).href; }
       var style = art ? ' style="--art: url(' + esc(art) + ')"' : '';
       h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
