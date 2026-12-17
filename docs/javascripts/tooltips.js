@@ -520,7 +520,7 @@
       '"><img src="' + esc(icon) + '" alt="' + esc(alt) + '"></span>';
   }
   function fillStrips() {
-    var strips = document.querySelectorAll('.skill-strip[data-weapon], .skill-strip[data-skills]');
+    var strips = document.querySelectorAll('.skill-strip[data-weapon], .skill-strip[data-skills], .skill-strip[data-skill-ids]');
     if (!strips.length) { return Promise.resolve(); }
     var pending = [];
     Array.prototype.forEach.call(strips, function (strip) {
