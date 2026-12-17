@@ -22,7 +22,7 @@
       return '<span class="bld-armory-icon' + (cls ? ' ' + cls : '') +
         '" data-armory-embed="' + esc(entry.armoryKind) + '" data-armory-ids="' +
         esc(entry.armoryId) + '" data-armory-size="' +
-        (entry.armoryKind === 'traits' ? '64' : '42') + '" tabindex="0" aria-label="' +
+        (entry.armoryKind === 'traits' ? '128' : '42') + '" tabindex="0" aria-label="' +
         esc(entry.title) + '"><img src="' + esc(url) +
         '" alt="' + esc(entry.title) + '"></span>';
     }

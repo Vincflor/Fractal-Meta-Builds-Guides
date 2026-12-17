@@ -918,7 +918,7 @@ body::before {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--art) center 52% / cover no-repeat;
+  background: var(--art) center / 100% 100% no-repeat;
   filter: brightness(0.7) saturate(1.1);
 }
 .bld-line.has-art::after {
