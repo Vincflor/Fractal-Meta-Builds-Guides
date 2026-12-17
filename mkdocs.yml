@@ -14,7 +14,7 @@ extra_javascript:
   - javascripts/tooltips.js
   - javascripts/build.js
   - javascripts/gear-notes.js
-  - https://unpkg.com/armory-embeds@0.4.3/armory-embeds.js
+  - javascripts/armory-loader.js
 hooks:
   - hooks/gear.py
 markdown_extensions:

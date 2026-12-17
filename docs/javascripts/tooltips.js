@@ -9,21 +9,11 @@
     Hammer: { 1: 63438, 2: 63335, 3: 63197, 4: 63131, 5: 63208 }
   };
   var cache = {}, nameCache = {}, idxPromise = null;
-  var current = null, lastX = 0, lastY = 0;
-
-  var tip = document.createElement('div');
-  tip.className = 'gw2-tip';
-  tip.style.display = 'none';
-  document.body.appendChild(tip);
 
   /* ---------- helpers ---------- */
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-  function clean(s) {
-    s = String(s == null ? '' : s).replace(/<\/?c(=[^>]*)?>/gi, '').replace(/<br\s*\/?>/gi, '\n');
-    return esc(s).replace(/\n/g, '<br>');
   }
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 
@@ -165,13 +155,16 @@
       default: return t || f.type;
     }
   }
-  function fromSkill(o) {
+  function fromSkill(o, kind) {
     var recharge = null, facts = [];
     (o.facts || []).forEach(function (f) {
       if (f.type === 'Recharge' && recharge === null) { recharge = f.value; return; }
       facts.push({ icon: f.icon, text: factText(f) });
     });
-    return { title: o.name, desc: o.description, recharge: recharge, facts: facts, icon: o.icon };
+    return {
+      title: o.name, desc: o.description, recharge: recharge, facts: facts, icon: o.icon,
+      armoryKind: kind || 'skills', armoryId: o.id
+    };
   }
   function fromItem(o) {
     var d = o.details || {}, stats = [], paras = [], effect = null, usage = '';
@@ -229,26 +222,25 @@
     return {
       kind: 'item', title: o.name, icon: o.icon, rarity: o.rarity,
       usage: usage, effect: effect, facts: uniq(stats),
+      armoryKind: 'items', armoryId: o.id,
       desc: paras.join('\n'), foot: foot
     };
   }
-  function fromManual(m) {
-    return {
-      kind: m.kind, title: m.title, desc: m.desc, recharge: m.recharge,
-      rarity: m.rarity, meta: m.meta, icon: m.icon, usage: m.usage,
-      effect: m.effect, foot: m.foot,
-      facts: (m.facts || []).map(function (f) { return typeof f === 'string' ? { text: f } : f; })
-    };
-  }
   function hasData(def) {
-    return !!(def && (def.manual || def.item || def.skill || def.trait || def.id));
+    return !!(def && (def.item || def.skill || def.trait || def.id));
   }
   function load(def) {
-    if (def.manual) { return Promise.resolve(fromManual(def.manual)); }
     if (def.item) { return fetchOne('items', def.item).then(fromItem); }
-    if (def.skill) { return fetchOne('skills', def.skill).then(fromSkill); }
-    if (def.trait) { return fetchOne('traits', def.trait).then(fromSkill); }
-    return fetchOne('skills', def.id).catch(function () { return fetchOne('traits', def.id); }).then(fromSkill);
+    if (def.skill) {
+      return fetchOne('skills', def.skill).then(function (o) { return fromSkill(o, 'skills'); });
+    }
+    if (def.trait) {
+      return fetchOne('traits', def.trait).then(function (o) { return fromSkill(o, 'traits'); });
+    }
+    return fetchOne('skills', def.id).then(function (o) { return fromSkill(o, 'skills'); })
+      .catch(function () {
+        return fetchOne('traits', def.id).then(function (o) { return fromSkill(o, 'traits'); });
+      });
   }
 
   /* ---------- finding things by name (no IDs needed) ---------- */
@@ -326,7 +318,9 @@
       return p.then(function (found) { return found || wikiId(t).catch(function () { return null; }); });
     }, Promise.resolve(null)).then(function (hit) {
       if (!hit) { return null; }
-      return fetchOne(hit.kind, hit.id).then(hit.kind === 'items' ? fromItem : fromSkill);
+      return fetchOne(hit.kind, hit.id).then(function (o) {
+        return hit.kind === 'items' ? fromItem(o) : fromSkill(o, hit.kind);
+      });
     });
   }
   function findByName(name) {
@@ -334,7 +328,9 @@
     if (!nameCache[k]) {
       nameCache[k] = rangerIndex().then(function (idx) {
         var hit = idx[k];
-        if (hit) { return fetchOne(hit[0], hit[1]).then(fromSkill); }
+        if (hit) {
+          return fetchOne(hit[0], hit[1]).then(function (o) { return fromSkill(o, hit[0]); });
+        }
         return wikiLookup(name);
       }).catch(function () { return wikiLookup(name); }).catch(function () { return null; });
     }
@@ -478,7 +474,9 @@
   function resolve(el) {
     var direct = /^(skills|traits|items):(\d+)$/.exec(el.getAttribute('data-tt-id') || '');
     if (direct) {
-      return fetchOne(direct[1], direct[2]).then(direct[1] === 'items' ? fromItem : fromSkill);
+      return fetchOne(direct[1], direct[2]).then(function (o) {
+        return direct[1] === 'items' ? fromItem(o) : fromSkill(o, direct[1]);
+      });
     }
     var key = el.getAttribute('data-tt');
     if (hasData(DATA[key])) { return load(DATA[key]); }
@@ -488,116 +486,7 @@
     return findByName(name).then(function (e) { return e || { title: name }; });
   }
 
-  /* ---------- showing it ---------- */
-  var CLOCK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.3V8l2.7 1.7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  function descHtml(desc) {
-    var parts = String(desc || '').split(/\n+|<br\s*\/?>/i).map(function (s) { return s.trim(); }).filter(Boolean);
-    if (!parts.length) { return ''; }
-    var h = '<div class="gw2-tip-desc">' + clean(parts[0]) + '</div>';
-    if (parts.length > 1) {
-      h += '<div class="gw2-tip-note">' + clean(parts.slice(1).join('\n')) + '</div>';
-    }
-    return h;
-  }
-  function render(e) {
-    if (e.kind === 'item') { return renderItem(e); }
-    var h = '<div class="gw2-tip-head"><span class="gw2-tip-title' +
-      (e.rarity ? ' r-' + esc(e.rarity) : '') + '">' + esc(e.title) + '</span>';
-    if (e.recharge !== null && e.recharge !== undefined) {
-      var rech = String(e.recharge);
-      if (!/[a-z%]/i.test(rech)) { rech += 's'; }
-      h += '<span class="gw2-tip-rech">' + CLOCK + esc(rech) + '</span>';
-    }
-    h += '</div>';
-    if (e.meta) { h += '<div class="gw2-tip-meta">' + esc(e.meta) + '</div>'; }
-    if (e.desc) { h += descHtml(e.desc); }
-    if (e.facts && e.facts.length) {
-      h += '<ul class="gw2-tip-facts">';
-      e.facts.forEach(function (f) {
-        h += '<li>' + (f.icon ? '<img src="' + esc(f.icon) + '" alt="">' : '') +
-          '<span>' + clean(f.text) + '</span></li>';
-      });
-      h += '</ul>';
-    }
-    return h;
-  }
-  function upgradeBlock(u) {
-    var h = '<div class="gw2-tip-upg' + (u.kind === 'infusion' ? ' is-infusion' : '') + '">';
-    h += '<div class="gw2-tip-upg-name">' +
-      (u.icon ? '<img src="' + esc(u.icon) + '" alt="">' : '') + esc(u.name) + '</div>';
-    if (u.lines && u.lines.length) {
-      var numbered = u.kind !== 'infusion' && /Rune/.test(u.name);
-      h += '<ul class="gw2-tip-upg-lines">';
-      u.lines.forEach(function (line, idx) {
-        var n = numbered ? '<span class="gw2-tip-bonus-num">(' + (idx + 1) + '):</span> ' : '';
-        h += '<li>' + n + clean(line) + '</li>';
-      });
-      h += '</ul>';
-    }
-    return h + '</div>';
-  }
-  function renderItem(e) {
-    var h = '<div class="gw2-tip-itemhead">';
-    if (e.icon) { h += '<img class="gw2-tip-icon" src="' + esc(e.icon) + '" alt="">'; }
-    h += '<span class="gw2-tip-title' + (e.rarity ? ' r-' + esc(e.rarity) : '') + '">' +
-      esc(e.title) + '</span></div>';
-    if (e.usage) { h += '<div class="gw2-tip-usage">' + clean(e.usage) + '</div>'; }
-    if (e.effect) {
-      h += '<div class="gw2-tip-effect">' +
-        (e.effect.icon ? '<img src="' + esc(e.effect.icon) + '" alt="">' : '') +
-        '<span>' + (e.effect.label ? '<span class="gw2-tip-effect-label">' +
-          esc(e.effect.label) + ':</span> ' : '') + clean(e.effect.text) + '</span></div>';
-    }
-    if (e.power) {
-      h += '<div class="gw2-tip-power"><span class="gw2-tip-power-label">' +
-        esc(e.power.label) + '</span> <span class="gw2-tip-power-val">' +
-        clean(e.power.value) + '</span></div>';
-    }
-    if (e.stats && e.stats.length) {
-      h += '<ul class="gw2-tip-stats gw2-tip-base">';
-      e.stats.forEach(function (t) { h += '<li>' + clean(t) + '</li>'; });
-      h += '</ul>';
-    }
-    var upgrades = (e.upgrades || []).map(upgradeBlock).join('');
-    var infusions = (e.infusions || []).map(upgradeBlock).join('');
-    h += e.category === 'Armor' ? infusions + upgrades : upgrades + infusions;
-    if (e.facts && e.facts.length) {
-      h += '<ul class="gw2-tip-stats">';
-      e.facts.forEach(function (f) {
-        h += '<li>' + clean(f.text || f) + '</li>';
-      });
-      h += '</ul>';
-    }
-    if (e.desc) { h += '<div class="gw2-tip-desc">' + clean(e.desc) + '</div>'; }
-    if (e.foot && e.foot.length) {
-      h += '<div class="gw2-tip-foot">';
-      e.foot.forEach(function (f) { h += '<div>' + clean(f) + '</div>'; });
-      h += '</div>';
-    }
-    return h;
-  }
-  var tipW = 0, tipH = 0, placeRaf = 0;
-  function measure() { tipW = tip.offsetWidth; tipH = tip.offsetHeight; }
-  function place() {
-    if (tip.style.display === 'none') { return; }
-    var pad = 16, w = tipW, h = tipH;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    var left = lastX + pad, top = lastY + pad;
-    if (left + w > vw - 8) { left = lastX - w - pad; }
-    if (left < 8) { left = 8; }
-    if (top + h > vh - 8) { top = lastY - h - pad; }
-    if (top < 8) { top = 8; }
-    tip.style.transform = 'translate3d(' + Math.round(left) + 'px,' + Math.round(top) + 'px,0)';
-  }
-  function queuePlace() {
-    if (placeRaf) { return; }
-    placeRaf = requestAnimationFrame(function () { placeRaf = 0; place(); });
-  }
-  function hide() {
-    current = null;
-    tip.style.display = 'none';
-    if (placeRaf) { cancelAnimationFrame(placeRaf); placeRaf = 0; }
-  }
+  /* ---------- icon resolution ---------- */
   function find(node) {
     if (node && node.closest && node.closest('.gear-note-wrap')) { return null; }
     while (node && node !== document) {
@@ -605,28 +494,6 @@
       node = node.parentNode;
     }
     return null;
-  }
-  function show(el, ev) {
-    current = el;
-    var rect = el.getBoundingClientRect();
-    lastX = ev.clientX == null ? rect.left + rect.width / 2 : ev.clientX;
-    lastY = ev.clientY == null ? rect.top + rect.height / 2 : ev.clientY;
-    tip.innerHTML = '<div class="gw2-tip-desc">Loading\u2026</div>';
-    tip.style.display = 'block';
-    measure();
-    place();
-    resolve(el).then(function (e) {
-      if (current !== el) { return; }
-      if (!e) { hide(); return; }
-      tip.innerHTML = render(e);
-      measure();
-      place();
-    }).catch(function () {
-      if (current !== el) { return; }
-      tip.innerHTML = '<div class="gw2-tip-desc">Could not load this tooltip.</div>';
-      measure();
-      place();
-    });
   }
 
   /* ---------- pictures: fill in missing icons, weapon skill rows ---------- */
@@ -646,25 +513,28 @@
     }
   }
   function stripImg(icon, alt, id, cls) {
-    return '<img src="' + esc(icon) + '" alt="' + esc(alt) + '" data-tt="strip"' +
-      (id ? ' data-tt-id="skills:' + id + '"' : '') +
-      (cls ? ' class="' + cls + '"' : '') + ' tabindex="0">';
+    if (!id) { return ''; }
+    return '<span class="skill-strip-armory' + (cls ? ' ' + cls : '') +
+      '" data-armory-embed="skills" data-armory-ids="' + esc(id) +
+      '" data-armory-size="42" tabindex="0" aria-label="' + esc(alt) +
+      '"><img src="' + esc(icon) + '" alt="' + esc(alt) + '"></span>';
   }
   function fillStrips() {
     var strips = document.querySelectorAll('.skill-strip[data-weapon], .skill-strip[data-skills]');
-    if (!strips.length) { return; }
+    if (!strips.length) { return Promise.resolve(); }
+    var pending = [];
     Array.prototype.forEach.call(strips, function (strip) {
       var names = strip.getAttribute('data-skills');
       if (names) {
         var list = names.split('|').map(function (n) { return n.trim(); });
-        Promise.all(list.map(findByName)).then(function (entries) {
+        pending.push(Promise.all(list.map(findByName)).then(function (entries) {
           strip.innerHTML = entries.map(function (e, i) {
-            return e && e.icon ? stripImg(e.icon, list[i], 0) : '';
+            return e && e.icon ? stripImg(e.icon, list[i], e.armoryId) : '';
           }).join('');
-        });
+        }));
         return;
       }
-      getJSON('professions/Ranger').then(function (p) {
+      pending.push(getJSON('professions/Ranger').then(function (p) {
         var weapon = strip.getAttribute('data-weapon');
         var w = (p.weapons || {})[weapon];
         if (!w) { return; }
@@ -697,74 +567,78 @@
           }
           strip.innerHTML = h;
         });
-      }).catch(function () { /* ignore */ });
+      }).catch(function () { /* ignore */ }));
     });
+    return Promise.all(pending);
   }
-  /* ---------- swap hand-built tooltips for real Armory embeds ---------- */
-  function toEmbeds() {
-    var nodes = document.querySelectorAll('.tt[data-tt]');
-    Array.prototype.forEach.call(nodes, function (el) {
-      if (el.querySelector('.tt')) { return; }
-      var d = DATA[el.getAttribute('data-tt')] || {};
-      var kind = d.item ? 'items' : (d.trait ? 'traits' : (d.skill || d.id ? 'skills' : ''));
-      var id = d.item || d.trait || d.skill || d.id;
-      if (!kind || !id) { return; }
-      var color = '';
-      var inner = el.querySelector('[class*="t-"]');
-      if (inner) {
-        var classes = (inner.className || '').split(/\s+/);
-        for (var i = 0; i < classes.length; i++) {
-          if (/^t-[a-z]/.test(classes[i])) { color = classes[i]; break; }
-        }
+  /* ---------- use Armory as the tooltip renderer ---------- */
+  function armoryRef(def) {
+    if (!def) { return null; }
+    if (def.item) { return { kind: 'items', id: def.item }; }
+    if (def.trait) { return { kind: 'traits', id: def.trait }; }
+    if (def.skill) { return { kind: 'skills', id: def.skill }; }
+    if (def.id) { return { kind: 'skills', id: def.id }; }
+    return null;
+  }
+  function makeArmoryEmbed(el, ref) {
+    if (!ref || !ref.id || !ref.kind || !el.parentNode) { return false; }
+    var color = '';
+    var inner = el.querySelector('[class*="t-"]');
+    if (inner) {
+      var classes = (inner.className || '').split(/\s+/);
+      for (var i = 0; i < classes.length; i++) {
+        if (/^t-[a-z]/.test(classes[i])) { color = classes[i]; break; }
       }
-      var big = el.classList.contains('trait-icon');
-      var span = document.createElement('span');
-      span.className = 'tt-armory' + (color ? ' ' + color : '') + (big ? ' trait-icon' : '');
-      span.setAttribute('data-armory-embed', kind);
-      span.setAttribute('data-armory-ids', String(id));
-      span.setAttribute('data-armory-size', big ? '56' : '20');
-      if (!big) { span.setAttribute('data-armory-inline-text', 'wiki'); }
-      el.parentNode.replaceChild(span, el);
-    });
+    }
+    var big = el.classList.contains('trait-icon');
+    var span = document.createElement('span');
+    span.className = 'tt-armory' + (color ? ' ' + color : '') + (big ? ' trait-icon' : '');
+    span.setAttribute('data-armory-embed', ref.kind);
+    span.setAttribute('data-armory-ids', String(ref.id));
+    span.setAttribute('data-armory-size', big ? '56' : '20');
+    span.setAttribute('tabindex', '0');
+    span.setAttribute('aria-label', nameOf(el));
+    if (!big) { span.setAttribute('data-armory-inline-text', 'wiki'); }
+    span.innerHTML = el.innerHTML;
+    el.parentNode.replaceChild(span, el);
+    return true;
   }
-  toEmbeds();
-  Array.prototype.forEach.call(document.querySelectorAll('.tt[data-tt]'), function (el) {
-    if (!el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '0'); }
-  });
+  function toEmbeds() {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('.tt[data-tt]'));
+    return Promise.all(nodes.map(function (el) {
+      if (el.querySelector('.tt')) { return Promise.resolve(); }
+      var direct = /^(skills|traits|items):(\d+)$/.exec(el.getAttribute('data-tt-id') || '');
+      if (direct && makeArmoryEmbed(el, { kind: direct[1], id: direct[2] })) {
+        return Promise.resolve();
+      }
+      var ref = armoryRef(DATA[el.getAttribute('data-tt')]);
+      if (ref && makeArmoryEmbed(el, ref)) { return Promise.resolve(); }
+
+      return resolve(el).then(function (entry) {
+        if (!el.parentNode) { return; }
+        var resolved = entry && entry.armoryKind && entry.armoryId ?
+          { kind: entry.armoryKind, id: entry.armoryId } : null;
+        if (makeArmoryEmbed(el, resolved)) { return; }
+        var name = nameOf(el);
+        if (!name) { return; }
+        return findByName(name).then(function (found) {
+          if (el.parentNode && found && found.armoryKind && found.armoryId) {
+            makeArmoryEmbed(el, { kind: found.armoryKind, id: found.armoryId });
+          }
+        });
+      }).catch(function (error) {
+        console.error('Could not resolve GW2 Armory embed for tooltip.', error);
+      });
+    }));
+  }
+  var armoryReady = Promise.all([toEmbeds(), fillStrips()]);
+  (window.GW2A_EMBED_READY = window.GW2A_EMBED_READY || []).push(armoryReady);
 
   document.addEventListener('error', function (ev) {
     var t = ev.target;
     if (t && t.tagName === 'IMG') { fixIcon(t); }
   }, true);
-  fillStrips();
   scanIcons();
   window.addEventListener('load', scanIcons);
 
-  document.addEventListener('mouseover', function (ev) {
-    var el = find(ev.target);
-    if (el && el !== current) { show(el, ev); }
-  });
-  document.addEventListener('focusin', function (ev) {
-    var el = find(ev.target);
-    if (el && el !== current) { show(el, {}); }
-  });
-  document.addEventListener('focusout', function (ev) {
-    var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
-    if (next !== current) { hide(); }
-  });
-  document.addEventListener('mousemove', function (ev) {
-    if (current) { lastX = ev.clientX; lastY = ev.clientY; queuePlace(); }
-  });
-  window.addEventListener('scroll', function () { if (current) { hide(); } }, { passive: true });
-  document.addEventListener('mouseout', function (ev) {
-    if (!current) { return; }
-    var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
-    if (next !== current) { hide(); }
-  });
-  document.addEventListener('click', function (ev) {
-    if (!window.matchMedia || !window.matchMedia('(hover: none)').matches) { return; }
-    var el = find(ev.target);
-    if (!el || el === current) { hide(); return; }
-    show(el, ev);
-  });
 })();
