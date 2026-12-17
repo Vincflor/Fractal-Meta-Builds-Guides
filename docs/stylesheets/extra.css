@@ -178,6 +178,14 @@ body::before {
   gap: 0.25em;
   vertical-align: -0.22em;
 }
+.tt-armory.t-item {
+  display: inline;
+  vertical-align: baseline;
+}
+.tt-armory.t-item > .gw2a-items-embed {
+  margin-right: 0.25em;
+  vertical-align: -0.22em;
+}
 .tt-armory > .gw2a-items-embed,
 .tt-armory > .gw2a-skills-embed,
 .tt-armory > .gw2a-traits-embed {
@@ -1197,8 +1205,8 @@ body::before {
 }
 .note-body ul.note-sub { margin: 0.1rem 0 0.3rem; padding-left: 1.6rem; }
 .food-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.55rem; margin: 0.45rem 0 0.1rem; padding-left: 1rem; font-size: 0.8rem; }
-.food-row .tt { display: inline-flex; align-items: center; gap: 0.3rem; color: #f0a050; }
-.food-row .inline-icon { margin: 0; }
+.food-row .tt { display: inline; color: #f0a050; }
+.food-row .inline-icon { margin: 0 0.3rem 0 0; }
 .food-sep { color: rgba(255, 255, 255, 0.25); }
 
 @media (prefers-reduced-motion: reduce) {
