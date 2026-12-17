@@ -592,7 +592,9 @@
     }
     var big = el.classList.contains('trait-icon');
     var span = document.createElement('span');
-    span.className = 'tt-armory' + (color ? ' ' + color : '') + (big ? ' trait-icon' : '');
+    span.className = 'tt-armory' + (color ? ' ' + color : '') +
+      (big ? ' trait-icon' : '') +
+      (el.classList.contains('mistlock-icon') ? ' mistlock-icon' : '');
     span.setAttribute('data-armory-embed', ref.kind);
     span.setAttribute('data-armory-ids', String(ref.id));
     span.setAttribute('data-armory-size', big ? '56' : '20');

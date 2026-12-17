@@ -3,13 +3,13 @@
   var API = 'https://api.guildwars2.com/v2/';
   var PROF = { 1: 'Guardian', 2: 'Warrior', 3: 'Engineer', 4: 'Ranger', 5: 'Thief',
                6: 'Elementalist', 7: 'Mesmer', 8: 'Necromancer', 9: 'Revenant' };
-  /* Banner art cropped to the artwork itself (the API files include a flat empty right side). */
+  /* Full-width specialization art used for each build banner. */
   var SPEC_ART = {
     32: '../../assets/spec/beastmastery.png?v=2',
     30: '../../assets/spec/skirmishing.png?v=2',
     55: '../../assets/spec/soulbeast.png?v=2'
   };
-  /* Per-spec fine-tune: where the art sits inside the big hex badge. */
+  /* Per-spec fine-tune: focus the specialization portrait inside its hex badge. */
   var SPEC_ART_POS = { 55: '7% 85%' };
   function getJSON(path) {
     return fetch(API + path).then(function (r) {
