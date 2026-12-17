@@ -64,41 +64,41 @@ gear:
       </ul>
   stats:
   - label: Power
-    value: '3,301'
+    value: '4051'
   - label: Pet Attribute Bonus
-    value: '0%'
+    value: '0'
   - label: Toughness
-    value: '1,150'
+    value: '1375'
   - label: Armor
-    value: '2,154'
+    value: '2549'
   - label: Vitality
-    value: '1,447'
+    value: '1672'
   - label: Health
-    value: '19,552'
+    value: '22642'
   - label: Precision
-    value: '2,110'
+    value: '2110'
   - label: Critical Chance
-    value: '57.85%'
+    value: '107.86%'
   - label: Ferocity
-    value: '1,955'
+    value: '2145'
   - label: Critical Damage
-    value: '280.3%'
+    value: '293%'
   - label: Condition Damage
-    value: '150'
+    value: '900'
   - label: Healing Power
     value: '0'
   - label: Expertise
     value: '0'
   - label: Condition Duration
-    value: '0%'
+    value: '10%'
   - label: Concentration
-    value: '0'
+    value: '225'
   - label: Boon Duration
-    value: '0%'
+    value: '15%'
   - label: Agony Resistance
-    value: '169'
+    value: '150'
   - label: Magic Find
-    value: '189%'
+    value: '0'
   tabs:
   - num: '#1'
     label: Main
@@ -302,6 +302,7 @@ gear:
             text: Superior Sharpening Stone
   - num: '#2'
     label: Pre-cast
+    stat: 1538
     info: |
       <span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span> is required for this template.
     columns:

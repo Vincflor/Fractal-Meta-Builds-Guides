@@ -38,34 +38,47 @@ def _name_html(item, note=''):
     return out
 
 
-def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact', name_note=''):
+def _sub_classes(tt):
+    classes = 'gear-sub'
+    tt = tt or ''
+    if tt.startswith('rune-'):
+        classes += ' is-rune'
+    elif tt.startswith('sigil-'):
+        classes += ' is-sigil'
+    elif tt == 'infusion-mighty':
+        classes += ' is-infusion'
+    return classes
+
+
+def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact',
+                  name_note='', tab_stat=None):
     """Everything inside an item row, without the row wrapper."""
-    tt = item.get('tt')
-    generic = bool(tt and re.match(r'^(b|d)-', tt))
-    icon_tt = tt
-    if not icon_tt:
-        for sub in item.get('subs') or []:
-            if sub.get('tt'):
-                icon_tt = sub['tt']
-                break
+    item_id, upgrades, infusions = _item_armory(item)
+    stat = _item_stat(item, tab_stat)
     out = []
     if item.get('icon'):
-        icon_attr = (' data-tt="%s"' % _esc(icon_tt)) if icon_tt else ''
-        out.append('<img class="gear-icon" src="%s%s" alt=""%s>' %
-                   (prefix, item['icon'].lstrip('/'), icon_attr))
-    out.append('<div class="gear-text"><div class="gear-name"')
-    if tt and not generic:
-        out.append(' data-tt="%s"' % _esc(tt))
-    out.append('>%s</div>' % _name_html(item, name_note))
+        if _is_slot_icon(item):
+            out.append('<img class="gear-icon" src="%s%s" alt="">' %
+                       (prefix, item['icon'].lstrip('/')))
+        elif item_id:
+            out.append(_armory_slot(item_id, 'gear-icon-slot', 'gear',
+                                    stat, upgrades, infusions))
+        else:
+            out.append('<img class="gear-icon" src="%s%s" alt="">' %
+                       (prefix, item['icon'].lstrip('/')))
+    out.append('<div class="gear-text"><div class="gear-name">')
+    out.append('%s</div>' % _name_html(item, name_note))
     for sub in item.get('subs') or []:
-        out.append('<div class="gear-sub"')
-        if sub.get('tt'):
-            out.append(' data-tt="%s"' % _esc(sub['tt']))
-        out.append('>')
+        stt = sub.get('tt') or ''
+        out.append('<div class="%s">' % _sub_classes(stt))
         if sub.get('icon'):
-            out.append(_img(sub['icon'], prefix))
+            sid = _SUB_IDS.get(stt)
+            if sid:
+                out.append(_armory_slot(sid, 'gear-sub-icon-slot', 'sub'))
+            else:
+                out.append(_img(sub['icon'], prefix))
         out.append('%s' % _esc(sub.get('text')))
-        if sub_note and sub.get('tt') == sub_note_tt:
+        if sub_note and stt == sub_note_tt:
             out.append(sub_note)
         out.append('</div>')
     out.append('</div>')
@@ -78,13 +91,16 @@ def _item_classes(item):
         classes += ' has-icon'
     if item.get('blank'):
         classes += ' is-blank'
+    if _is_slot_icon(item):
+        classes += ' is-slot'
     return classes
 
 
-def _item_html(item, prefix, sub_note=None, sub_note_tt='sigil-impact', name_note=''):
+def _item_html(item, prefix, sub_note=None, sub_note_tt='sigil-impact',
+               name_note='', tab_stat=None):
     return '<div class="%s">%s</div>' % (
         _item_classes(item),
-        _item_content(item, prefix, sub_note, sub_note_tt, name_note))
+        _item_content(item, prefix, sub_note, sub_note_tt, name_note, tab_stat))
 
 
 def _buff_html(buff, prefix):
@@ -92,6 +108,10 @@ def _buff_html(buff, prefix):
     tt = _esc(buff.get('tt'))
     if not buff.get('icon'):
         return ''
+    bid = _SUB_IDS.get(buff.get('tt'))
+    if bid:
+        return ('<span class="gear-buff-slot">%s</span>' %
+                _armory_embed(bid, _ARMORY_SIZES['buff']))
     return ('<img class="gear-buff" src="%s%s" alt="%s" data-tt="%s">' %
             (prefix, buff['icon'].lstrip('/'), name, tt))
 
@@ -130,12 +150,117 @@ _CONS_TYPES = {
     'relic': ('Relic', None),
 }
 
+# Armory item ids for the gear the guide displays. The `tt` key on each item
+# identifies what it is, so the ids stay in one place instead of bloating the YAML.
+_GEAR_IDS = {
+    # Berserker's / Diviner's medium armor (the stat override comes from the tab)
+    'b-helm': 48087, 'b-shoulders': 48089, 'b-coat': 48085,
+    'b-gloves': 48086, 'b-leggings': 48088, 'b-boots': 48084,
+    'd-helm': 48087, 'd-shoulders': 48089, 'd-coat': 48085,
+    'd-gloves': 48086, 'd-leggings': 48088, 'd-boots': 48084,
+    # backpiece + trinkets
+    'b-backpiece': 37009, 'b-accessory-1': 39233, 'b-accessory-2': 39232,
+    'b-amulet': 39273, 'b-ring-1': 37075, 'b-ring-2': 37086,
+    'd-backpiece': 37009, 'd-accessory-1': 39233, 'd-accessory-2': 39232,
+    'd-amulet': 39273, 'd-ring-1': 37075, 'd-ring-2': 37086,
+    # weapons
+    'hammer': 46763, 'axe-main': 46759, 'axe-off': 46759,
+    'sword': 46774, 'warhorn': 46777, 'longbow': 46765, 'staff': 46773,
+    # relics
+    'relic-dragonhunter': 100090, 'relic-claw': 103574,
+    'relic-director': 109351, 'relic-brawler': 100527,
+}
 
-def _trinket_tile_html(item, prefix):
+# Armory ids for runes, sigils, infusions and consumables.
+_SUB_IDS = {
+    'rune-scholar': 24836,
+    'rune-fireworks': 89999,
+    'sigil-force': 24615,
+    'sigil-impact': 24868,
+    'sigil-celerity-superior': 24865,
+    'sigil-celerity-major': 24864,
+    'sigil-serpent-slaying': 24658,
+    'sigil-severance': 84505,
+    'infusion-mighty': 37131,
+    'food-steak': 91805,
+    'food-tofu': 96793,
+    'food-coriander': 12396,
+    'food-steak-asparagus': 12432,
+    'food-dragon-bun': 43360,
+    'sharpening-stone': 9443,
+    'slaying-potion': 50082,
+    'jade-bot-core': 96613,
+    'omnipotion': 79722,
+}
+
+_ARMORY_SIZES = {'gear': 51, 'trinket': 51, 'cons': 44, 'sub': 15, 'buff': 25}
+
+
+def _armory_embed(item_id, size, stat=None, upgrades=None, infusions=None,
+                  inline_text=None):
+    attrs = ['data-armory-embed="items"', 'data-armory-ids="%d"' % int(item_id),
+             'data-armory-size="%d"' % int(size)]
+    if stat:
+        attrs.append('data-armory-%d-stat="%d"' % (int(item_id), int(stat)))
+    if upgrades:
+        attrs.append('data-armory-%d-upgrades="%s"' %
+                     (int(item_id), ','.join(str(int(x)) for x in upgrades)))
+    if infusions:
+        attrs.append('data-armory-%d-infusions="%s"' %
+                     (int(item_id), ','.join(str(int(x)) for x in infusions)))
+    if inline_text:
+        attrs.append('data-armory-inline-text="%s"' % _esc(inline_text))
+    return '<span %s></span>' % ' '.join(attrs)
+
+
+def _armory_slot(item_id, slot_class, size_name, stat=None,
+                 upgrades=None, infusions=None):
+    return '<span class="%s">%s</span>' % (
+        slot_class,
+        _armory_embed(item_id, _ARMORY_SIZES[size_name], stat, upgrades,
+                      infusions))
+
+
+def _item_armory(item):
+    """Return the armory id and the upgrade/infusion ids for a gear item."""
+    tt = item.get('tt')
+    icon_tt = tt
+    if not icon_tt:
+        for sub in item.get('subs') or []:
+            if sub.get('tt'):
+                icon_tt = sub['tt']
+                break
+    item_id = _GEAR_IDS.get(tt) or _SUB_IDS.get(icon_tt)
+    upgrades, infusions = [], []
+    for sub in item.get('subs') or []:
+        sid = _SUB_IDS.get(sub.get('tt'))
+        if not sid:
+            continue
+        if sub.get('tt') == 'infusion-mighty':
+            infusions.append(sid)
+        elif str(sub.get('tt') or '').startswith(('rune-', 'sigil-')):
+            upgrades.append(sid)
+    return item_id, upgrades, infusions
+
+
+def _item_stat(item, tab_stat):
+    slot = (item.get('slot') or '').lower()
+    if tab_stat and slot and slot != 'relic':
+        return tab_stat
+    return None
+
+
+def _is_slot_icon(item):
+    return (item.get('icon') or '').lstrip('/').startswith('icons/gear/slot-')
+
+
+
+def _trinket_tile_html(item, prefix, tab_stat=None):
     """Pic-2 style tile: name, icon, then the infusion line underneath."""
     name = (item.get('name') or '').strip()
     slot = item.get('slot') or ''
-    tt = item.get('tt')
+    item_id, upgrades, infusions = _item_armory(item)
+    stat = _item_stat(item, tab_stat)
     infs = [s for s in item.get('subs') or []
             if (s.get('tt') or '') == 'infusion-mighty']
     inf = '<div class="gear-trinket-inf-empty" aria-hidden="true"></div>'
@@ -143,36 +268,45 @@ def _trinket_tile_html(item, prefix):
         first = infs[0]
         ic = ''
         if first.get('icon'):
-            ic = '<img src="%s%s" alt="">' % (prefix, first['icon'].lstrip('/'))
-        inf = ('<div class="gear-trinket-inf" data-tt="infusion-mighty">'
+            iid = _SUB_IDS.get(first.get('tt'))
+            if iid:
+                ic = _armory_embed(iid, _ARMORY_SIZES['sub'])
+            else:
+                ic = '<img src="%s%s" alt="">' % (prefix, first['icon'].lstrip('/'))
+        inf = ('<div class="gear-trinket-inf" title="Mighty +9 Agony Infusion">'
                '<span class="gear-trinket-count">%dx</span>%s'
-               '<span class="gear-trinket-stat">Mighty +9</span></div>'
+               '<span class="gear-trinket-stat">+9</span></div>'
                % (len(infs), ic))
     icon = ''
     if item.get('icon'):
-        attr = (' data-tt="%s"' % _esc(tt)) if tt else ''
-        icon = ('<img class="gear-trinket-icon" src="%s%s" alt=""%s>' %
-                (prefix, item['icon'].lstrip('/'), attr))
+        if _is_slot_icon(item):
+            icon = ('<img class="gear-trinket-icon" src="%s%s" alt="">' %
+                    (prefix, item['icon'].lstrip('/')))
+        elif item_id:
+            icon = _armory_slot(item_id, 'gear-trinket-icon-slot', 'trinket',
+                                stat, upgrades, infusions)
+        else:
+            icon = ('<img class="gear-trinket-icon" src="%s%s" alt="">' %
+                    (prefix, item['icon'].lstrip('/')))
     name_html = '<div class="gear-trinket-name">%s</div>' % _esc(name)
     inner = name_html + icon + inf
-    return ('<div class="gear-trinket" data-slot="%s" data-name="%s">%s</div>'
-            % (_esc(slot), _esc(name), inner))
+    slot_cls = ' is-slot' if _is_slot_icon(item) else ''
+    return ('<div class="gear-trinket%s" data-slot="%s" data-name="%s">%s</div>'
+            % (slot_cls, _esc(slot), _esc(name), inner))
 
 
 def _cons_cell_html(item, prefix, kind, note_html=''):
     """One consumable: icon on top, the note and the item type underneath."""
     label, type_icon = _CONS_TYPES.get(kind, (item.get('name') or '', None))
-    tt = item.get('tt')
-    if not tt:
-        for sub in item.get('subs') or []:
-            if sub.get('tt'):
-                tt = sub['tt']
-                break
+    item_id, upgrades, infusions = _item_armory(item)
     icon = ''
     if item.get('icon'):
-        attr = (' data-tt="%s"' % _esc(tt)) if tt else ''
-        icon = ('<img class="gear-cons-icon" src="%s%s" alt=""%s>' %
-                (prefix, item['icon'].lstrip('/'), attr))
+        if item_id:
+            icon = _armory_slot(item_id, 'gear-cons-icon-slot', 'cons',
+                                None, upgrades, infusions)
+        else:
+            icon = ('<img class="gear-cons-icon" src="%s%s" alt="">' %
+                    (prefix, item['icon'].lstrip('/')))
     label_icon = ''
     if type_icon:
         label_icon = ('<img class="gear-cons-type" src="%sicons/gear/%s.png" alt="">'
@@ -291,6 +425,7 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
 
     note_list = _notes_for_tab(notes, tab.get('num'))
     sigil_note = _note_lookup(note_list, 'sigil')
+    tab_stat = tab.get('stat')
 
     out = []
     note_panels = []
@@ -305,7 +440,7 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     out.append('<div class="gear-col gear-col-left">')
     out.append('<div class="gear-armor">')
     if armor:
-        out.append(_box_html('', ''.join(_item_html(i, prefix) for i in armor)))
+        out.append(_box_html('', ''.join(_item_html(i, prefix, tab_stat=tab_stat) for i in armor)))
     out.append('</div>')
 
     out.append('<div class="gear-weapons">')
@@ -324,7 +459,8 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
                     note_id = 'gn%d-sigil-%d' % (panel_index, sigil_count)
                     sub_note = _note_button(sigil_note, note_id)
                     note_panels.append(_note_panel(sigil_note, note_id))
-                inner.append(_item_html(item, prefix, sub_note))
+                inner.append(_item_html(item, prefix, sub_note=sub_note,
+                                        tab_stat=tab_stat))
         out.append(_box_html('', ''.join(inner)))
     out.append('</div>')
     out.append('</div>')
@@ -338,7 +474,7 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     if stats:
         out.append(_stats_html(stats, prefix))
     if trinkets:
-        tiles = ''.join(_trinket_tile_html(i, prefix)
+        tiles = ''.join(_trinket_tile_html(i, prefix, tab_stat)
                         for i in trinkets)
         out.append('<div class="gear-trinkets">%s</div>' %
                    _box_html('', '<div class="gear-trinket-grid">%s</div>' % tiles))

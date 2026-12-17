@@ -24,6 +24,14 @@ window.TIP_DATA = {
   'resounding-timbre': { trait: 1606 },
   'slaying-potion': { item: 50082 },
   'sigil-serpent-slaying': { item: 24658 },
+  'frost-trap': { skill: 12492 },
+  'signet-of-the-wild': { skill: 12491 },
+  'strength-of-the-pack': { skill: 12516 },
+  'poisonous-cloud': { skill: 12675 },
+  'overbearing-smash': { skill: 63075 },
+  'path-of-scars': { skill: 12638 },
+  'point-blank-shot': { skill: 12511 },
+  'winters-bite': { skill: 12490 },
 
   // ---- Equipment ----
   'fractal-god': { manual: {
@@ -48,29 +56,7 @@ window.TIP_DATA = {
     foot: ['Gizmo', 'Required Level: 80', 'Account Bound']
   } },
   'jade-bot-core': { item: 96613 },
-  'food-steak': { manual: {
-    kind: 'item',
-    title: 'Cilantro Lime Sous-Vide Steak',
-    rarity: 'Ascended',
-    icon: 'https://render.guildwars2.com/file/D2C00407A3FFE06251BDE9DC13525FE167ABA3E6/2191069.png',
-    usage: 'Double-click to consume.',
-    effect: {
-      icon: 'https://render.guildwars2.com/file/779D3F0ABE5B46C09CFC57374DA8CC3A495F291C/436367.png',
-      label: 'Nourishment (1 h)',
-      text: '66% Chance to Steal Life on Critical Hit'
-    },
-    facts: [
-      '+100 Power',
-      '+70 Ferocity',
-      '+10% Karma',
-      '+5% All Experience Gained',
-      '+20% Magic Find',
-      '+20% Gold Find',
-      '+10% WXP Gained'
-    ],
-    desc: 'Gourmet Feast: Double-click to serve Cilantro Lime Sous-Vide Steaks to anyone nearby. Feast stays active for 5 minutes.',
-    foot: ['Consumable', 'Required Level: 80', 'Account Bound']
-  } },
+  'food-steak': { item: 91805 },
   'food-tofu': { item: 96793 },
   'food-coriander': { item: 12396 },
   'food-steak-asparagus': { item: 12432 },
@@ -85,7 +71,7 @@ window.TIP_DATA = {
   'relic-firework': { item: 100947 },
   'relic-claw': { item: 103574 },
   'relic-brawler': { item: 100527 },
-  'relic-director': { item: 0 },
+  'relic-director': { item: 109351 },
   'rune-fireworks': { item: 89999 },
 
   // ---- Notes ----
@@ -101,29 +87,8 @@ window.TIP_DATA = {
       { text: 'Main sources: equipment and Might' }
     ]
   } },
-  'strider-strength': { manual: {
-    title: 'Strider\u2019s Strength', meta: 'Trait',
-    icon: 'https://render.guildwars2.com/file/E0FC234BC4FF7C9AEB39DF2C9B9E57CA01D81C25/1012646.png',
-    desc: 'You and your pet gain power. Gain additional power while wielding a sword. Successfully evading an attack grants might.',
-    facts: [
-      { icon: 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png', text: '+120 Power' },
-      { icon: 'https://render.guildwars2.com/file/D6CAECEA0FD5FADE04DD6970384ADC5DE309C506/2229322.png', text: '+120 Power while wielding a sword' },
-      { icon: 'https://render.guildwars2.com/file/2FA9DF9D6BC17839BBEA14723F1C53D645DDB5E1/102852.png', text: 'Might (8s) when you successfully evade an attack' }
-    ]
-  } },
-  'sword-3': { manual: {
-    title: 'Serpent\u2019s Strike', recharge: 8,
-    icon: 'https://render.guildwars2.com/file/26B3CC91C193FDC30873937B2FB735E1B7C6A83A/103126.png',
-    desc: 'Leap to your target and cripple them. If your target is disabled, defiant, or movement impaired, immobilize them instead.',
-    facts: [
-      { icon: 'https://render.guildwars2.com/file/0AAB34BEB1C9F4A25EC612DDBEACF3E20B2810FA/156666.png', text: 'Range: 600' },
-      { icon: 'https://render.guildwars2.com/file/9F19DB1D3E1629390F2360F2D866651BBC0F6155/1938788.png', text: 'Evade: \u00bds while leaping' },
-      { icon: 'https://render.guildwars2.com/file/070325E519C178D502A8160523766070D30C0C19/102838.png', text: 'Crippled (3s): Movement speed decreased by 50%' },
-      { icon: 'https://render.guildwars2.com/file/397A613651BFCA2832B6469CE34735580A2C120E/102844.png', text: 'Immobile (3s): Unable to move' },
-      { icon: 'https://render.guildwars2.com/file/559B0AF9FB5E1243D2649FAAE660CCB338AACC19/102840.png', text: 'Poisoned (6s): Deals damage every second; -33% healing effectiveness' },
-      { icon: 'https://render.guildwars2.com/file/A513F3653D33FBA4220D2D307799F8A327A36A3B/156656.png', text: 'Combo Finisher: Leap' }
-    ]
-  } },
+  'strider-strength': { trait: 1700 },
+  'sword-3': { skill: 12482 },
   'relic-dragonhunter': { item: 100090 },
   'sigil-severance': { item: 84505 },
   'call-lightning': { skill: 12598 },

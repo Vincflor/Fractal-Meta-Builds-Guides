@@ -698,6 +698,35 @@
       }).catch(function () { /* ignore */ });
     });
   }
+  /* ---------- swap hand-built tooltips for real Armory embeds ---------- */
+  function toEmbeds() {
+    var nodes = document.querySelectorAll('.tt[data-tt]');
+    Array.prototype.forEach.call(nodes, function (el) {
+      if (el.querySelector('.tt')) { return; }
+      var d = DATA[el.getAttribute('data-tt')] || {};
+      var kind = d.item ? 'items' : (d.trait ? 'traits' : (d.skill || d.id ? 'skills' : ''));
+      var id = d.item || d.trait || d.skill || d.id;
+      if (!kind || !id) { return; }
+      var color = '';
+      var inner = el.querySelector('[class*="t-"]');
+      if (inner) {
+        var classes = (inner.className || '').split(/\s+/);
+        for (var i = 0; i < classes.length; i++) {
+          if (/^t-[a-z]/.test(classes[i])) { color = classes[i]; break; }
+        }
+      }
+      var big = el.classList.contains('trait-icon');
+      var span = document.createElement('span');
+      span.className = 'tt-armory' + (color ? ' ' + color : '') + (big ? ' trait-icon' : '');
+      span.setAttribute('data-armory-embed', kind);
+      span.setAttribute('data-armory-ids', String(id));
+      span.setAttribute('data-armory-size', big ? '56' : '20');
+      if (!big) { span.setAttribute('data-armory-inline-text', 'wiki'); }
+      el.parentNode.replaceChild(span, el);
+    });
+  }
+  toEmbeds();
+
   document.addEventListener('error', function (ev) {
     var t = ev.target;
     if (t && t.tagName === 'IMG') { fixIcon(t); }
