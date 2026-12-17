@@ -56,7 +56,8 @@ window.TIP_DATA = {
   'unleashed-overbearing-smash': { skill: 63197 },
 
   // ---- Gameplay ----
-  'bite': { petSkill: { pet: 'Tiger', skill: 'Bite' } },
+  // Feline-family F1 Bite; Bear-family Bite has a different skill ID.
+  'bite': { skill: 40625 },
   'twice-as-vicious': { trait: 2127 },
   'loud-whistle': { trait: 974 },
   'go-for-the-throat': { trait: 1066 },
