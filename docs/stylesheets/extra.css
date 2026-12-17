@@ -1062,11 +1062,9 @@ body::before {
 .rotation-warning-icon { flex: 0 0 auto; width: 1.65rem; height: 1.65rem; margin-top: 0.1rem; color: #d7d9dc; }
 .rotation-warning p { margin: 0; line-height: 1.5; }
 .rotation-opener h3 { margin: 0 0 0.6rem; font-size: 1.1rem; }
-.rotation-opener-set { margin: 0 0 0.1rem; font-size: 1.25rem; font-weight: 700; line-height: 1.25; color: #e9f5b5; }
-.rotation-opener-set .inline-icon { width: 1.35rem; height: 1.35rem; }
-.rotation-opener-note { margin: 0.35rem 0 0.65rem; padding: 0.55rem 0.7rem; font-size: 0.83rem; line-height: 1.45; color: var(--md-default-fg-color); background: rgba(233, 245, 181, 0.07); border-left: 3px solid #e9f5b5; }
-.rotation-opener-note strong { color: #e9f5b5; }
-.rotation-opener p { margin: 0.35rem 0 0.65rem; font-size: 0.92rem; line-height: 1.45; }
+.rotation-opener .rotation-opener-set { margin: 0 0 0.1rem; font-size: 1.45rem; font-weight: 700; line-height: 1.25; color: #e9f5b5; }
+.rotation-opener .rotation-warning { margin: 0.35rem 0 0.65rem; }
+.rotation-opener .rotation-warning p { margin: 0; }
 .rotation-opener ol { margin: 0.35rem 0 0; padding-left: 2.1rem; }
 .rotation-opener li { margin: 0.3rem 0; font-size: 0.92rem; line-height: 1.45; }
 .rotation-opener .inline-icon { width: 1.3rem; height: 1.3rem; vertical-align: -0.3rem; }

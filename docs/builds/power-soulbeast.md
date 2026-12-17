@@ -129,9 +129,12 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 
 <div class="rotation-layout">
 <div class="rotation-opener">
-<p class="rotation-opener-set"><span class="tt" data-tt="relic-dragonhunter"><img class="inline-icon" src="../../icons/gear/relic-dragonhunter.png" alt=""><span class="t-item">Relic of the Dragonhunter Set</span></span></p>
+<p class="rotation-opener-set">Relic of the Dragonhunter Set</p>
 <h3>Opener</h3>
-<div class="rotation-opener-note"><strong>Note:</strong> <span class="tt" data-tt="bite"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> (F1) and <span class="tt" data-tt="maul"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Maul</span></span> (F2) should be used off-cooldown, but preferably while on Axe/Axe for extra DPS.</div>
+<div class="rotation-warning">
+<svg class="rotation-warning-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22L12 2zm0 6.2c.6 0 1 .4 1 1v5.1a1 1 0 0 1-2 0V9.2c0-.6.4-1 1-1zm0 10.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" fill="currentColor"/></svg>
+<p><strong>Note:</strong> <span class="tt" data-tt="bite"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> (F1) and <span class="tt" data-tt="maul"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Maul</span></span> (F2) should be used off-cooldown, but preferably while on Axe/Axe for extra DPS.</p>
+</div>
 <ol>
 <li><span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span></li>
 <li><span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span></li>
