@@ -74,10 +74,15 @@ def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact',
         if sub.get('icon'):
             sid = _SUB_IDS.get(stt)
             if sid:
-                out.append(_armory_slot(sid, 'gear-sub-icon-slot', 'sub'))
+                out.append(
+                    '<span class="gear-sub-armory">%s</span>' %
+                    _armory_embed(sid, _ARMORY_SIZES['sub'])
+                )
             else:
                 out.append(_img(sub['icon'], prefix))
-        out.append('%s' % _esc(sub.get('text')))
+                out.append('%s' % _esc(sub.get('text')))
+        else:
+            out.append('%s' % _esc(sub.get('text')))
         if sub_note and stt == sub_note_tt:
             out.append(sub_note)
         out.append('</div>')
@@ -196,8 +201,7 @@ _SUB_IDS = {
 _ARMORY_SIZES = {'gear': 51, 'trinket': 51, 'cons': 44, 'sub': 15, 'buff': 25}
 
 
-def _armory_embed(item_id, size, stat=None, upgrades=None, infusions=None,
-                  inline_text=None):
+def _armory_embed(item_id, size, stat=None, upgrades=None, infusions=None):
     attrs = ['data-armory-embed="items"', 'data-armory-ids="%d"' % int(item_id),
              'data-armory-size="%d"' % int(size)]
     if stat:
@@ -208,8 +212,6 @@ def _armory_embed(item_id, size, stat=None, upgrades=None, infusions=None,
     if infusions:
         attrs.append('data-armory-%d-infusions="%s"' %
                      (int(item_id), ','.join(str(int(x)) for x in infusions)))
-    if inline_text:
-        attrs.append('data-armory-inline-text="%s"' % _esc(inline_text))
     return '<span %s></span>' % ' '.join(attrs)
 
 
@@ -553,7 +555,7 @@ def _load(config, name):
 
 def _note_card_html(note):
     title, body = _note_body(note)
-    return ('<div class="bld-note bld-weapon-note">'
+    return ('<div class="bld-weapon-note">'
             '<div class="note-title">%s</div>'
             '<div class="note-body">%s</div></div>' % (title, body))
 
