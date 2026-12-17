@@ -56,6 +56,7 @@ window.TIP_DATA = {
   'unleashed-overbearing-smash': { skill: 63197 },
 
   // ---- Gameplay ----
+  'bite': { petSkill: { pet: 'Tiger', skill: 'Bite' } },
   'twice-as-vicious': { trait: 2127 },
   'loud-whistle': { trait: 974 },
   'go-for-the-throat': { trait: 1066 },

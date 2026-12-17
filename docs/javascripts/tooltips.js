@@ -8,7 +8,7 @@
   var UNLEASHED_IDS = {
     Hammer: { 1: 63438, 2: 63335, 3: 63197, 4: 63131, 5: 63208 }
   };
-  var cache = {}, nameCache = {}, idxPromise = null;
+  var cache = {}, nameCache = {}, petSkillCache = {}, idxPromise = null;
 
   /* ---------- helpers ---------- */
   function esc(s) {
@@ -227,9 +227,30 @@
     };
   }
   function hasData(def) {
-    return !!(def && (def.item || def.skill || def.trait || def.id));
+    return !!(def && (def.item || def.skill || def.trait || def.id || def.petSkill));
+  }
+  function loadPetSkill(petName, skillName) {
+    var key = norm(petName) + ':' + norm(skillName);
+    if (!petSkillCache[key]) {
+      petSkillCache[key] = getJSON('pets?ids=all').then(function (pets) {
+        var pet = pets.filter(function (p) { return norm(p.name) === norm(petName); })[0];
+        if (!pet) { throw new Error('Could not find Ranger pet: ' + petName); }
+        var ids = (pet.skills || []).map(function (s) {
+          return typeof s === 'object' ? s.id : s;
+        }).filter(Boolean);
+        return allOf('skills', ids).then(function (skills) {
+          for (var i = 0; i < skills.length; i++) {
+            if (norm(skills[i].name) === norm(skillName)) { return fromSkill(skills[i], 'skills'); }
+          }
+          throw new Error('Could not find ' + skillName + ' for Ranger pet ' + petName);
+        });
+      });
+      petSkillCache[key].catch(function () { delete petSkillCache[key]; });
+    }
+    return petSkillCache[key];
   }
   function load(def) {
+    if (def.petSkill) { return loadPetSkill(def.petSkill.pet, def.petSkill.skill); }
     if (def.item) { return fetchOne('items', def.item).then(fromItem); }
     if (def.skill) {
       return fetchOne('skills', def.skill).then(function (o) { return fromSkill(o, 'skills'); });
