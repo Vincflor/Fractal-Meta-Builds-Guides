@@ -126,6 +126,8 @@
       if (art && art.indexOf('://') < 0) { art = new URL(art, location.href).href; }
       var style = art ? ' style="--art: url(' + esc(art) + ')"' : '';
       h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
+      h += '<div class="bld-hex" role="img" aria-label="' + esc(spec.name) + '">' +
+        img(spec.icon, { title: spec.name }) + '</div>';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
         h += '<div class="bld-tier">';
