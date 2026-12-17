@@ -973,6 +973,34 @@ body::before {
 .bld-def-table .plus { margin: 0 0.25rem; color: var(--md-default-fg-color--light); }
 
 /* ---- Gameplay: defiance table + compact relic side panel ---- */
+.rotation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+  margin-top: 0.9rem;
+}
+@media (max-width: 900px) { .rotation-layout { grid-template-columns: 1fr; } }
+.rotation-opener h3 { margin: 0 0 0.65rem; }
+.rotation-opener p { margin: 0.35rem 0 0.65rem; }
+.rotation-opener ol { margin: 0.3rem 0 0; padding-left: 2rem; }
+.rotation-opener li { margin: 0.25rem 0; }
+.rotation-panel {
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 3px;
+}
+.rotation-panel-title {
+  padding: 0.65rem 0.85rem 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.rotation-panel-body { padding: 0.35rem 0.85rem 0.7rem; font-size: 0.88rem; line-height: 1.5; }
+.rotation-panel-body ol { margin: 0.35rem 0; padding-left: 1.5rem; }
+.rotation-panel-body li { margin: 0.3rem 0; }
+.rotation-panel-body p { margin: 0.45rem 0; }
+.rotation-panel-body .rotation-tip { color: var(--md-default-fg-color--light); }
 .gp-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 16.5rem);

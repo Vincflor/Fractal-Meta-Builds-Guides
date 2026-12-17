@@ -22,6 +22,52 @@ Power Damage Build
 
 </div>
 
+## Rotation { .section-divider }
+
+<div class="rotation-layout">
+<div class="rotation-opener">
+<h3>Opener</h3>
+<p>Make sure you are in <span class="tt" data-tt="beastmode"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Beastmode</span></span> with <span class="tt" data-tt="sand-lion"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Sand Lion</span></span>.</p>
+<ol>
+<li><span class="tt" data-tt="strength-of-the-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">“Strength of the Pack!”</span></span></li>
+<li><span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span></li>
+<li><span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span></li>
+<li><span class="tt" data-tt="sic-em"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">“Sic ’Em!”</span></span> during <span class="tt" data-tt="worldly-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Worldly Impact</span></span></li>
+<li><span class="tt" data-tt="bite"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span></li>
+<li><span class="tt" data-tt="unleashed-savage-shock-wave"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Savage Shock Wave</span></span></li>
+<li><span class="tt" data-tt="maul"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Maul</span></span></li>
+<li><span class="tt" data-tt="unleashed-wild-swing"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Wild Swing</span></span></li>
+<li>Weapon Swap</li>
+<li><span class="tt" data-tt="path-of-scars"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Path of Scars</span></span> → <span class="tt" data-tt="winters-bite"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Winter’s Bite</span></span> → <span class="tt" data-tt="splitblade"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Splitblade</span></span></li>
+<li><span class="tt" data-tt="whirling-defense"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Whirling Defense</span></span></li>
+<li><span class="tt" data-tt="ricochet"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Ricochet</span></span></li>
+<li><span class="tt" data-tt="bite"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span></li>
+<li><span class="tt" data-tt="splitblade"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Splitblade</span></span></li>
+</ol>
+</div>
+<div class="rotation-panel">
+<div class="rotation-panel-title">Pre-casting</div>
+<div class="rotation-panel-body">
+<strong>Step-by-step Guide</strong>
+<ol>
+<li>Start Unmerged with the template and trait.</li>
+<li>Use the three-skill sequence.</li>
+<li>Use the skill pair, swap to the trait, then use the next skill.</li>
+<li>Use the skill pair and E5, then the final skill.</li>
+</ol>
+<p>Walk/Port to the boss while doing this.</p>
+<ol start="5">
+<li>Swap to the template, use the skill, then use skill 5.</li>
+<li>Swap to the template, then use skill 3.</li>
+</ol>
+<p class="rotation-tip"><em>Tip: You can move your cursor on top of your health pool UI to snap your skillshots on top of you.</em></p>
+<ol start="7">
+<li>Swap to the appropriate template.</li>
+</ol>
+</div>
+</div>
+</div>
+
 ## Overview { .section-divider }
 
 The <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> is a DPS build offering:
