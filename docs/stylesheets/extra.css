@@ -845,6 +845,10 @@ body::before {
 .bld-icons { display: flex; align-items: center; gap: 0.5rem; }
 .bld-icons img { width: 2.545rem; height: 2.545rem; margin: 0; background: #000; border: 2px solid #000; object-fit: cover; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .bld-icons img:hover { filter: brightness(1.15); }
+.bld-auto [data-bt]:focus-visible, .tt[tabindex="0"]:focus-visible, .skill-strip img:focus-visible {
+  outline: 2px solid #e9f5b5;
+  outline-offset: 2px;
+}
 .bld-pets .bld-icons img { width: 4rem; height: 4rem; border: 0; box-shadow: none; }
 .bld-ph { width: 2.545rem; height: 2.545rem; border: 2px solid #000; background: rgba(255, 255, 255, 0.06); }
 .bld-label { font-size: 1.4rem; font-weight: 300; color: #fff; }
@@ -981,13 +985,27 @@ body::before {
   margin-top: 0.9rem;
 }
 @media (max-width: 900px) { .rotation-layout { grid-template-columns: 1fr; } }
-.rotation-opener h3 { margin: 0 0 0.65rem; }
-.rotation-opener p { margin: 0.35rem 0 0.65rem; }
-.rotation-opener ol { margin: 0.3rem 0 0; padding-left: 2rem; }
-.rotation-opener li { margin: 0.25rem 0; }
+.rotation-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0.8rem 0 1.15rem;
+  padding: 0.85rem 1rem;
+  color: var(--md-default-fg-color);
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+.rotation-warning-icon { flex: 0 0 auto; width: 1.65rem; height: 1.65rem; margin-top: 0.1rem; color: #d7d9dc; }
+.rotation-warning p { margin: 0; line-height: 1.5; }
+.rotation-opener h3 { margin: 0 0 0.75rem; font-size: 1.3rem; }
+.rotation-opener p { margin: 0.4rem 0 0.8rem; font-size: 1.05rem; line-height: 1.55; }
+.rotation-opener ol { margin: 0.4rem 0 0; padding-left: 2.2rem; }
+.rotation-opener li { margin: 0.4rem 0; font-size: 1.05rem; line-height: 1.55; }
+.rotation-opener .inline-icon { width: 1.55rem; height: 1.55rem; vertical-align: -0.37rem; }
 .rotation-panel {
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(0, 0, 0, 0.42);
   border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 3px;
 }

@@ -122,6 +122,11 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 
 ## Rotation { .section-divider }
 
+<div class="rotation-warning">
+<svg class="rotation-warning-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22L12 2zm0 6.2c.6 0 1 .4 1 1v5.1a1 1 0 0 1-2 0V9.2c0-.6.4-1 1-1zm0 10.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" fill="currentColor"/></svg>
+<p>Golem rotations from Raids are generally suboptimal in Fractals due to being optimized for sustained DPS. In Fractals players need to adapt their rotation to the amount of time a group needs to finish a phase or specific burst windows like <span class="tt" data-tt="exposed"><img class="inline-icon" src="../../icons/gameplay/exposed.png" alt=""><span class="t-effect">Exposed</span></span>.</p>
+</div>
+
 <div class="rotation-layout">
 <div class="rotation-opener">
 <h3>Opener</h3>
