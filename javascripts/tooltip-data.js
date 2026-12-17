@@ -56,6 +56,8 @@ window.TIP_DATA = {
   'unleashed-overbearing-smash': { skill: 63197 },
 
   // ---- Gameplay ----
+  // Feline-family F1 Bite; Bear-family Bite has a different skill ID.
+  'bite': { skill: 40625 },
   'twice-as-vicious': { trait: 2127 },
   'loud-whistle': { trait: 974 },
   'go-for-the-throat': { trait: 1066 },
@@ -67,6 +69,6 @@ window.TIP_DATA = {
   'thump': { skill: 69212 },
   'unleashed-thump': { skill: 63208 },
   'barrage': { skill: 12469 },
-  'unleashed-wild-swing': { skill: 63438 },
-  'unleashed-savage-shock-wave': { skill: 63335 },
+  'unleashed-wild-swing': { skill: 63335 },
+  'unleashed-savage-shock-wave': { skill: 63131 },
 };

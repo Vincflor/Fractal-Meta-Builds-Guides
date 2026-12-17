@@ -6,7 +6,7 @@
   var WIKI = 'https://wiki.guildwars2.com/api.php';
   /* Unleashed variants that are separate skills and not listed in the weapon's skill list. */
   var UNLEASHED_IDS = {
-    Hammer: { 1: 63438, 2: 63335, 3: 63197, 4: 63131, 5: 63208 }
+    Hammer: { 1: 63131, 2: 63438, 3: 63197, 4: 63335, 5: 63208 }
   };
   var cache = {}, nameCache = {}, idxPromise = null;
 
@@ -593,11 +593,13 @@
     var big = el.classList.contains('trait-icon');
     var span = document.createElement('span');
     span.className = 'tt-armory' + (color ? ' ' + color : '') +
+      (el.classList.contains('gear-sub-name') ? ' gear-sub-name' : '') +
       (big ? ' trait-icon' : '') +
       (el.classList.contains('mistlock-icon') ? ' mistlock-icon' : '');
     span.setAttribute('data-armory-embed', ref.kind);
     span.setAttribute('data-armory-ids', String(ref.id));
-    span.setAttribute('data-armory-size', big ? '56' : '20');
+    span.setAttribute('data-armory-size',
+      el.getAttribute('data-armory-size') || (big ? '56' : '20'));
     span.setAttribute('tabindex', '0');
     span.setAttribute('aria-label', nameOf(el));
     if (!big) { span.setAttribute('data-armory-inline-text', 'wiki'); }
