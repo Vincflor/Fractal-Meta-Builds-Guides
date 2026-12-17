@@ -126,7 +126,7 @@
     var key = 'b' + (++counter);
     REG[key] = entry;
     return '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="' + esc(url) + '" alt="' +
-      esc(entry.title) + '" data-bt="' + key + '">';
+      esc(entry.title) + '" data-bt="' + key + '" tabindex="0">';
   }
 
   /* ---------- build code ---------- */
@@ -227,9 +227,9 @@
       h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
       if (art) {
         var bk = 'b' + (++counter);
-        REG[bk] = { title: spec.name };
+        REG[bk] = norm(spec);
         var pos = SPEC_ART_POS[spec.id];
-        h += '<div class="bld-hex has-art" data-bt="' + bk + '"' +
+        h += '<div class="bld-hex has-art" data-bt="' + bk + '" tabindex="0" role="img" aria-label="' + esc(spec.name) + '"' +
           (pos ? ' style="--art-pos: ' + pos + '"' : '') + '></div>';
       } else {
         h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
@@ -316,7 +316,9 @@
   function show(el, ev) {
     ensureTip();
     current = el;
-    lastX = ev.clientX; lastY = ev.clientY;
+    var rect = el.getBoundingClientRect();
+    lastX = ev.clientX == null ? rect.left + rect.width / 2 : ev.clientX;
+    lastY = ev.clientY == null ? rect.top + rect.height / 2 : ev.clientY;
     tip.innerHTML = tipHtml(REG[el.getAttribute('data-bt')]);
     tip.style.display = 'block';
     measure();
@@ -325,6 +327,14 @@
   document.addEventListener('mouseover', function (ev) {
     var el = find(ev.target);
     if (el && el !== current) { show(el, ev); }
+  });
+  document.addEventListener('focusin', function (ev) {
+    var el = find(ev.target);
+    if (el && el !== current) { show(el, {}); }
+  });
+  document.addEventListener('focusout', function (ev) {
+    var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
+    if (next !== current) { hide(); }
   });
   document.addEventListener('mousemove', function (ev) {
     if (current) { lastX = ev.clientX; lastY = ev.clientY; queuePlace(); }

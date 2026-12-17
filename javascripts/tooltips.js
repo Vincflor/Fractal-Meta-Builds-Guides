@@ -608,7 +608,9 @@
   }
   function show(el, ev) {
     current = el;
-    lastX = ev.clientX; lastY = ev.clientY;
+    var rect = el.getBoundingClientRect();
+    lastX = ev.clientX == null ? rect.left + rect.width / 2 : ev.clientX;
+    lastY = ev.clientY == null ? rect.top + rect.height / 2 : ev.clientY;
     tip.innerHTML = '<div class="gw2-tip-desc">Loading\u2026</div>';
     tip.style.display = 'block';
     measure();
@@ -646,7 +648,7 @@
   function stripImg(icon, alt, id, cls) {
     return '<img src="' + esc(icon) + '" alt="' + esc(alt) + '" data-tt="strip"' +
       (id ? ' data-tt-id="skills:' + id + '"' : '') +
-      (cls ? ' class="' + cls + '"' : '') + '>';
+      (cls ? ' class="' + cls + '"' : '') + ' tabindex="0">';
   }
   function fillStrips() {
     var strips = document.querySelectorAll('.skill-strip[data-weapon], .skill-strip[data-skills]');
@@ -726,6 +728,9 @@
     });
   }
   toEmbeds();
+  Array.prototype.forEach.call(document.querySelectorAll('.tt[data-tt]'), function (el) {
+    if (!el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '0'); }
+  });
 
   document.addEventListener('error', function (ev) {
     var t = ev.target;
@@ -738,6 +743,14 @@
   document.addEventListener('mouseover', function (ev) {
     var el = find(ev.target);
     if (el && el !== current) { show(el, ev); }
+  });
+  document.addEventListener('focusin', function (ev) {
+    var el = find(ev.target);
+    if (el && el !== current) { show(el, {}); }
+  });
+  document.addEventListener('focusout', function (ev) {
+    var next = ev.relatedTarget ? find(ev.relatedTarget) : null;
+    if (next !== current) { hide(); }
   });
   document.addEventListener('mousemove', function (ev) {
     if (current) { lastX = ev.clientX; lastY = ev.clientY; queuePlace(); }
