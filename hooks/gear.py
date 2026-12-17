@@ -73,7 +73,17 @@ def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact',
         out.append('<div class="%s">' % _sub_classes(stt))
         if sub.get('icon'):
             sid = _SUB_IDS.get(stt)
-            if sid:
+            if sid and (stt.startswith('rune-') or stt.startswith('sigil-')):
+                name = _esc(sub.get('text'))
+                out.append(
+                    '<span class="tt gear-sub-name" data-tt="%s" '
+                    'data-tt-id="items:%d" data-armory-size="32">'
+                    '<img class="gear-sub-icon" src="%s%s" alt="">'
+                    '<span class="t-item">%s</span></span>' %
+                    (html.escape(stt, quote=True), sid, prefix,
+                     sub['icon'].lstrip('/'), name)
+                )
+            elif sid:
                 out.append(
                     '<span class="gear-sub-armory">%s</span>' %
                     _armory_embed(sid, _ARMORY_SIZES['sub'])

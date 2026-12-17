@@ -69,6 +69,6 @@ window.TIP_DATA = {
   'thump': { skill: 69212 },
   'unleashed-thump': { skill: 63208 },
   'barrage': { skill: 12469 },
-  'unleashed-wild-swing': { skill: 63438 },
-  'unleashed-savage-shock-wave': { skill: 63335 },
+  'unleashed-wild-swing': { skill: 63335 },
+  'unleashed-savage-shock-wave': { skill: 63131 },
 };
