@@ -3,14 +3,12 @@
   var API = 'https://api.guildwars2.com/v2/';
   var PROF = { 1: 'Guardian', 2: 'Warrior', 3: 'Engineer', 4: 'Ranger', 5: 'Thief',
                6: 'Elementalist', 7: 'Mesmer', 8: 'Necromancer', 9: 'Revenant' };
-  /* Full-width specialization art used for each build banner. */
+  /* Specialization artwork is used only as the banner background. */
   var SPEC_ART = {
     32: '../../assets/spec/beastmastery.png?v=2',
     30: '../../assets/spec/skirmishing.png?v=2',
     55: '../../assets/spec/soulbeast.png?v=2'
   };
-  /* Per-spec fine-tune: focus the specialization portrait inside its hex badge. */
-  var SPEC_ART_POS = { 55: '7% 85%' };
   function getJSON(path) {
     return fetch(API + path).then(function (r) {
       if (!r.ok) { throw new Error(path + ' ' + r.status); }
@@ -134,13 +132,8 @@
       if (art && art.indexOf('://') < 0) { art = new URL(art, location.href).href; }
       var style = art ? ' style="--art: url(' + esc(art) + ')"' : '';
       h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
-      if (art) {
-        var pos = SPEC_ART_POS[spec.id];
-        h += '<div class="bld-hex has-art" role="img" aria-label="' + esc(spec.name) + '"' +
-          (pos ? ' style="--art-pos: ' + pos + '"' : '') + '></div>';
-      } else {
-        h += '<div class="bld-hex">' + img(spec.icon, { title: spec.name }) + '</div>';
-      }
+      h += '<div class="bld-hex" role="img" aria-label="' + esc(spec.name) + '">' +
+        img(spec.icon, { title: spec.name }) + '</div>';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
         h += '<div class="bld-tier">';
