@@ -173,11 +173,11 @@ _GEAR_IDS = {
     'b-gloves': 48086, 'b-leggings': 48088, 'b-boots': 48084,
     'd-helm': 48087, 'd-shoulders': 48089, 'd-coat': 48085,
     'd-gloves': 48086, 'd-leggings': 48088, 'd-boots': 48084,
-    # backpiece + trinkets
-    'b-backpiece': 37009, 'b-accessory-1': 39233, 'b-accessory-2': 39232,
-    'b-amulet': 39273, 'b-ring-1': 37075, 'b-ring-2': 37086,
-    'd-backpiece': 37009, 'd-accessory-1': 39233, 'd-accessory-2': 39232,
-    'd-amulet': 39273, 'd-ring-1': 37075, 'd-ring-2': 37086,
+    # backpiece + trinkets (Ad Infinitum + stat-selectable Mist trinkets)
+    'b-backpiece': 74155, 'b-accessory-1': 80002, 'b-accessory-2': 80002,
+    'b-amulet': 79980, 'b-ring-1': 79982, 'b-ring-2': 79982,
+    'd-backpiece': 74155, 'd-accessory-1': 80002, 'd-accessory-2': 80002,
+    'd-amulet': 79980, 'd-ring-1': 79982, 'd-ring-2': 79982,
     # weapons
     'hammer': 46763, 'axe-main': 46759, 'axe-off': 46759,
     'sword': 46774, 'warhorn': 46777, 'longbow': 46765, 'staff': 46773,
@@ -267,12 +267,23 @@ def _is_slot_icon(item):
 
 
 
+def _trinket_armory_stat(item, tab_stat):
+    """Mist trinkets use the 1566 stat entry for Diviner's (Ad Infinitum uses 1538)."""
+    if not tab_stat:
+        return 584 if (item.get('name') or '').startswith("Berserker") else None
+    if (item.get('slot') or '').lower() == 'backpiece':
+        return tab_stat
+    if tab_stat == 1538:
+        return 1566
+    return tab_stat
+
+
 def _trinket_tile_html(item, prefix, tab_stat=None):
     """Pic-2 style tile: name, icon, then the infusion line underneath."""
     name = (item.get('name') or '').strip()
     slot = item.get('slot') or ''
     item_id, upgrades, infusions = _item_armory(item)
-    stat = _item_stat(item, tab_stat)
+    stat = _trinket_armory_stat(item, tab_stat)
     infs = [s for s in item.get('subs') or []
             if (s.get('tt') or '') == 'infusion-mighty']
     inf = '<div class="gear-trinket-inf-empty" aria-hidden="true"></div>'
