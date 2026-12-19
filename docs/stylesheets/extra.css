@@ -1225,6 +1225,7 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .rotation-relic-bar { display: none; }
 #rotation-relic-dh:checked ~ .rotation-relic-bars .rotation-relic-dh-skills,
 #rotation-relic-firework:checked ~ .rotation-relic-bars .rotation-relic-firework-skills { display: block; }
+.rotation-opener:has(#rotation-relic-firework:checked) .rotation-dh-only { display: none; }
 .rotation-relic-bar .bld-bar { max-width: 100%; margin: 0; }
 .rotation-burst-note { margin: 0.35rem 0 0.65rem !important; padding: 0.55rem 0.65rem !important; }
 .rotation-burst-note p { margin: 0; }
@@ -1273,7 +1274,6 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 #rotation-static:checked ~ .rotation-preset-content .rotation-preset-static { display: block; }
 .rotation-panel-body .rotation-warning { margin: 0.45rem 0 0.65rem; padding: 0.55rem 0.65rem; }
 .rotation-panel-body .rotation-warning p { margin: 0; }
-.mistlock-name { display: inline-block; transform: rotate(-15deg); }
 .rotation-video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.6rem 0; overflow: hidden; background: #000; }
 .rotation-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .mistlock-icon .gw2a-items-embed > span > div,

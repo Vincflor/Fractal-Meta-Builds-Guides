@@ -129,14 +129,25 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 
 <div class="rotation-layout">
 <div class="rotation-opener">
-<h3>Burst</h3>
-<div class="rotation-warning rotation-note">
-<svg class="rotation-warning-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22L12 2zm0 6.2c.6 0 1 .4 1 1v5.1a1 1 0 0 1-2 0V9.2c0-.6.4-1 1-1zm0 10.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" fill="currentColor"/></svg>
-<p><strong>Note:</strong> <span class="tt" data-tt="bite" data-tt-id="skills:40625"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> F1 and <span class="tt" data-tt="maul"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Maul</span></span> F2 should be used off-cooldown, but preferably while on Axe/Axe for extra DPS.</p>
+<div class="rotation-relic-select">
+<input class="rotation-relic-input" type="radio" id="rotation-relic-dh" name="rotation-relic" checked>
+<input class="rotation-relic-input" type="radio" id="rotation-relic-firework" name="rotation-relic">
+<div class="rotation-relic-tabs" role="group" aria-label="Burst relic loadout">
+<label for="rotation-relic-dh">Relic of the Dragonhunter</label>
+<label for="rotation-relic-firework">Relic of Firework</label>
 </div>
+<div class="rotation-relic-bars">
+<div class="rotation-relic-bar rotation-relic-dh-skills"></div>
+<div class="rotation-relic-bar rotation-relic-firework-skills"></div>
+</div>
+</div>
+<div class="rotation-warning rotation-note rotation-burst-note">
+<p><strong>Note:</strong> <span class="tt" data-tt="bite" data-tt-id="skills:40625"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> F1 and <span class="tt" data-tt="maul"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Maul</span></span> F2 should be used off-cooldown, preferably while on Axe/Axe for extra DPS. Use <span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span> off-cooldown, but make sure it is available when preparing to do Burst Loop.</p>
+</div>
+<h3>Burst</h3>
 <ol>
 <li><span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span></li>
-<li><span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span></li>
+<li class="rotation-dh-only"><span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span></li>
 <li><span class="tt" data-tt="worldly-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Worldly Impact</span></span> F3 + <span class="tt" data-tt="sic-em"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">“Sic ’Em!”</span></span></li>
 <li><span class="tt" data-tt="bite" data-tt-id="skills:40625"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> F1</li>
 <li><span class="tt" data-tt="unleashed-savage-shock-wave"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Savage Shock Wave</span></span> 4</li>
@@ -167,22 +178,6 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 <li><span class="tt" data-tt="unleashed-wild-swing" data-tt-id="skills:63335"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Wild Swing</span></span> 2 → <span class="tt" data-tt="overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Overbearing Smash</span></span> 3</li>
 <li>Auto Attack Chain x2</li>
 </ol>
-<div class="rotation-relic-select">
-<input class="rotation-relic-input" type="radio" id="rotation-relic-dh" name="rotation-relic" checked>
-<input class="rotation-relic-input" type="radio" id="rotation-relic-firework" name="rotation-relic">
-<div class="rotation-relic-tabs" role="group" aria-label="Burst relic loadout">
-<label for="rotation-relic-dh">Relic of the Dragonhunter</label>
-<label for="rotation-relic-firework">Relic of Firework</label>
-</div>
-<div class="rotation-relic-bars">
-<div class="rotation-relic-bar rotation-relic-dh-skills"></div>
-<div class="rotation-relic-bar rotation-relic-firework-skills"></div>
-</div>
-</div>
-<div class="rotation-warning rotation-note rotation-burst-note">
-<svg class="rotation-warning-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22L12 2zm0 6.2c.6 0 1 .4 1 1v5.1a1 1 0 0 1-2 0V9.2c0-.6.4-1 1-1zm0 10.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" fill="currentColor"/></svg>
-<p><strong>Note:</strong> Use <span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span> off-cooldown, but make sure it is available when preparing to do Burst Loop.</p>
-</div>
 <ol class="rotation-burst-final" start="6">
 <li>Burst Loop</li>
 </ol>
@@ -227,7 +222,7 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 </div>
 <ol>
 <li>Start <strong>Unmerged</strong> with <span class="tt" data-tt="relic-claw"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Claw</span></span> template + <span class="tt" data-tt="leader-of-the-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Leader of the Pack</span></span> trait.</li>
-<li><span class="tt" data-tt="one-wolf-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">One Wolf Pack</span></span> → <span class="mistlock-name">Mistlock Singularity</span> → <span class="tt" data-tt="one-wolf-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">One Wolf Pack</span></span></li>
+<li><span class="tt" data-tt="one-wolf-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">One Wolf Pack</span></span> → Mistlock Singularity → <span class="tt" data-tt="one-wolf-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">One Wolf Pack</span></span></li>
 <li><span class="tt" data-tt="endless-choya-piñata-tonic"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Endless Choya Piñata Tonic</span></span> / <span class="tt" data-tt="unbreakable-choir-bell"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Unbreakable Choir Bell</span></span> → <strong>Swap</strong> to <span class="tt" data-tt="oppressive-superiority"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Oppressive Superiority</span></span> trait → <span class="tt" data-tt="return"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Return</span></span></li>
 <li><span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Scepter of Thorn</span></span> → <span class="tt" data-tt="mad-king-cackle"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Mad King Cackle</span></span> 2 → <span class="tt" data-tt="leave-transform"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Leave Transformation</span></span> + <span class="tt" data-tt="beastmode"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Beastmode</span></span> F5</li>
 </ol>
