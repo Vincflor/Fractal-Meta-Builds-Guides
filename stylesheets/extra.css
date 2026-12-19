@@ -1179,9 +1179,25 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .rotation-loop { padding: 0; background: transparent; border: 0; }
 .rotation-loop + .rotation-loop { margin-top: 1rem; }
 .rotation-loop h3 { margin: 0 0 0.45rem; font-size: 1rem; }
-.rotation-loop ol { margin: 0; padding-left: 1.5rem; list-style: decimal; counter-reset: none; }
-.rotation-loop li { margin: 0.28rem 0; padding-left: 0; font-size: 0.88rem; line-height: 1.45; }
-.rotation-loop li::before { display: none; }
+.rotation-loop .rotation-relic-title { margin: 0 0 0.1rem; font-size: 1.3rem; line-height: 1.25; }
+.rotation-loop ol { margin: 0; padding-left: 0; list-style: none; counter-reset: rotation-step; }
+.rotation-loop li { position: relative; margin: 0.3rem 0; padding-left: 1.9rem; font-size: 0.92rem; line-height: 1.45; counter-increment: rotation-step; }
+.rotation-loop li::before {
+  content: counter(rotation-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  color: var(--md-default-fg-color);
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  font-size: 0.78rem;
+  line-height: 1;
+}
 .rotation-loop .rotation-warning { margin: 0.35rem 0 0.65rem; padding: 0.55rem 0.65rem; }
 .rotation-loop .rotation-warning p { margin: 0; }
 .rotation-panel {
@@ -1230,7 +1246,8 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .rotation-panel-body .rotation-warning { margin: 0.45rem 0 0.65rem; padding: 0.55rem 0.65rem; }
 .rotation-panel-body .rotation-warning p { margin: 0; }
 .rotation-opener .bld-slot-rotation-skills .bld-bar,
-.rotation-opener .bld-slot-firework-skills .bld-bar {
+.rotation-opener .bld-slot-firework-skills .bld-bar,
+.rotation-firework-set .bld-slot-firework-skills .bld-bar {
   display: inline-flex;
   justify-content: flex-start;
   width: fit-content;
@@ -1240,7 +1257,8 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
   padding: 0.35rem 0.45rem;
 }
 .rotation-opener .bld-slot-rotation-skills .bld-icons,
-.rotation-opener .bld-slot-firework-skills .bld-icons { gap: 0.3rem; }
+.rotation-opener .bld-slot-firework-skills .bld-icons,
+.rotation-firework-set .bld-slot-firework-skills .bld-icons { gap: 0.3rem; }
 .rotation-video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.6rem 0; overflow: hidden; background: #000; }
 .rotation-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .mistlock-icon .gw2a-items-embed > span > div,
