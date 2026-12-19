@@ -157,7 +157,9 @@
     var bar = root.querySelector('.bld-bar:not(.bld-pets)');
     var pets = root.querySelector('.bld-pets');
     var sSlot = document.querySelector('.bld-slot-skills');
+    var rotationSlot = document.querySelector('.bld-slot-rotation-skills');
     var pSlot = document.querySelector('.bld-slot-pets');
+    if (bar && rotationSlot) { rotationSlot.appendChild(bar.cloneNode(true)); }
     if (bar && sSlot) { sSlot.appendChild(bar); }
     if (pets && pSlot) { pSlot.appendChild(pets); }
   }
