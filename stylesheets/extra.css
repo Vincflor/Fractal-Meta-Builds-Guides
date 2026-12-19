@@ -1173,6 +1173,14 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
   line-height: 1;
 }
 .rotation-opener .inline-icon { width: 1.3rem; height: 1.3rem; vertical-align: -0.3rem; }
+.rotation-loops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }
+.rotation-loop { padding: 0.65rem 0.75rem 0.7rem; background: rgba(0, 0, 0, 0.42); border: 1px solid var(--md-default-fg-color--lightest); border-radius: 3px; }
+.rotation-loop h3 { margin: 0 0 0.45rem; font-size: 1rem; }
+.rotation-loop ol { margin: 0; padding-left: 1.5rem; list-style: decimal; counter-reset: none; }
+.rotation-loop li { margin: 0.28rem 0; padding-left: 0; font-size: 0.88rem; line-height: 1.45; }
+.rotation-loop li::before { display: none; }
+.rotation-loop .rotation-warning { margin: 0.35rem 0 0.55rem; padding: 0.5rem 0.65rem; }
+@media (max-width: 900px) { .rotation-loops { grid-template-columns: 1fr; } }
 .rotation-panel {
   overflow: hidden;
   background: rgba(0, 0, 0, 0.42);
