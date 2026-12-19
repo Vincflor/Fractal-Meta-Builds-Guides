@@ -136,9 +136,7 @@
           '<span class="bld-art-tt" data-armory-embed="specializations" ' +
           'data-armory-ids="' + esc(spec.id) + '"></span></div>';
       }
-      h += '<div class="bld-hex" role="img" tabindex="0" title="Specialization: ' + esc(spec.name) +
-        '" aria-label="' + esc(spec.name + ' specialization') + '">' +
-        img(spec.icon, { title: spec.name }) + '</div>';
+      h += '<div class="bld-traits">';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
         h += '<div class="bld-tier">';
@@ -150,6 +148,7 @@
         h += '</div>';
         h += '</div>';
       }
+      h += '</div>';
       h += '</div>';
     });
     return h;

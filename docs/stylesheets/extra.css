@@ -176,31 +176,38 @@ body::before {
   display: inline-flex;
   align-items: center;
   gap: 0.25em;
-  vertical-align: -0.22em;
-}
-.tt-armory.t-item {
-  display: inline;
   vertical-align: baseline;
+  cursor: pointer;
+  transition: opacity 0.12s ease;
 }
-.tt-armory.t-item > .gw2a-items-embed {
-  display: inline;
-  margin-right: 0.25em;
-  line-height: inherit;
-  vertical-align: baseline;
-}
-.tt-armory > .gw2a-items-embed,
-.tt-armory > .gw2a-skills-embed,
-.tt-armory > .gw2a-traits-embed {
+/* Inline prose embeds: keep the icon and linked name together and on the text baseline. */
+span.tt-armory:not(.trait-icon):not(.gear-sub-name) > .gw2a-items-embed,
+span.tt-armory:not(.trait-icon):not(.gear-sub-name) > .gw2a-skills-embed,
+span.tt-armory:not(.trait-icon):not(.gear-sub-name) > .gw2a-traits-embed {
   display: inline-block;
   width: auto !important;
   height: auto !important;
-  line-height: 0;
+  line-height: inherit;
+  vertical-align: baseline;
+}
+span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-items-embed > span,
+span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-skills-embed > span,
+span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
+  display: inline;
+  line-height: inherit;
+  vertical-align: baseline;
 }
 .tt-armory .gw2a-skills-embed > span > div,
 .tt-armory .gw2a-items-embed > span > div,
+.tt-armory .gw2a-traits-embed > span > div,
 .tt-armory .gw2a-traits-embed > div {
   width: 1.15em !important;
   height: 1.15em !important;
+}
+/* Armory middle-aligns its inline children; keep the linked text on the normal baseline. */
+.tt-armory a,
+.tt-armory a > span {
+  vertical-align: baseline !important;
 }
 /* Armory item icons zero their own font-size; restore it so 1.15em resolves. */
 .tt-armory .gw2a-items-embed > span > div {
@@ -917,19 +924,39 @@ body::before {
 .bld-col > .bld-armory-icon { width: 2rem; height: 2rem; background: #000; border: 2px solid #000; opacity: 0.55; filter: grayscale(0.15); transition: opacity 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
 .bld-col > .bld-armory-icon:hover { opacity: 1; filter: none; transform: translateY(-1px); }
 .bld-col > .bld-armory-icon.sel { opacity: 1; filter: none; box-shadow: 0 0 0 1px #e9f5b5, 0 0 0.25rem rgba(233, 245, 181, 0.35); }
-.bld-minor > .bld-armory-icon {
-  display: block;
+.bld-minor {
   box-sizing: border-box;
-  width: 100%;
-  height: 100%;
-  padding: 2px;
-  background: linear-gradient(150deg, #e2dd70, #b5b54c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.08rem;
+  height: 2.26rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: #000;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   cursor: help;
 }
-.bld-minor .gw2a-traits-embed { display: block; width: 100% !important; height: 100% !important; background: #0b0d08; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
-.bld-minor .gw2a-traits-embed > div { box-sizing: border-box; width: 100% !important; height: 100% !important; }
-.bld-minor .gw2a-traits-embed img { display: block; width: 100% !important; height: 100% !important; margin: 0; object-fit: cover; image-rendering: auto; }
+.bld-minor > .bld-armory-icon {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: #000;
+}
+.bld-minor .gw2a-traits-embed {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+}
+.bld-minor .gw2a-traits-embed > div {
+  box-sizing: border-box;
+  width: 100% !important;
+  height: 100% !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
 .tt-armory:focus-visible, .skill-strip-armory:focus-visible, .bld-armory-icon:focus-visible {
   outline: 2px solid #e9f5b5;
   outline-offset: 2px;
@@ -947,9 +974,9 @@ body::before {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.8rem;
+  gap: 0.95rem;
   margin-bottom: 0.6rem;
-  padding: 0.55rem 0.85rem;
+  padding: 0.65rem 0.85rem;
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 70%), #34421a;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0.5rem;
@@ -979,13 +1006,21 @@ body::before {
 .bld-art {
   position: relative;
   box-sizing: border-box;
-  width: 5.5rem;
-  height: 6.4rem;
+  width: 5.8rem;
+  height: 6.75rem;
   flex: 0 0 auto;
-  background: var(--art) left center / auto 100% no-repeat;
-  border: 2px solid rgba(233, 245, 181, 0.8);
+  margin-left: 3.1rem;
+  padding: 1px;
+  background: linear-gradient(160deg, #cfd55f, #aeb74e);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  filter: drop-shadow(0 0 0.25rem rgba(233, 245, 181, 0.3));
+  filter: drop-shadow(0 0 0.18rem rgba(207, 213, 95, 0.22));
+}
+.bld-art::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--art) 21% center / auto 100% no-repeat;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 .bld-art-tt {
   position: absolute;
@@ -1023,71 +1058,39 @@ body::before {
   pointer-events: auto !important;
   cursor: help;
 }
-.bld-hex {
-  position: relative;
-  width: 2.85rem;
-  height: 2.85rem;
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: linear-gradient(150deg, #f1f3c1, #c8d58a);
-  cursor: help;
-}
-.bld-hex::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: rgba(8, 12, 8, 0.82);
-}
-.bld-hex img {
-  position: relative;
-  z-index: 1;
-  width: 76%;
-  height: 76%;
-  margin: 0;
-  object-fit: contain;
-  filter: drop-shadow(0 0 2px rgba(238, 245, 193, 0.75));
-}
-.bld-tier {
+.bld-traits {
   display: flex;
   flex: 1 1 0;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
+  justify-content: space-between;
+  gap: 1.8rem;
   min-width: 0;
 }
-.bld-minor {
-  box-sizing: border-box;
+.bld-tier {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.08rem;
-  height: 2.08rem;
-  flex-shrink: 0;
-  padding: 0;
+  gap: 1.8rem;
+  min-width: 0;
 }
-.bld-minor img {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  object-fit: cover;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  image-rendering: auto;
-}
-.bld-col { display: flex; flex-direction: column; gap: 0.45rem; }
+.bld-col { display: flex; flex-direction: column; gap: 0.35rem; }
 .bld-col img { box-sizing: border-box; width: 2rem; height: 2rem; margin: 0; background: #000; border: 2px solid #000; opacity: 0.55; filter: grayscale(0.15); transition: opacity 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
 .bld-col img:hover { opacity: 1; filter: none; transform: translateY(-1px); }
 .bld-col img.sel { opacity: 1; filter: none; box-shadow: 0 0 0 1px #e9f5b5, 0 0 0.25rem rgba(233, 245, 181, 0.35); }
-.bld-minor img { cursor: help; }
+@media (max-width: 760px) {
+  .bld-line { gap: 0.5rem; padding: 0.5rem 0.65rem; }
+  .bld-art { width: 5rem; height: 5.8rem; margin-left: 1rem; }
+  .bld-traits { gap: 1rem; }
+  .bld-tier { gap: 1rem; }
+}
 @media (max-width: 520px) {
   .bld-line { gap: 0.35rem; padding: 0.45rem; }
-  .bld-art { width: 4rem; height: 5.8rem; }
-  .bld-hex { width: 2.3rem; height: 2.3rem; }
-  .bld-tier { gap: 0.25rem; }
-  .bld-minor { width: 1.65rem; height: 1.65rem; }
+  .bld-art { width: 4rem; height: 4.65rem; margin-left: 0; }
+  .bld-traits { gap: 0.5rem; }
+  .bld-tier { gap: 0.5rem; }
+  .bld-minor { width: 1.5rem; height: 1.63rem; }
+  .bld-col { gap: 0.35rem; }
+  .bld-col > .bld-armory-icon { width: 1.65rem; height: 1.65rem; }
   .bld-col img { width: 1.65rem; height: 1.65rem; }
 }
 
