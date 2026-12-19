@@ -131,16 +131,18 @@
       if (art && art.indexOf('://') < 0) { art = new URL(art, location.href).href; }
       var style = art ? ' style="--art: url(' + esc(art) + ')"' : '';
       h += '<div class="bld-line tl-' + (n + 1) + (art ? ' has-art' : '') + '"' + style + '>';
-      if (art) { h += '<div class="bld-art" aria-hidden="true"></div>'; }
+      if (art) {
+        h += '<div class="bld-art" aria-hidden="true">' +
+          '<span class="bld-art-tt" data-armory-embed="specializations" ' +
+          'data-armory-ids="' + esc(spec.id) + '"></span></div>';
+      }
       h += '<div class="bld-hex" role="img" tabindex="0" title="Specialization: ' + esc(spec.name) +
         '" aria-label="' + esc(spec.name + ' specialization') + '">' +
         img(spec.icon, { title: spec.name }) + '</div>';
       for (var tier = 1; tier <= 3; tier++) {
         var mi = minors[tier - 1];
         h += '<div class="bld-tier">';
-        h += '<div class="bld-minor">' + (mi ? img(mi.icon, {
-          title: mi.name
-        }) : '') + '</div>';
+        h += '<div class="bld-minor">' + (mi ? img(mi.icon, norm(mi, 'traits')) : '') + '</div>';
         h += '<div class="bld-col">';
         byTier(majors, tier).forEach(function (t, row) {
           h += img(t.icon, norm(t, 'traits'), sel.pick[tier - 1] === row + 1 ? 'sel' : '');

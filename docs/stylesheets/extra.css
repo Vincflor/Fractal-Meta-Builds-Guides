@@ -183,8 +183,10 @@ body::before {
   vertical-align: baseline;
 }
 .tt-armory.t-item > .gw2a-items-embed {
+  display: inline;
   margin-right: 0.25em;
-  vertical-align: -0.22em;
+  line-height: inherit;
+  vertical-align: baseline;
 }
 .tt-armory > .gw2a-items-embed,
 .tt-armory > .gw2a-skills-embed,
@@ -802,8 +804,25 @@ body::before {
   .gear-sub .gear-sub-name .gw2a-items-embed,
   .gear-sub .gear-sub-name a { white-space: nowrap; }
 }
+/* Narrow screens: let long rune/sigil names wrap without overlapping the next line. */
+@media (max-width: 419px) {
+  .gear-sub { align-items: flex-start; }
+  .gear-sub .gear-sub-name,
+  .gear-sub .gear-sub-name .gw2a-items-embed {
+    display: block;
+    white-space: normal;
+    line-height: 1.35;
+  }
+  .gear-sub .gear-sub-name a { white-space: normal; line-height: 1.35; }
+  .gear-sub .gear-sub-name .gw2a-items-embed > span > div {
+    margin-right: 0.4rem;
+    vertical-align: middle;
+  }
+}
 .gear-sub.is-rune,
 .gear-sub.is-sigil { color: #f0a050; }
+.gear-sub.is-rune .gear-sub-name,
+.gear-sub.is-sigil .gear-sub-name { color: #f0a050; }
 .gear-sub img { width: 0.9rem; height: 0.9rem; margin: 0; flex-shrink: 0; }
 .gear-sub .gear-sub-name { gap: 0.4rem; vertical-align: middle; }
 .gear-sub .gear-sub-name img { width: 1.3rem; height: 1.3rem; margin: 0; }
@@ -898,8 +917,17 @@ body::before {
 .bld-col > .bld-armory-icon { width: 2rem; height: 2rem; background: #000; border: 2px solid #000; opacity: 0.55; filter: grayscale(0.15); transition: opacity 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
 .bld-col > .bld-armory-icon:hover { opacity: 1; filter: none; transform: translateY(-1px); }
 .bld-col > .bld-armory-icon.sel { opacity: 1; filter: none; box-shadow: 0 0 0 1px #e9f5b5, 0 0 0.25rem rgba(233, 245, 181, 0.35); }
-.bld-minor > .bld-armory-icon { display: block; box-sizing: border-box; width: 100%; height: 100%; }
-.bld-minor .gw2a-traits-embed { display: block; width: 100% !important; height: 100% !important; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.bld-minor > .bld-armory-icon {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  background: linear-gradient(150deg, #e2dd70, #b5b54c);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  cursor: help;
+}
+.bld-minor .gw2a-traits-embed { display: block; width: 100% !important; height: 100% !important; background: #0b0d08; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
 .bld-minor .gw2a-traits-embed > div { box-sizing: border-box; width: 100% !important; height: 100% !important; }
 .bld-minor .gw2a-traits-embed img { display: block; width: 100% !important; height: 100% !important; margin: 0; object-fit: cover; image-rendering: auto; }
 .tt-armory:focus-visible, .skill-strip-armory:focus-visible, .bld-armory-icon:focus-visible {
@@ -949,6 +977,7 @@ body::before {
   border-radius: inherit;
 }
 .bld-art {
+  position: relative;
   box-sizing: border-box;
   width: 5.5rem;
   height: 6.4rem;
@@ -957,6 +986,42 @@ body::before {
   border: 2px solid rgba(233, 245, 181, 0.8);
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
   filter: drop-shadow(0 0 0.25rem rgba(233, 245, 181, 0.3));
+}
+.bld-art-tt {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.bld-art-tt .gw2a-specializations-embed,
+.bld-art-tt .gw2a-specializations-embed > div {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+/* Keep only the Armory specialization icon as an invisible tooltip hotspot. */
+.bld-art-tt .gw2a-specializations-embed > div > :not(:nth-child(2)),
+.bld-art-tt .gw2a-specializations-embed > div > :nth-child(2) > * {
+  display: none !important;
+}
+.bld-art-tt .gw2a-specializations-embed > div > :nth-child(2) {
+  display: block !important;
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  background: transparent !important;
+  opacity: 0;
+  pointer-events: auto !important;
+  cursor: help;
 }
 .bld-hex {
   position: relative;
@@ -996,6 +1061,9 @@ body::before {
 }
 .bld-minor {
   box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 2.08rem;
   height: 2.08rem;
   flex-shrink: 0;

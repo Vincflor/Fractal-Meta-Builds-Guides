@@ -73,20 +73,15 @@ def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact',
         out.append('<div class="%s">' % _sub_classes(stt))
         if sub.get('icon'):
             sid = _SUB_IDS.get(stt)
-            if sid and (stt.startswith('rune-') or stt.startswith('sigil-')):
+            if sid:
                 name = _esc(sub.get('text'))
                 out.append(
                     '<span class="tt gear-sub-name" data-tt="%s" '
                     'data-tt-id="items:%d" data-armory-size="32">'
                     '<img class="gear-sub-icon" src="%s%s" alt="">'
-                    '<span class="t-item">%s</span></span>' %
+                    '<span class="gear-sub-label">%s</span></span>' %
                     (html.escape(stt, quote=True), sid, prefix,
                      sub['icon'].lstrip('/'), name)
-                )
-            elif sid:
-                out.append(
-                    '<span class="gear-sub-armory">%s</span>' %
-                    _armory_embed(sid, _ARMORY_SIZES['sub'])
                 )
             else:
                 out.append(_img(sub['icon'], prefix))
@@ -296,10 +291,12 @@ def _trinket_tile_html(item, prefix, tab_stat=None):
                 ic = _armory_embed(iid, _ARMORY_SIZES['sub'])
             else:
                 ic = '<img src="%s%s" alt="">' % (prefix, first['icon'].lstrip('/'))
-        inf = ('<div class="gear-trinket-inf" title="Mighty +9 Agony Infusion">'
+        inf_title = (first.get('text') or 'Mighty +9 Agony Infusion').strip()
+        inf_label = re.sub(r'\s*Agony Infusion$', '', inf_title) or 'Mighty +9'
+        inf = ('<div class="gear-trinket-inf" aria-label="%s">'
                '<span class="gear-trinket-count">%dx</span>%s'
-               '<span class="gear-trinket-stat">+9</span></div>'
-               % (len(infs), ic))
+               '<span class="gear-trinket-stat">%s</span></div>'
+               % (_esc(inf_title), len(infs), ic, _esc(inf_label)))
     icon = ''
     if item.get('icon'):
         if _is_slot_icon(item):
