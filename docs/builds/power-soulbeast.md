@@ -131,8 +131,6 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 <div class="rotation-opener">
 <h3 class="rotation-relic-title">Relic of the Dragonhunter Set</h3>
 <div class="bld-slot bld-slot-rotation-skills"></div>
-<h3 class="rotation-relic-title">Relic of the Firework Set</h3>
-<div class="bld-slot bld-slot-firework-skills"></div>
 <h3>Opener</h3>
 <div class="rotation-warning rotation-note">
 <svg class="rotation-warning-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22L12 2zm0 6.2c.6 0 1 .4 1 1v5.1a1 1 0 0 1-2 0V9.2c0-.6.4-1 1-1zm0 10.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" fill="currentColor"/></svg>
@@ -236,5 +234,9 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 <li>Auto Attack Chain x2</li>
 <li>Burst Loop</li>
 </ol>
+</div>
+<div class="rotation-loop rotation-firework-set">
+<h3 class="rotation-relic-title">Relic of the Firework Set</h3>
+<div class="bld-slot bld-slot-firework-skills"></div>
 </div>
 </div>
