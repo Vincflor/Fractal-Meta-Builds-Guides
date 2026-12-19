@@ -90,7 +90,6 @@
       p.skills_by_palette.forEach(function (pair) { map[pair[0]] = pair[1]; });
       var ids = d.skills.map(function (pal) { return map[pal]; }).filter(Boolean);
       d.skillIds = d.skills.map(function (pal) { return map[pal] || 0; });
-      if (ids.indexOf(12491) < 0) { ids.push(12491); }
       return ids.length ? getJSON('skills?ids=' + ids.join(',')) : [];
     });
     return Promise.all([pSpecs, pTraits, pSkills, pPets]).then(function (r) {
@@ -155,30 +154,11 @@
     return h;
   }
 
-  function moveBars(root, data) {
+  function moveBars(root) {
     var bar = root.querySelector('.bld-bar:not(.bld-pets)');
     var pets = root.querySelector('.bld-pets');
     var sSlot = document.querySelector('.bld-slot-skills');
-    var rotationSlot = document.querySelector('.bld-slot-rotation-skills');
-    var fireworkSlot = document.querySelector('.bld-slot-firework-skills');
     var pSlot = document.querySelector('.bld-slot-pets');
-    if (bar && rotationSlot) {
-      var rotationBar = bar.cloneNode(true);
-      var rotationLabel = rotationBar.querySelector('.bld-label');
-      if (rotationLabel) { rotationLabel.remove(); }
-      rotationSlot.appendChild(rotationBar);
-    }
-    if (bar && fireworkSlot) {
-      var fireworkBar = bar.cloneNode(true);
-      var fireworkLabel = fireworkBar.querySelector('.bld-label');
-      if (fireworkLabel) { fireworkLabel.remove(); }
-      var frostTrap = fireworkBar.querySelector('.bld-armory-icon[data-armory-ids="12492"]');
-      var signet = lookup(data.skills, 12491);
-      if (frostTrap && signet) {
-        frostTrap.outerHTML = img(signet.icon, norm(signet, 'skills'));
-      }
-      fireworkSlot.appendChild(fireworkBar);
-    }
     if (bar && sSlot) { sSlot.appendChild(bar); }
     if (pets && pSlot) { pSlot.appendChild(pets); }
   }
@@ -192,7 +172,7 @@
     el.innerHTML = '<div class="bld-msg">Loading build\u2026</div>';
     return loadAll(d).then(function (data) {
       el.innerHTML = render(d, data);
-      moveBars(el, data);
+      moveBars(el);
     }).catch(function () {
       el.innerHTML = '<div class="bld-msg">Could not load the build from the game data.</div>';
     });
