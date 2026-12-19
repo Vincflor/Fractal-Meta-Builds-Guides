@@ -1225,7 +1225,8 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .rotation-relic-bar { display: none; }
 #rotation-relic-dh:checked ~ .rotation-relic-bars .rotation-relic-dh-skills,
 #rotation-relic-firework:checked ~ .rotation-relic-bars .rotation-relic-firework-skills { display: block; }
-.rotation-opener:has(#rotation-relic-firework:checked) .rotation-dh-only { display: none; }
+.rotation-opener:has(#rotation-relic-dh:checked) .rotation-firework-rotation,
+.rotation-opener:has(#rotation-relic-firework:checked) .rotation-dh-rotation { display: none; }
 .rotation-relic-bar .bld-bar { max-width: 100%; margin: 0; }
 .rotation-burst-note { margin: 0.35rem 0 0.65rem !important; padding: 0.55rem 0.65rem !important; }
 .rotation-burst-note p { margin: 0; }

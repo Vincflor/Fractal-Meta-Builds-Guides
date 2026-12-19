@@ -142,12 +142,54 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 </div>
 </div>
 <div class="rotation-warning rotation-note rotation-burst-note">
-<p><strong>Note:</strong> <span class="tt" data-tt="bite" data-tt-id="skills:40625"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> F1 and <span class="tt" data-tt="maul"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Maul</span></span> F2 should be used off-cooldown, preferably while on Axe/Axe for extra DPS. Use <span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span> off-cooldown, but make sure it is available when preparing to do Burst Loop.</p>
+<p><strong>Note:</strong> <span class="tt" data-tt="bite" data-tt-id="skills:40625"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> F1 and <span class="tt" data-tt="maul"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Maul</span></span> F2 should be used off-cooldown.<br>You can use <span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span> off-cooldown as well but make sure it is available when preparing to do Burst Loop.</p>
 </div>
+<div class="rotation-relic-rotations rotation-dh-rotation">
 <h3>Burst</h3>
 <ol>
 <li><span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span></li>
-<li class="rotation-dh-only"><span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span></li>
+<li><span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> (Optional if you already Pre-trap)</li>
+<li><span class="tt" data-tt="worldly-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Worldly Impact</span></span> F3 + <span class="tt" data-tt="sic-em"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">“Sic ’Em!”</span></span></li>
+<li><span class="tt" data-tt="bite" data-tt-id="skills:40625"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> F1</li>
+<li><span class="tt" data-tt="unleashed-savage-shock-wave"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Savage Shock Wave</span></span> 4</li>
+<li><span class="tt" data-tt="maul"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Maul</span></span> F2</li>
+<li><span class="tt" data-tt="unleashed-wild-swing" data-tt-id="skills:63335"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Wild Swing</span></span> 2</li>
+<li><span class="tt" data-tt="weapon-swap"><img class="inline-icon" src="../../icons/gameplay/weapon-swap.svg" alt=""><span class="t-skill">Weapon Swap</span></span></li>
+<li><span class="tt" data-tt="path-of-scars"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Path of Scars</span></span> 4 → <span class="tt" data-tt="winters-bite"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Winter’s Bite</span></span> 3 → <span class="tt" data-tt="splitblade"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Splitblade</span></span> 2</li>
+<li><span class="tt" data-tt="frost-trap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Frost Trap</span></span> (Optional if you already Pre-trap)</li>
+<li><span class="tt" data-tt="whirling-defense"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Whirling Defense</span></span> 5</li>
+</ol>
+<div class="rotation-loops">
+<div class="rotation-loop">
+<h3>Axe/Axe Loop</h3>
+<ol start="1">
+<li>Auto Attack x2</li>
+<li><span class="tt" data-tt="splitblade"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Splitblade</span></span> 2</li>
+<li>Auto Attack</li>
+<li><span class="tt" data-tt="winters-bite"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Winter’s Bite</span></span> 3</li>
+<li>Auto Attack x2</li>
+<li><span class="tt" data-tt="path-of-scars"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Path of Scars</span></span> 4 → <span class="tt" data-tt="splitblade"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Splitblade</span></span> 2</li>
+</ol>
+</div>
+<div class="rotation-loop">
+<h3>Hammer Loop</h3>
+<ol start="1">
+<li><span class="tt" data-tt="unleashed-savage-shock-wave"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Savage Shock Wave</span></span> 4 → <span class="tt" data-tt="unleashed-wild-swing" data-tt-id="skills:63335"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Wild Swing</span></span> 2 → <span class="tt" data-tt="unleashed-thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Thump</span></span> 5</li>
+<li><span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span></li>
+<li>Auto Attack Chain x3</li>
+<li><span class="tt" data-tt="unleashed-wild-swing" data-tt-id="skills:63335"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Wild Swing</span></span> 2 → <span class="tt" data-tt="overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Overbearing Smash</span></span> 3</li>
+<li>Auto Attack Chain x2</li>
+</ol>
+<ol class="rotation-burst-final" start="6">
+<li>Burst Loop</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="rotation-relic-rotations rotation-firework-rotation">
+<h3>Burst</h3>
+<ol>
+<li><span class="tt" data-tt="storm-spirit"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Storm Spirit</span></span></li>
 <li><span class="tt" data-tt="worldly-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Worldly Impact</span></span> F3 + <span class="tt" data-tt="sic-em"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">“Sic ’Em!”</span></span></li>
 <li><span class="tt" data-tt="bite" data-tt-id="skills:40625"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Bite</span></span> F1</li>
 <li><span class="tt" data-tt="unleashed-savage-shock-wave"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Savage Shock Wave</span></span> 4</li>
@@ -181,6 +223,7 @@ For your <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../i
 <ol class="rotation-burst-final" start="6">
 <li>Burst Loop</li>
 </ol>
+</div>
 </div>
 </div>
 </div>
