@@ -90,6 +90,9 @@
       p.skills_by_palette.forEach(function (pair) { map[pair[0]] = pair[1]; });
       var ids = d.skills.map(function (pal) { return map[pal]; }).filter(Boolean);
       d.skillIds = d.skills.map(function (pal) { return map[pal] || 0; });
+      if (document.querySelector('.rotation-relic-firework-skills') && ids.indexOf(12491) < 0) {
+        ids.push(12491);
+      }
       return ids.length ? getJSON('skills?ids=' + ids.join(',')) : [];
     });
     return Promise.all([pSpecs, pTraits, pSkills, pPets]).then(function (r) {
@@ -154,11 +157,23 @@
     return h;
   }
 
-  function moveBars(root) {
+  function moveBars(root, data) {
     var bar = root.querySelector('.bld-bar:not(.bld-pets)');
     var pets = root.querySelector('.bld-pets');
     var sSlot = document.querySelector('.bld-slot-skills');
     var pSlot = document.querySelector('.bld-slot-pets');
+    var dragonhunterSkills = document.querySelector('.rotation-relic-dh-skills');
+    var fireworkSkills = document.querySelector('.rotation-relic-firework-skills');
+    if (bar && dragonhunterSkills && fireworkSkills) {
+      dragonhunterSkills.appendChild(bar.cloneNode(true));
+      var fireworkBar = bar.cloneNode(true);
+      var frostTrap = fireworkBar.querySelector('.bld-armory-icon[data-armory-ids="12492"]');
+      var signet = lookup(data.skills, 12491);
+      if (frostTrap && signet) {
+        frostTrap.outerHTML = img(signet.icon, norm(signet, 'skills'));
+      }
+      fireworkSkills.appendChild(fireworkBar);
+    }
     if (bar && sSlot) { sSlot.appendChild(bar); }
     if (pets && pSlot) { pSlot.appendChild(pets); }
   }
@@ -172,7 +187,7 @@
     el.innerHTML = '<div class="bld-msg">Loading build\u2026</div>';
     return loadAll(d).then(function (data) {
       el.innerHTML = render(d, data);
-      moveBars(el);
+      moveBars(el, data);
     }).catch(function () {
       el.innerHTML = '<div class="bld-msg">Could not load the build from the game data.</div>';
     });

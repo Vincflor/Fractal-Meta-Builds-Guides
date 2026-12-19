@@ -1196,8 +1196,38 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
   font-size: 0.78rem;
   line-height: 1;
 }
+.rotation-loop .rotation-burst-final { counter-reset: rotation-step 5; }
 .rotation-loop .rotation-warning { margin: 0.35rem 0 0.65rem; padding: 0.55rem 0.65rem; }
 .rotation-loop .rotation-warning p { margin: 0; }
+.rotation-relic-select { position: relative; margin: 0.6rem 0; }
+.rotation-relic-input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.rotation-relic-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+.rotation-relic-tabs label {
+  cursor: pointer;
+  padding: 0.25rem 0.65rem;
+  color: var(--md-default-fg-color--light);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 3px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.rotation-relic-tabs label:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+#rotation-relic-dh:checked ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
+#rotation-relic-firework:checked ~ .rotation-relic-tabs label[for="rotation-relic-firework"] {
+  color: #fff;
+  border-color: #3f9a4f;
+  font-weight: 600;
+}
+#rotation-relic-dh:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
+#rotation-relic-firework:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-firework"] {
+  outline: 2px solid #6fce80;
+  outline-offset: 2px;
+}
+.rotation-relic-bar { display: none; }
+#rotation-relic-dh:checked ~ .rotation-relic-bars .rotation-relic-dh-skills,
+#rotation-relic-firework:checked ~ .rotation-relic-bars .rotation-relic-firework-skills { display: block; }
+.rotation-relic-bar .bld-bar { max-width: 100%; margin: 0; }
+.rotation-burst-note { margin: 0.35rem 0 0.65rem !important; padding: 0.55rem 0.65rem !important; }
+.rotation-burst-note p { margin: 0; }
 .rotation-panel {
   overflow-x: hidden;
   overflow-y: auto;
@@ -1243,6 +1273,7 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 #rotation-static:checked ~ .rotation-preset-content .rotation-preset-static { display: block; }
 .rotation-panel-body .rotation-warning { margin: 0.45rem 0 0.65rem; padding: 0.55rem 0.65rem; }
 .rotation-panel-body .rotation-warning p { margin: 0; }
+.mistlock-name { display: inline-block; transform: rotate(-15deg); }
 .rotation-video { position: relative; width: 100%; aspect-ratio: 16 / 9; margin: 0.6rem 0; overflow: hidden; background: #000; }
 .rotation-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .mistlock-icon .gw2a-items-embed > span > div,
