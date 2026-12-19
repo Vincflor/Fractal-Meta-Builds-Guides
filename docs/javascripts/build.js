@@ -160,7 +160,12 @@
     var sSlot = document.querySelector('.bld-slot-skills');
     var rotationSlot = document.querySelector('.bld-slot-rotation-skills');
     var pSlot = document.querySelector('.bld-slot-pets');
-    if (bar && rotationSlot) { rotationSlot.appendChild(bar.cloneNode(true)); }
+    if (bar && rotationSlot) {
+      var rotationBar = bar.cloneNode(true);
+      var rotationLabel = rotationBar.querySelector('.bld-label');
+      if (rotationLabel) { rotationLabel.remove(); }
+      rotationSlot.appendChild(rotationBar);
+    }
     if (bar && sSlot) { sSlot.appendChild(bar); }
     if (pets && pSlot) { pSlot.appendChild(pets); }
   }
