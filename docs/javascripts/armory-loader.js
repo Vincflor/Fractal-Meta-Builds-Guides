@@ -4,52 +4,57 @@
   var tooltipObserver = null;
   var tooltipResizeObserver = null;
   var tooltipFrame = 0;
+  var observedTooltip = null;
 
   function positionTooltip() {
     tooltipFrame = 0;
     var tooltip = document.querySelector('.gw2a-tooltip-embed');
-    var mount = tooltip && tooltip.parentElement;
-    if (!tooltip || !mount || !tooltip.offsetHeight) { return; }
+    if (!tooltip || !tooltip.offsetHeight) {
+      if (tooltipResizeObserver) {
+        tooltipResizeObserver.disconnect();
+        tooltipResizeObserver = null;
+      }
+      observedTooltip = null;
+      return;
+    }
 
-    var width = tooltip.offsetWidth;
+    if (observedTooltip !== tooltip) {
+      observedTooltip = tooltip;
+      if (tooltipResizeObserver) { tooltipResizeObserver.disconnect(); }
+      if (window.ResizeObserver) {
+        tooltipResizeObserver = new ResizeObserver(function () {
+          positionTooltip();
+        });
+        tooltipResizeObserver.observe(tooltip);
+      }
+    }
+
     var height = tooltip.offsetHeight;
-    var left = pointer.x + width + 10 > window.innerWidth ?
-      window.innerWidth - width - 8 : pointer.x;
-    var top = pointer.y - height - 12;
-    if (top < 8) { top = pointer.y + 16; }
-    if (top + height > window.innerHeight - 8) {
-      top = Math.max(8, window.innerHeight - height - 8);
-    }
-
-    left = Math.max(8, left);
-    var mountStyle = window.getComputedStyle(mount);
-    left -= parseFloat(mountStyle.left) || 0;
-    top -= parseFloat(mountStyle.top) || 0;
-    mount.style.transform = 'translate3d(' + left + 'px,' +
-      top + 'px,0)';
-    if (tooltipResizeObserver) { tooltipResizeObserver.disconnect(); }
-    if (window.ResizeObserver) {
-      tooltipResizeObserver = new ResizeObserver(function () {
-        scheduleTooltipPosition();
-      });
-      tooltipResizeObserver.observe(tooltip);
-    }
+    var mount = tooltip.parentElement;
+    var mountHeight = mount ? mount.offsetHeight : height;
+    var mountTop = mount ? parseFloat(window.getComputedStyle(mount).top) || 0 : 0;
+    var pinnedBottom = pointer.y + mountHeight + 10 > window.innerHeight;
+    var mountTopNow = mountTop + (pinnedBottom ?
+      window.innerHeight - mountHeight - 9 : pointer.y);
+    var desiredTop = Math.max(8, pointer.y - height - 12);
+    var shift = desiredTop - mountTopNow;
+    tooltip.style.setProperty('--bld-tip-shift', shift.toFixed(2) + 'px');
+    tooltip.classList.add('bld-tip-above');
   }
 
   function scheduleTooltipPosition() {
     if (tooltipFrame) { return; }
-    window.requestAnimationFrame(function () {
-      window.requestAnimationFrame(positionTooltip);
-    });
-    tooltipFrame = 1;
+    tooltipFrame = window.requestAnimationFrame(positionTooltip);
   }
 
   function enableUpperTooltips() {
     window.addEventListener('mousemove', function (event) {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
-      scheduleTooltipPosition();
-    });
+      if (document.querySelector('.gw2a-tooltip-embed')) {
+        scheduleTooltipPosition();
+      }
+    }, { passive: true });
     window.addEventListener('resize', scheduleTooltipPosition);
     tooltipObserver = new MutationObserver(scheduleTooltipPosition);
     tooltipObserver.observe(document.body, { childList: true, subtree: true });
