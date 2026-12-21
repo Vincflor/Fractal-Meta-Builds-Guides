@@ -15,6 +15,7 @@ extra_javascript:
   - javascripts/build.js
   - javascripts/gear-notes.js
   - javascripts/armory-loader.js
+  - javascripts/section-nav.js
 hooks:
   - hooks/gear.py
 markdown_extensions:
