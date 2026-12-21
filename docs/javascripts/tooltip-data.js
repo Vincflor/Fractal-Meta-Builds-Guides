@@ -71,4 +71,8 @@ window.TIP_DATA = {
   'barrage': { skill: 12469 },
   'unleashed-wild-swing': { skill: 63335 },
   'unleashed-savage-shock-wave': { skill: 63131 },
+  'call-of-the-wild': { skill: 12621 },
+  'endless-choya-piñata-tonic': { item: 85244 },
+  'unbreakable-choir-bell': { item: 88385 },
+  'return': { skill: 14350 },
 };
