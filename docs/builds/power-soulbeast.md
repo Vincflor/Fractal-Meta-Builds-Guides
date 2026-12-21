@@ -64,7 +64,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </ul>
 </div>
 </div>
-<div class="bld-auto" data-build="[&DQQeOSA/Nzp5AHkAtQC1AKwBrAGlAaUB7QAuFjcvLxcAAAAAAAAAAAAAAAADMwBaAAUAA2f3AACb9gAA6PYAAA==]">Loading build…</div>
+<div class="bld-auto" data-build="[&DQQeOSA/Nzp5AHkApQGlAbYAtQC1AKwBLhYuFi8GLwYAAAAAAAAAAAAAAAACMwAFAANn9wAAm/YAAOj2AAA=]">Loading build…</div>
 <div class="bld-note">
 <div class="note-title">Situational Trait Options</div>
 <div class="note-body">
