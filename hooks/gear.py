@@ -578,9 +578,45 @@ def _note_card_html(note):
             '<div class="note-body">%s</div></div>' % (title, body))
 
 
+def _translate_gear_html(markup):
+    replacements = {
+        '<small>Main</small>': '<small>Principal</small>',
+        '<small>Pre-cast</small>': '<small>Preparación previa</small>',
+        '>Show Infusions</label>': '>Mostrar infusiones</label>',
+        '<span>Food</span>': '<span>Comida</span>',
+        '<span>Utility</span>': '<span>Utilidad</span>',
+        '<span>Relic</span>': '<span>Reliquia</span>',
+        '>Note</button>': '>Nota</button>',
+        'aria-label="Open ': 'aria-label="Abrir ',
+        'aria-label="Close note"': 'aria-label="Cerrar nota"',
+        'title="Power"': 'title="Potencia"',
+        'title="Pet Attribute Bonus"': 'title="Bono de atributos de mascota"',
+        'title="Toughness"': 'title="Dureza"',
+        'title="Armor"': 'title="Armadura"',
+        'title="Vitality"': 'title="Vitalidad"',
+        'title="Health"': 'title="Salud"',
+        'title="Precision"': 'title="Precisión"',
+        'title="Critical Chance"': 'title="Probabilidad de crítico"',
+        'title="Ferocity"': 'title="Ferocidad"',
+        'title="Critical Damage"': 'title="Daño crítico"',
+        'title="Condition Damage"': 'title="Daño de condición"',
+        'title="Healing Power"': 'title="Poder de curación"',
+        'title="Expertise"': 'title="Pericia"',
+        'title="Condition Duration"': 'title="Duración de condición"',
+        'title="Concentration"': 'title="Concentración"',
+        'title="Boon Duration"': 'title="Duración de bendiciones"',
+        'title="Agony Resistance"': 'title="Resistencia a la agonía"',
+        'title="Magic Find"': 'title="Hallazgo mágico"',
+    }
+    for source, target in replacements.items():
+        markup = markup.replace(source, target)
+    return markup
+
+
 def on_page_markdown(markdown, page, config, files):
     if '<!-- gear:' not in markdown and '<!-- gear-note:' not in markdown:
         return markdown
+    spanish = page.file.src_path.endswith('-es.md')
 
     def replace(match):
         name = match.group(1)
@@ -589,21 +625,23 @@ def on_page_markdown(markdown, page, config, files):
         tabs = gear.get('tabs') or []
         note = gear.get('note') or ''
         buffs = gear.get('buffs') or []
-        notes = gear.get('notes') or []
+        notes = (gear.get('notes_es') if spanish else gear.get('notes')) or []
         food_notes = gear.get('food_notes') or ''
         relic_note = gear.get('relic_note') or ''
         stats = gear.get('stats') or []
         prefix = _prefix_for(page.file.src_path)
-        return render_gear(tabs, prefix, note, buffs, notes, food_notes, relic_note, stats)
+        markup = render_gear(tabs, prefix, note, buffs, notes, food_notes, relic_note, stats)
+        return _translate_gear_html(markup) if spanish else markup
 
     def replace_note(match):
         name, anchor = match.group(1), match.group(2)
-        data = _load(config, name)
-        notes = (data.get('gear') or {}).get('notes') or []
+        gear = _load(config, name).get('gear') or {}
+        notes = (gear.get('notes_es') if spanish else gear.get('notes')) or []
         note = _note_lookup(notes, anchor)
         if not note:
             return ''
-        return _note_card_html(note)
+        markup = _note_card_html(note)
+        return _translate_gear_html(markup) if spanish else markup
 
     markdown = MARKER.sub(replace, markdown)
     return NOTE_MARKER.sub(replace_note, markdown)

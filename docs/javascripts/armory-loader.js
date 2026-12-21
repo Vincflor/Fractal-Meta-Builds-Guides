@@ -1,5 +1,12 @@
 (function () {
   'use strict';
+  var options = document.GW2A_EMBED_OPTIONS || {};
+  if (/\/power-soulbeast-es(?:\/|$)/.test(window.location.pathname)) {
+    options.lang = 'es';
+    document.documentElement.lang = 'es';
+  }
+  document.GW2A_EMBED_OPTIONS = options;
+
   var pointer = { x: 0, y: 0 };
   var tooltipObserver = null;
   var tooltipResizeObserver = null;

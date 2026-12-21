@@ -62,6 +62,59 @@ gear:
       <ul>
       <li>Replace with <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gear/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> if an encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
       </ul>
+  notes_es:
+  - title: Armas situacionales
+    anchor: situational-weapons
+    body: |
+      <p class="note-label">Conjunto de armas 1</p>
+      <ul>
+      <li><strong>Martillo</strong>: la opción estándar para la mayoría de los encuentros. Inflige mucho daño, ofrece control opcional y puede eliminar bendiciones.</li>
+      </ul>
+      <p class="skill-line">Habilidades de martillo: <span class="skill-strip" data-weapon="Hammer" data-unleashed="2,4,5"></span></p>
+      <ul class="note-sub">
+      <li>¿Necesitas más control? Cambia Martillo 5 por <span class="tt" data-tt="thump"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thump</span></span>. Es útil contra Artsariiv y MAMA.</li>
+      <li>¿No necesitas el control ni activar <span class="tt" data-tt="twice-as-vicious"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Twice as Vicious</span></span>? Cambia Martillo 3 por <span class="tt" data-tt="unleashed-overbearing-smash"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Unleashed Overbearing Smash</span></span>. También elimina 2 bendiciones.</li>
+      </ul>
+      <ul>
+      <li><strong>Arco largo</strong>: úsalo cuando el ritmo de la fase te permita preparar <span class="tt" data-tt="barrage"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Barrage</span></span> antes de que empiece (por ejemplo, contra Ensolyss).</li>
+      </ul>
+      <p class="note-label">Conjunto de armas 2</p>
+      <ul>
+      <li><strong>Espada/hacha</strong>: alternativa a hacha/hacha. Tiene ataques automáticos más fuertes, más movilidad, una bonificación temporal de <span class="tt" data-tt="power">120 de potencia</span> de <span class="tt" data-tt="strider-strength"><img class="inline-icon" src="../../icons/gear/trait-strider-strength.png" alt=""><span class="t-skill">Strider’s Strength</span></span> y una evasión con <span class="tt" data-tt="sword-3"><img class="inline-icon" src="../../icons/gear/skill-serpent-strike.png" alt=""><span class="t-skill">Serpent’s Strike</span></span> (espada 3). A cambio, pierdes el ataque a distancia, tus habilidades son más débiles, debes mantenerte cuerpo a cuerpo y quedas bloqueado por las animaciones. No uses espada en la mano principal con gravedad baja.</li>
+      </ul>
+  - title: Nota sobre el sello
+    anchor: sigil
+    body: |
+      <ul>
+      <li>Cambia <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> por <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> contra Siax y Ensolyss, o por <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> cuando no puedas aprovechar Exposed (por ejemplo, contra Artsariiv).</li>
+      </ul>
+  - title: Nota sobre la utilidad
+    anchor: utility
+    body: |
+      <ul>
+      <li>Contra Arkk, cambia <span class="tt" data-tt="sharpening-stone"><img class="inline-icon" src="../../icons/gear/sharpening-stone.png" alt=""><span class="t-item">Superior Sharpening Stone</span></span> por <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span>.</li>
+      </ul>
+  - title: Nota sobre la comida
+    anchor: food
+    body: |
+      <ul>
+      <li><em>Opcional:</em> usa comidas que otorguen una bonificación temporal de potencia al eliminar un enemigo adicional. Se acumulan con tu comida habitual y solo valen la pena en encuentros con enemigos adicionales:</li>
+      </ul>
+      <div class="food-row">
+      <span class="tt" data-tt="food-tofu"><img class="inline-icon" src="../../icons/gear/food-tofu.png" alt=""><span class="t-item">Block of Tofu</span></span>
+      <span class="food-sep">|</span>
+      <span class="tt" data-tt="food-coriander"><img class="inline-icon" src="../../icons/gear/food-coriander-dinner.png" alt=""><span class="t-item">Plate of Coriander Crusted Meat Dinner</span></span>
+      <span class="food-sep">|</span>
+      <span class="tt" data-tt="food-steak-asparagus"><img class="inline-icon" src="../../icons/gear/food-steak-asparagus.png" alt=""><span class="t-item">Plate of Steak and Asparagus Dinner</span></span>
+      <span class="food-sep">|</span>
+      <span class="tt" data-tt="food-dragon-bun"><img class="inline-icon" src="../../icons/gear/food-dragon-bun.png" alt=""><span class="t-item">Dragon’s Breath Bun</span></span>
+      </div>
+  - title: Nota sobre la reliquia
+    anchor: relic
+    body: |
+      <ul>
+      <li>Cámbiala por <span class="tt" data-tt="relic-firework"><img class="inline-icon" src="../../icons/gear/relic-firework.png" alt=""><span class="t-item">Relic of the Firework</span></span> si el encuentro requiere eliminar enemigos adicionales (por ejemplo, Arkk o MAMA).</li>
+      </ul>
   stats:
   - label: Power
     value: '4051'
