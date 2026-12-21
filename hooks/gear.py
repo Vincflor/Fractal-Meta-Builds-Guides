@@ -18,6 +18,14 @@ except ImportError:  # pragma: no cover
 MARKER = re.compile(r'<!--\s*gear:\s*([A-Za-z0-9_-]+)\s*-->')
 NOTE_MARKER = re.compile(
     r'<!--\s*gear-note:\s*([A-Za-z0-9_-]+)\s+([A-Za-z0-9_-]+)\s*-->')
+SPANISH_MENU_ITEM = re.compile(
+    r'\s*<li class="md-nav__item">\s*'
+    r'<a href="[^"]*power-soulbeast-es/" class="md-nav__link">.*?</a>\s*</li>',
+    re.DOTALL)
+MAIN_MENU_ITEM = re.compile(
+    r'\s*<li class="md-nav__item">\s*'
+    r'<a href="[^"]*power-soulbeast/" class="md-nav__link">.*?</a>\s*</li>',
+    re.DOTALL)
 
 
 def _esc(value):
@@ -645,3 +653,11 @@ def on_page_markdown(markdown, page, config, files):
 
     markdown = MARKER.sub(replace, markdown)
     return NOTE_MARKER.sub(replace_note, markdown)
+
+
+def on_post_page(output, *, page, config):
+    """Show only one Power Soulbeast entry in the sidebar, per language."""
+    src = page.file.src_path.replace('\\', '/')
+    if src.endswith('power-soulbeast-es.md'):
+        return MAIN_MENU_ITEM.sub('', output, count=1)
+    return SPANISH_MENU_ITEM.sub('', output, count=1)

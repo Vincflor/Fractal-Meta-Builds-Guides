@@ -1,6 +1,6 @@
 ---
 icon: gw2/soulbeast
-title: Power Soulbeast (Español)
+title: Power Soulbeast
 ---
 
 <div class="build-header" markdown>
