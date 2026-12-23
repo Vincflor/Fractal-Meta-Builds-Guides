@@ -184,15 +184,21 @@ _GEAR_IDS = {
     # weapons
     'hammer': 46763, 'axe-main': 46759, 'axe-off': 46759,
     'sword': 46774, 'warhorn': 46777, 'longbow': 46765, 'staff': 46773,
+    # Scrapper gear: Dragon's leggings + specific ascended trinkets
+    'dr-leggings': 96230,
+    'sc-backpiece': 79837, 'sc-accessory-1': 79745, 'sc-accessory-2': 79444,
+    'sc-amulet': 81169, 'sc-ring-1': 79710, 'sc-ring-2': 81167,
     # relics
     'relic-dragonhunter': 100090, 'relic-claw': 103574,
     'relic-director': 109351, 'relic-brawler': 100527,
+    'relic-bloodstone': 104800,
 }
 
 # Armory ids for runes, sigils, infusions and consumables.
 _SUB_IDS = {
     'rune-scholar': 24836,
     'rune-fireworks': 89999,
+    'rune-dragonhunter': 74978,
     'sigil-force': 24615,
     'sigil-impact': 24868,
     'sigil-celerity-superior': 24865,
@@ -260,7 +266,11 @@ def _item_armory(item):
 
 def _item_stat(item, tab_stat):
     slot = (item.get('slot') or '').lower()
-    if tab_stat and slot and slot != 'relic':
+    if slot == 'relic':
+        return None
+    if item.get('stat'):
+        return item['stat']
+    if tab_stat and slot:
         return tab_stat
     return None
 
@@ -272,6 +282,10 @@ def _is_slot_icon(item):
 
 def _trinket_armory_stat(item, tab_stat):
     """Mist trinkets use the 1566 stat entry for Diviner's (Ad Infinitum uses 1538)."""
+    if (item.get('slot') or '').lower() == 'relic':
+        return None
+    if item.get('stat'):
+        return item['stat']
     if not tab_stat:
         return 584 if (item.get('name') or '').startswith("Berserker") else None
     if (item.get('slot') or '').lower() == 'backpiece':
@@ -435,7 +449,8 @@ def _note_panel(note, note_id):
             % (note_id, title, title, body))
 
 
-def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
+def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1,
+                art='assets/soulbeast-art.png', art_alt='Soulbeast'):
     cols = tab.get('columns') or []
     armor = _col_items(cols[0]) if len(cols) > 0 else []
     trinket_items = _col_items(cols[1]) if len(cols) > 1 else []
@@ -494,8 +509,8 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     out.append('</div>')
 
     out.append('<div class="gear-col gear-col-mid">'
-               '<img class="gear-art" src="%sassets/soulbeast-art.png" alt="Soulbeast">'
-               '</div>' % prefix)
+               '<img class="gear-art" src="%s%s" alt="%s">'
+               '</div>' % (prefix, art.lstrip('/'), _esc(art_alt)))
 
     # ---- right: attributes + trinkets + consumables ----
     out.append('<div class="gear-col gear-col-right">')
@@ -518,9 +533,19 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
             else:
                 kind = 'item'
             note = _note_lookup(note_list, kind) if kind in ('food', 'utility') else None
-            if (kind == 'relic' and
-                    (item.get('name') or '').strip() == 'Relic of the Dragonhunter'):
-                note = _note_lookup(note_list, 'relic')
+            if kind == 'relic':
+                rel_note = _note_lookup(note_list, 'relic')
+                if rel_note:
+                    item_name = (item.get('name') or '').strip()
+                    match = rel_note.get('match')
+                    if isinstance(match, list):
+                        matched = item_name in match
+                    elif match:
+                        matched = item_name == match
+                    else:
+                        matched = item_name == 'Relic of the Dragonhunter'
+                    if matched:
+                        note = rel_note
             note_html = ''
             if note:
                 note_id = 'gn%d-%s' % (panel_index, kind)
@@ -536,7 +561,8 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1):
     return ''.join(out)
 
 
-def render_gear(tabs, prefix, note='', buffs=None, notes=None, food_notes='', relic_note='', stats=None):
+def render_gear(tabs, prefix, note='', buffs=None, notes=None, food_notes='', relic_note='', stats=None,
+                art='assets/soulbeast-art.png', art_alt='Soulbeast'):
     """Render the full gear-tabs block. No newlines: keeps Markdown parsing safe."""
     out = ['<div class="gear-tabs">']
     for i, tab in enumerate(tabs, 1):
@@ -557,7 +583,7 @@ def render_gear(tabs, prefix, note='', buffs=None, notes=None, food_notes='', re
     out.append('</div>')
     for i, tab in enumerate(tabs, 1):
         out.append('<div class="gear-panel" id="gp%d">' % i)
-        out.append(_panel_html(tab, prefix, notes, stats, i))
+        out.append(_panel_html(tab, prefix, notes, stats, i, art, art_alt))
         out.append('</div>')
     out.append('</div>')
     return ''.join(out)
@@ -637,8 +663,11 @@ def on_page_markdown(markdown, page, config, files):
         food_notes = gear.get('food_notes') or ''
         relic_note = gear.get('relic_note') or ''
         stats = gear.get('stats') or []
+        art = gear.get('art') or 'assets/soulbeast-art.png'
+        art_alt = gear.get('art_alt') or 'Soulbeast'
         prefix = _prefix_for(page.file.src_path)
-        markup = render_gear(tabs, prefix, note, buffs, notes, food_notes, relic_note, stats)
+        markup = render_gear(tabs, prefix, note, buffs, notes, food_notes, relic_note, stats,
+                             art, art_alt)
         return _translate_gear_html(markup) if spanish else markup
 
     def replace_note(match):

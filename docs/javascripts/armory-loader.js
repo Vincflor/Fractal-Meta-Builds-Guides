@@ -1,7 +1,7 @@
 (function () {
   'use strict';
   var options = document.GW2A_EMBED_OPTIONS || {};
-  if (/\/power-soulbeast-es(?:\/|$)/.test(window.location.pathname)) {
+  if (/-es(?:\/|$)/.test(window.location.pathname)) {
     options.lang = 'es';
     document.documentElement.lang = 'es';
   }

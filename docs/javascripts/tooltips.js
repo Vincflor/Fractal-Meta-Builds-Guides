@@ -64,10 +64,16 @@
   }
   var STAT_LINES = {
     "Berserker's": 'Berserker\u2019s: Power \u00b7 Precision \u00b7 Ferocity',
-    "Diviner's": 'Diviner\u2019s: Power \u00b7 Concentration \u00b7 Precision \u00b7 Ferocity'
+    "Diviner's": 'Diviner\u2019s: Power \u00b7 Concentration \u00b7 Precision \u00b7 Ferocity',
+    "Dragon's": 'Dragon\u2019s: Power \u00b7 Precision \u00b7 Vitality \u00b7 Ferocity'
   };
   /* Ascended medium armour / weapon / trinket values, matching the in-game item panel. */
   var ATTR_ORDER = ['Power', 'Precision', 'Ferocity', 'Concentration'];
+  var STAT_ORDER = {
+    "Berserker's": ['Power', 'Precision', 'Ferocity'],
+    "Diviner's": ['Power', 'Precision', 'Ferocity', 'Concentration'],
+    "Dragon's": ['Power', 'Precision', 'Vitality', 'Ferocity']
+  };
   var ARMOR_DEFENSE = { Helm: 102, Shoulders: 102, Coat: 355, Gloves: 165, Leggings: 229, Boots: 140 };
   var ARMOR_BASE = {
     "Berserker's": {
@@ -75,6 +81,10 @@
       Gloves: [47, 34, 34], Leggings: [94, 67, 67], Boots: [47, 34, 34]
     },
     "Diviner's": {
+      Helm: [54, 30, 30, 54], Shoulders: [40, 22, 22, 40], Coat: [121, 67, 67, 121],
+      Gloves: [40, 22, 22, 40], Leggings: [81, 44, 44, 81], Boots: [40, 22, 22, 40]
+    },
+    "Dragon's": {
       Helm: [54, 30, 30, 54], Shoulders: [40, 22, 22, 40], Coat: [121, 67, 67, 121],
       Gloves: [40, 22, 22, 40], Leggings: [81, 44, 44, 81], Boots: [40, 22, 22, 40]
     }
@@ -87,11 +97,16 @@
     "Diviner's": {
       Amulet: [133, 71, 71, 133], Ring: [106, 56, 56, 106],
       Accessory: [92, 49, 49, 92], Backpiece: [52, 27, 27, 52]
+    },
+    "Dragon's": {
+      Amulet: [133, 71, 71, 133], Ring: [106, 56, 56, 106],
+      Accessory: [92, 49, 49, 92], Backpiece: [52, 27, 27, 52]
     }
   };
   var WEAPON_BASE = {
     "Berserker's": { one: [125, 90, 90], two: [251, 179, 179] },
-    "Diviner's": { one: [108, 59, 59, 108], two: [215, 118, 118, 215] }
+    "Diviner's": { one: [108, 59, 59, 108], two: [215, 118, 118, 215] },
+    "Dragon's": { one: [108, 59, 59, 108], two: [215, 118, 118, 215] }
   };
   var WEAPON_STRENGTH = {
     Axe: [900, 1100], Dagger: [970, 1030], Focus: [873, 927], Greatsword: [1045, 1155],
@@ -100,9 +115,10 @@
     Staff: [1034, 1166], Sword: [950, 1050], Torch: [828, 972], Trident: [950, 1050],
     Warhorn: [855, 945]
   };
-  function statLines(values) {
+  function statLines(values, prefix) {
     if (!values) { return []; }
-    return values.map(function (v, i) { return '+' + v + ' ' + ATTR_ORDER[i]; });
+    var order = STAT_ORDER[prefix] || ATTR_ORDER;
+    return values.map(function (v, i) { return '+' + v + ' ' + order[i]; });
   }
   function slotType(slot) {
     if (/Helm|Shoulders|Coat|Gloves|Leggings|Boots/i.test(slot)) { return 'Armor'; }
@@ -352,7 +368,7 @@
     return String(n || '').replace(/\s+/g, ' ').trim();
   }
   function isGeneric(key) {
-    return /^(b|d)-/.test(key) || /^(hammer|axe-main|axe-off|sword|warhorn|longbow|staff)$/.test(key);
+    return /^(b|d|dr|sc)-/.test(key) || /^(hammer|axe-main|axe-off|sword|warhorn|longbow|staff)$/.test(key);
   }
   /* Load a rune / sigil / infusion group and keep its bonus lines separate. */
   function loadUpgrade(group, def) {
@@ -397,7 +413,7 @@
       };
       if (category === 'Trinket') {
         tentry.title = title + ' ' + slot;
-        tentry.stats = statLines((TRINKET_BASE[tprefix] || {})[slot]);
+        tentry.stats = statLines((TRINKET_BASE[tprefix] || {})[slot], tprefix);
         tentry.foot = ['Ascended', 'Trinket', slot, 'Required Level: 80'];
         return loadSubs(tile, tentry, category);
       }
@@ -421,18 +437,18 @@
     if (category === 'Armor') {
       entry.title = base + ' ' + slot;
       if (ARMOR_DEFENSE[slot]) { entry.power = { label: 'Defense:', value: ARMOR_DEFENSE[slot] }; }
-      entry.stats = statLines((ARMOR_BASE[prefix] || {})[slot]);
+      entry.stats = statLines((ARMOR_BASE[prefix] || {})[slot], prefix);
       entry.foot = ['Ascended', 'Medium', slot, 'Required Level: 80'];
     } else if (category === 'Weapon') {
       var wtype = base.replace(/^\S+\s+/, '');
       var hand = /Two Handed/i.test(slot) ? 'two' : 'one';
       var ws = WEAPON_STRENGTH[wtype];
       if (ws) { entry.power = { label: 'Weapon Strength:', value: ws[0] + ' \u2013 ' + ws[1] }; }
-      entry.stats = statLines((WEAPON_BASE[prefix] || {})[hand]);
+      entry.stats = statLines((WEAPON_BASE[prefix] || {})[hand], prefix);
       entry.foot = ['Ascended', 'Weapon', 'Required Level: 80'];
     } else if (category === 'Trinket') {
       entry.title = base + ' ' + slot;
-      entry.stats = statLines((TRINKET_BASE[prefix] || {})[slot]);
+      entry.stats = statLines((TRINKET_BASE[prefix] || {})[slot], prefix);
       entry.foot = ['Ascended', 'Trinket', slot, 'Required Level: 80'];
     }
 

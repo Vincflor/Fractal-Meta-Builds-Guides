@@ -1,0 +1,246 @@
+gear:
+  art: assets/scrapper-art.png
+  art_alt: Scrapper
+  buffs:
+  - name: Fractal God
+    icon: icons/gear/fractal-god.png
+    tt: fractal-god
+  - name: Infinite Mist Omnipotion
+    icon: icons/gear/omnipotion.png
+    tt: omnipotion
+  - name: 'Jade Bot Core: Tier 10'
+    icon: icons/gear/jade-bot-core.png
+    tt: jade-bot-core
+  notes:
+  - title: Relic Note
+    anchor: relic
+    match: Relic of Bloodstone
+    body: |
+      <ul>
+      <li>Replace with <span class="tt" data-tt="relic-claw"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Claw</span></span> or <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of Fireworks</span></span> if an encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
+      </ul>
+  stats:
+  - label: Power
+    value: '2730'
+  - label: Toughness
+    value: '1000'
+  - label: Armor
+    value: '2118'
+  - label: Vitality
+    value: '1540'
+  - label: Health
+    value: '21322'
+  - label: Precision
+    value: '1841'
+  - label: Critical Chance
+    value: '45.05%'
+  - label: Ferocity
+    value: '1416'
+  - label: Critical Damage
+    value: '244.4%'
+  - label: Condition Damage
+    value: '0'
+  - label: Healing Power
+    value: '0'
+  - label: Expertise
+    value: '0'
+  - label: Condition Duration
+    value: '0%'
+  - label: Concentration
+    value: '0'
+  - label: Boon Duration
+    value: '0%'
+  - label: Agony Resistance
+    value: '150'
+  - label: Magic Find
+    value: '0'
+  tabs:
+  - num: '#1'
+    label: Main
+    columns:
+    - blocks:
+      - items:
+        - name: Berserker's
+          slot: Helm
+          icon: icons/gear/helm.png
+          tt: b-helm
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Shoulders
+          icon: icons/gear/shoulders.png
+          tt: b-shoulders
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Coat
+          icon: icons/gear/coat.png
+          tt: b-coat
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Gloves
+          icon: icons/gear/gloves.png
+          tt: b-gloves
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Dragon's
+          slot: Leggings
+          icon: icons/gear/leggings.png
+          tt: dr-leggings
+          stat: 1697
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Boots
+          icon: icons/gear/boots.png
+          tt: b-boots
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+    - blocks:
+      - items:
+        - name: Dragon's
+          slot: Backpiece
+          icon: icons/gear/backpiece.png
+          tt: sc-backpiece
+          stat: 1697
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Dragon's
+          slot: Accessory
+          icon: icons/gear/accessory-1.png
+          tt: sc-accessory-1
+          stat: 1697
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Accessory
+          icon: icons/gear/accessory-2.png
+          tt: sc-accessory-2
+          stat: 1077
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Amulet
+          icon: icons/gear/amulet.png
+          tt: sc-amulet
+          stat: 1077
+          subs: []
+        - name: Dragon's
+          slot: Ring
+          icon: icons/gear/ring-1.png
+          tt: sc-ring-1
+          stat: 1697
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Dragon's
+          slot: Ring
+          icon: icons/gear/ring-2.png
+          tt: sc-ring-2
+          stat: 1697
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Relic of Bloodstone
+          slot: Relic
+          icon: icons/gear/relic-bloodstone.png
+          tt: relic-bloodstone
+          subs: []
+    - blocks:
+      - heading: Primary Weapon Set
+      - items:
+        - name: Berserker's Hammer
+          slot: Main Hand
+          icon: icons/gear/hammer.png
+          tt: hammer
+          stat: 1077
+          subs:
+          - tt: sigil-force
+            icon: icons/gear/sigil-force.png
+            text: Superior Sigil of Force
+          - tt: sigil-impact
+            icon: icons/gear/sigil-impact.png
+            text: Superior Sigil of Impact
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+      - heading: Other Items
+      - items:
+        - name: Food
+          slot: null
+          icon: icons/gear/food-steak.png
+          tt: null
+          subs:
+          - tt: food-steak
+            icon: icons/gear/food-steak.png
+            text: Cilantro Lime Sous-Vide Steak
+        - name: Utility
+          slot: null
+          icon: icons/gear/sharpening-stone.png
+          tt: null
+          subs:
+          - tt: sharpening-stone
+            icon: icons/gear/sharpening-stone.png
+            text: Superior Sharpening Stone
