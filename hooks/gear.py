@@ -377,6 +377,7 @@ _ATTR_ICONS = {
     'agony resistance': 'attr-agony-resistance',
     'magic find': 'attr-magic-find',
     'pet attribute bonus': 'attr-profession',
+    'tool belt recharge rate': 'attr-tool-belt',
 }
 
 

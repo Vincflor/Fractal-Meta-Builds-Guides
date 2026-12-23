@@ -25,6 +25,8 @@ The <img class="inline-icon" src="../../icons/overview/scrapper.png" alt=""><spa
 
 The build benefits from slaying potions such as <span class="t-item"><img class="inline-icon" src="../../icons/overview/icebrood-potion.png" alt="">Powerful Potion of Icebrood Slaying</span> and <span class="tt" data-tt="sigil-icebrood-slaying"><img class="inline-icon" src="../../icons/overview/sigil-icebrood-slaying.png" alt=""><span class="t-sigil">Superior Sigil of Icebrood Slaying</span></span> or <span class="tt" data-tt="sigil-night"><img class="inline-icon" src="../../icons/overview/sigil-night.png" alt=""><span class="t-sigil">Superior Sigil of the Night</span></span>.
 
+<img class="inline-icon" src="../../icons/overview/scrapper.png" alt=""><span class="t-skill">Power Scrapper</span> is used in Dark AI, Lonely Tower CM, Solidary Throne CM, Kinfall CM.
+
 ## Equipment { .section-divider }
 
 <!-- gear: power-scrapper -->
@@ -45,15 +47,15 @@ The build benefits from slaying potions such as <span class="t-item"><img class=
 </div>
 <div class="bld-defiance">
 <div class="bld-def-title">Defiance Bar Damage</div>
-<table class="bld-def-table bld-def-table-3">
-<tr><th>Skill</th><th>Defiance Damage</th><th>Source</th></tr>
-<tr><td><span class="tt" data-tt="thunderclap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thunderclap</span></span></td><td><span class="cc" title="Stun"><img class="status-icon" src="../../icons/status/stun.png" alt="">100</span></td><td><img class="inline-icon" src="../../icons/gear/hammer.png" alt="">Hammer</td></tr>
-<tr><td><span class="tt" data-tt="static-shock"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Static Shock</span></span></td><td><span class="cc" title="Stun"><img class="status-icon" src="../../icons/status/stun.png" alt="">200</span></td><td><img class="inline-icon" src="../../icons/overview/a-e-d.png" alt="">A.E.D. Toolbelt</td></tr>
-<tr><td><span class="tt" data-tt="galvanic-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Galvanic Bomb</span></span></td><td><span class="cc" title="Daze"><img class="status-icon" src="../../icons/status/daze.png" alt="">100</span></td><td><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt="">Bomb Kit</td></tr>
-<tr><td><span class="tt" data-tt="magnetic-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Magnetic Bomb</span></span></td><td><span class="cc" title="Knockdown"><img class="status-icon" src="../../icons/status/knockdown.png" alt="">150</span></td><td><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt="">Bomb Kit</td></tr>
-<tr><td><span class="tt" data-tt="big-ol-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Big Ol’ Bomb</span></span></td><td><span class="cc" title="Knockdown"><img class="status-icon" src="../../icons/status/knockdown.png" alt="">300</span></td><td><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt="">Bomb Kit</td></tr>
-<tr><td><span class="tt" data-tt="throw-mine"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Throw Mine</span></span></td><td><span class="cc" title="Stun"><img class="status-icon" src="../../icons/status/stun.png" alt="">200</span></td><td>Utility</td></tr>
-<tr><td><span class="tt" data-tt="supply-crate"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Supply Crate</span></span></td><td><span class="cc" title="Stun"><img class="status-icon" src="../../icons/status/stun.png" alt="">200</span></td><td>Alternate Elite</td></tr>
+<table class="bld-def-table">
+<tr><th>Skill</th><th>Defiance Damage</th></tr>
+<tr><td><span class="tt" data-tt="thunderclap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thunderclap</span></span> (Hammer)</td><td>100 <span class="cc"><img class="status-icon" src="../../icons/status/stun.png" alt="">Stun</span></td></tr>
+<tr><td><span class="tt" data-tt="static-shock"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Static Shock</span></span> (A.E.D. Toolbelt)</td><td>200 <span class="cc"><img class="status-icon" src="../../icons/status/stun.png" alt="">Stun</span></td></tr>
+<tr><td><span class="tt" data-tt="galvanic-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Galvanic Bomb</span></span> (Bomb Kit)</td><td>100 <span class="cc"><img class="status-icon" src="../../icons/status/daze.png" alt="">Daze</span></td></tr>
+<tr><td><span class="tt" data-tt="magnetic-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Magnetic Bomb</span></span> (Bomb Kit)</td><td>150 <span class="cc"><img class="status-icon" src="../../icons/status/knockdown.png" alt="">Knockdown</span></td></tr>
+<tr><td><span class="tt" data-tt="big-ol-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Big Ol’ Bomb</span></span> (Bomb Kit)</td><td>300 <span class="cc"><img class="status-icon" src="../../icons/status/knockdown.png" alt="">Knockdown</span></td></tr>
+<tr><td><span class="tt" data-tt="throw-mine"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Throw Mine</span></span> (Utility)</td><td>200 <span class="cc"><img class="status-icon" src="../../icons/status/stun.png" alt="">Stun</span></td></tr>
+<tr><td><span class="tt" data-tt="supply-crate"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Supply Crate</span></span> (Alternate Elite)</td><td>200 <span class="cc"><img class="status-icon" src="../../icons/status/stun.png" alt="">Stun</span></td></tr>
 </table>
 </div>
 </div>

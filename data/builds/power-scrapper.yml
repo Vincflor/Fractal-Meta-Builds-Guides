@@ -21,25 +21,27 @@ gear:
       </ul>
   stats:
   - label: Power
-    value: '2730'
-  - label: Toughness
-    value: '1000'
-  - label: Armor
-    value: '2118'
-  - label: Vitality
-    value: '1540'
-  - label: Health
-    value: '21322'
-  - label: Precision
-    value: '1841'
-  - label: Critical Chance
-    value: '45.05%'
-  - label: Ferocity
-    value: '1416'
-  - label: Critical Damage
-    value: '244.4%'
-  - label: Condition Damage
+    value: '4238'
+  - label: Tool Belt Recharge Rate
     value: '0'
+  - label: Toughness
+    value: '1225'
+  - label: Armor
+    value: '2399'
+  - label: Vitality
+    value: '1742'
+  - label: Health
+    value: '23342'
+  - label: Precision
+    value: '1852'
+  - label: Critical Chance
+    value: '100.57%'
+  - label: Ferocity
+    value: '1759'
+  - label: Critical Damage
+    value: '267.3%'
+  - label: Condition Damage
+    value: '750'
   - label: Healing Power
     value: '0'
   - label: Expertise
@@ -47,9 +49,9 @@ gear:
   - label: Condition Duration
     value: '0%'
   - label: Concentration
-    value: '0'
+    value: '225'
   - label: Boon Duration
-    value: '0%'
+    value: '15%'
   - label: Agony Resistance
     value: '150'
   - label: Magic Find
