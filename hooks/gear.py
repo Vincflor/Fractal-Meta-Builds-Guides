@@ -684,9 +684,28 @@ def on_page_markdown(markdown, page, config, files):
     return NOTE_MARKER.sub(replace_note, markdown)
 
 
+def _add_body_class(output, class_name):
+    """Add a class to the page's <body> tag without disturbing existing attrs."""
+    def repl(match):
+        attrs = match.group(1)
+        if re.search(r'\bclass="', attrs):
+            attrs = re.sub(
+                r'\bclass="([^"]*)"',
+                lambda cm: 'class="%s %s"' % (cm.group(1), class_name),
+                attrs, count=1)
+        else:
+            attrs = ' class="%s"' % class_name + attrs
+        return '<body%s>' % attrs
+    return re.sub(r'<body\b([^>]*)>', repl, output, count=1, flags=re.IGNORECASE)
+
+
 def on_post_page(output, *, page, config):
     """Show only one Power Soulbeast entry in the sidebar, per language."""
     src = page.file.src_path.replace('\\', '/')
     if src.endswith('power-soulbeast-es.md'):
-        return MAIN_MENU_ITEM.sub('', output, count=1)
-    return SPANISH_MENU_ITEM.sub('', output, count=1)
+        output = MAIN_MENU_ITEM.sub('', output, count=1)
+    else:
+        output = SPANISH_MENU_ITEM.sub('', output, count=1)
+    if src.endswith('power-scrapper.md'):
+        output = _add_body_class(output, 'scrapper-page')
+    return output

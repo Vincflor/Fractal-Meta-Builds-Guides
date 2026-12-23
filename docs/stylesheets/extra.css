@@ -1442,3 +1442,93 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
   border-radius: 3px;
 }
 .gw2a-tooltip-embed a { color: inherit; }
+
+/* ---- Power Scrapper page: copper accent sampled from the Scrapper emblem ---- */
+.scrapper-page .t-skill { color: #e09a5c; }
+.scrapper-page #gt1:checked ~ .gear-tablist label[for="gt1"] .gear-tab-num,
+.scrapper-page #gt2:checked ~ .gear-tablist label[for="gt2"] .gear-tab-num,
+.scrapper-page #gt3:checked ~ .gear-tablist label[for="gt3"] .gear-tab-num,
+.scrapper-page #gt4:checked ~ .gear-tablist label[for="gt4"] .gear-tab-num {
+  border-color: #e09a5c;
+  background: #5a2f17;
+}
+.scrapper-page #gt1:checked ~ .gear-tablist label[for="gt1"],
+.scrapper-page #gt2:checked ~ .gear-tablist label[for="gt2"],
+.scrapper-page #gt3:checked ~ .gear-tablist label[for="gt3"],
+.scrapper-page #gt4:checked ~ .gear-tablist label[for="gt4"] {
+  border-color: #c9763a;
+}
+.scrapper-page #show-inf:checked ~ .gear-tablist label.inf-toggle { color: #fff; border-color: #c9763a; }
+.scrapper-page #show-inf:checked ~ .gear-tablist label.inf-toggle::before {
+  color: #fff;
+  background: #c9763a;
+  border-color: #c9763a;
+}
+.scrapper-page .gear-info-icon {
+  border-color: rgba(240, 189, 133, 0.5);
+  color: #f0bd85;
+}
+.scrapper-page .gear-info-title { color: #f0bd85; }
+.scrapper-page .gear-info-list li::marker { color: rgba(240, 189, 133, 0.7); }
+.scrapper-page .gear-note-btn {
+  color: #f0bd85;
+  background: rgba(240, 189, 133, 0.08);
+  border-color: rgba(240, 189, 133, 0.3);
+}
+.scrapper-page .gear-note-btn:hover {
+  color: #fff;
+  background: rgba(240, 189, 133, 0.18);
+  border-color: rgba(240, 189, 133, 0.55);
+}
+.scrapper-page .gear-note-btn[aria-expanded="true"] {
+  color: #1a0f08;
+  background: #f0bd85;
+  border-color: #f0bd85;
+}
+.scrapper-page .gear-note-panel {
+  background: linear-gradient(180deg, #1f1712, #130e0a);
+  border-color: rgba(240, 189, 133, 0.35);
+}
+.scrapper-page .gear-note-panel-title { color: #f0bd85; }
+.scrapper-page .gear-note-panel-body li::marker { color: rgba(240, 189, 133, 0.7); }
+.scrapper-page .gear-note-panel-body .note-label { color: #f0bd85; }
+.scrapper-page .gear-attr:nth-child(2) .gear-attr-val { color: #e09a5c; }
+.scrapper-page .bld-weapon-note .note-label { color: #f0bd85; }
+.scrapper-page .bld-col > .bld-armory-icon.sel,
+.scrapper-page .bld-col img.sel {
+  box-shadow: 0 0 0 1px #f0bd85, 0 0 0.25rem rgba(240, 189, 133, 0.35);
+}
+.scrapper-page .tt-armory:focus-visible,
+.scrapper-page .skill-strip-armory:focus-visible,
+.scrapper-page .bld-armory-icon:focus-visible {
+  outline: 2px solid #f0bd85;
+}
+.scrapper-page .bld-line {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0) 70%), #4a2a17;
+}
+.scrapper-page .bld-line.tl-1 { background-color: #4a2a17; }
+.scrapper-page .bld-line.tl-2 { background-color: #5a321a; }
+.scrapper-page .bld-line.tl-3 { background-color: #4f2b15; }
+.scrapper-page .bld-line.has-art::after {
+  background: linear-gradient(90deg, rgba(14, 7, 3, 0.68) 0%, rgba(14, 7, 3, 0.35) 45%, rgba(14, 7, 3, 0.08) 72%, rgba(14, 7, 3, 0.02) 100%);
+}
+.scrapper-page .bld-art {
+  background: linear-gradient(160deg, #e0a16d, #b96f36);
+  filter: drop-shadow(0 0 0.18rem rgba(224, 161, 109, 0.28));
+}
+.scrapper-page #rotation-relic-dh:checked ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
+.scrapper-page #rotation-relic-firework:checked ~ .rotation-relic-tabs label[for="rotation-relic-firework"],
+.scrapper-page #rotation-pug:checked ~ .rotation-preset-tabs label[for="rotation-pug"],
+.scrapper-page #rotation-static:checked ~ .rotation-preset-tabs label[for="rotation-static"] {
+  border-color: #c9763a;
+}
+.scrapper-page #rotation-relic-dh:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
+.scrapper-page #rotation-relic-firework:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-firework"],
+.scrapper-page #rotation-pug:focus-visible ~ .rotation-preset-tabs label[for="rotation-pug"],
+.scrapper-page #rotation-static:focus-visible ~ .rotation-preset-tabs label[for="rotation-static"] {
+  outline: 2px solid #e09a5c;
+}
+.scrapper-page .gp-side-title { color: #f0bd85; }
+.scrapper-page .bld-note .note-title { color: #f0bd85; }
+.scrapper-page .bld-note .note-body li::marker { color: rgba(240, 189, 133, 0.7); }
+.scrapper-page .bld-note .note-label { color: #f0bd85; }
