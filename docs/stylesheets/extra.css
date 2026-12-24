@@ -904,14 +904,6 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 @media (max-width: 900px) { .bld-layout, .bld-layout.bld-layout-single { grid-template-columns: 1fr; } }
 .bld-left { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
 .bld-right { display: flex; flex-direction: column; gap: 0.85rem; min-width: 0; }
-.bld-weapon-note { margin-bottom: 0; background: transparent; }
-.bld-weapon-note .note-title { padding: 0.1rem 0 0.2rem; font-size: 1.35rem; font-weight: 700; line-height: 1.2; color: #f0a050; }
-.bld-weapon-note .note-label { margin: 0.55rem 0 0.1rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #e9f5b5; }
-.bld-weapon-note .note-body > .note-label:first-child { margin-top: 0.1rem; }
-.bld-weapon-note .note-body { padding: 0; font-size: 0.95rem; }
-.bld-weapon-note .note-body .inline-icon { width: 1.5rem; height: 1.5rem; margin: 0 0.2rem 0 0; vertical-align: -0.36rem; }
-.bld-weapon-note .skill-strip { gap: 0.45rem; margin: 0.45rem 0; }
-.bld-weapon-note .skill-strip img { width: 2.9rem; height: 2.9rem; }
 .bld-slot:empty { display: none; }
 .bld-note.bld-merged { padding: 0.6rem 0.7rem 0.7rem; margin: 0; background: rgba(0, 0, 0, 0.28); border: 1px solid var(--md-default-fg-color--lightest); border-radius: 3px; }
 .bld-note.bld-merged .bld-slot { margin-bottom: 0.45rem; }
@@ -951,8 +943,15 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .bld-icons > .bld-armory-icon { width: 2.545rem; height: 2.545rem; background: #000; border: 2px solid #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1); }
 .bld-armory-icon > .gw2a-skills-embed,
 .bld-armory-icon > .gw2a-traits-embed { display: block; width: 100% !important; height: 100% !important; }
+.bld-armory-icon .gw2a-skills-embed > div,
 .bld-armory-icon .gw2a-skills-embed > span > div,
-.bld-armory-icon .gw2a-traits-embed > div { width: 100% !important; height: 100% !important; }
+.bld-armory-icon .gw2a-traits-embed > div {
+  width: 100% !important;
+  height: 100% !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
 .bld-armory-icon img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
 .bld-col > .bld-armory-icon { width: 2rem; height: 2rem; background: #000; border: 2px solid #000; opacity: 0.55; filter: grayscale(0.15); transition: opacity 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease; }
 .bld-col > .bld-armory-icon:hover { opacity: 1; filter: none; transform: translateY(-1px); }
@@ -1140,21 +1139,19 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .bld-defiance {
   margin-bottom: 0;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.3));
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 3px;
 }
 .bld-def-title {
-  padding: 0.55rem 0.85rem;
-  font-size: 0.7rem;
+  padding: 0.55rem 0.85rem 0.05rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #f0a050;
-  background: rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  color: #e9f5b5;
 }
-.bld-def-table { display: table; width: 100%; margin: 0; border-collapse: collapse; font-size: 0.87rem; }
+.bld-def-table { display: table; width: 100%; margin: 0; border-collapse: collapse; font-size: 0.86rem; line-height: 1.5; color: var(--md-default-fg-color--light); }
 .bld-def-table th, .bld-def-table td {
   padding: 0.55rem 0.85rem;
   text-align: left;
@@ -1163,7 +1160,8 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 }
 .bld-def-table th { font-weight: 600; color: var(--md-default-fg-color--light); }
 .bld-def-table tr:nth-child(even) td { background: transparent; }
-.bld-def-table tr:last-child td { border-bottom: 0; }
+.bld-def-table tr:first-child th { padding-top: 0.25rem; }
+.bld-def-table tr:last-child td { padding-bottom: 0.65rem; border-bottom: 0; }
 .bld-def-table td:last-child { width: 42%; }
 .bld-def-table .cc { color: #9a8678; }
 .bld-def-table .cnd { color: #e0523a; }
@@ -1402,7 +1400,14 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .skill-strip { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
 .skill-strip-armory { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 2.545rem; height: 2.545rem; background: #000; border: 3px solid #000; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); line-height: 0; }
 .skill-strip-armory > .gw2a-skills-embed { display: block; width: 100% !important; height: 100% !important; }
-.skill-strip-armory .gw2a-skills-embed > span > div { width: 100% !important; height: 100% !important; }
+.skill-strip-armory .gw2a-skills-embed > div,
+.skill-strip-armory .gw2a-skills-embed > span > div {
+  width: 100% !important;
+  height: 100% !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
 .skill-strip-armory img { width: 100%; height: 100%; margin: 0; object-fit: cover; }
 .skill-strip img {
   width: 2.545rem;
@@ -1491,7 +1496,6 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .scrapper-page .gear-note-panel-body li::marker { color: rgba(240, 189, 133, 0.7); }
 .scrapper-page .gear-note-panel-body .note-label { color: #f0bd85; }
 .scrapper-page .gear-attr:nth-child(2) .gear-attr-val { color: #e09a5c; }
-.scrapper-page .bld-weapon-note .note-label { color: #f0bd85; }
 .scrapper-page .bld-col > .bld-armory-icon.sel,
 .scrapper-page .bld-col img.sel {
   box-shadow: 0 0 0 1px #f0bd85, 0 0 0.25rem rgba(240, 189, 133, 0.35);
@@ -1527,6 +1531,7 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
   outline: 2px solid #e09a5c;
 }
 .scrapper-page .gp-side-title { color: #f0bd85; }
-.scrapper-page .bld-note .note-title { color: #f0bd85; }
+.scrapper-page .bld-note .note-title,
+.scrapper-page .bld-def-title { color: #f0bd85; }
 .scrapper-page .bld-note .note-body li::marker { color: rgba(240, 189, 133, 0.7); }
 .scrapper-page .bld-note .note-label { color: #f0bd85; }

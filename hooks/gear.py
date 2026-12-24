@@ -184,10 +184,10 @@ _GEAR_IDS = {
     # weapons
     'hammer': 46763, 'axe-main': 46759, 'axe-off': 46759,
     'sword': 46774, 'warhorn': 46777, 'longbow': 46765, 'staff': 46773,
-    # Scrapper gear: Dragon's leggings + specific ascended trinkets
+    # Scrapper gear: Dragon's leggings + stat-selectable Mist trinkets (same icons as Soulbeast)
     'dr-leggings': 96230,
-    'sc-backpiece': 79837, 'sc-accessory-1': 79745, 'sc-accessory-2': 79444,
-    'sc-amulet': 81169, 'sc-ring-1': 79710, 'sc-ring-2': 81167,
+    'sc-backpiece': 74155, 'sc-accessory-1': 80002, 'sc-accessory-2': 80002,
+    'sc-amulet': 79980, 'sc-ring-1': 79982, 'sc-ring-2': 79982,
     # relics
     'relic-dragonhunter': 100090, 'relic-claw': 103574,
     'relic-director': 109351, 'relic-brawler': 100527,
@@ -608,7 +608,7 @@ def _load(config, name):
 
 def _note_card_html(note):
     title, body = _note_body(note)
-    return ('<div class="bld-weapon-note">'
+    return ('<div class="bld-note bld-weapon-note">'
             '<div class="note-title">%s</div>'
             '<div class="note-body">%s</div></div>' % (title, body))
 

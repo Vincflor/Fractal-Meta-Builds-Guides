@@ -95,6 +95,8 @@ window.TIP_DATA = {
   'rune-dragonhunter': { item: 74978 },
   'relic-bloodstone': { item: 104800 },
   'potion-icebrood': { item: 8889 },
+  'potion-demon': { item: 8886 },
   'sigil-icebrood-slaying': { item: 24651 },
+  'sigil-demon-slaying': { item: 24664 },
   'sigil-night': { item: 36053 },
 };
