@@ -948,6 +948,20 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .bld-armory-icon .gw2a-traits-embed > div {
   width: 100% !important;
   height: 100% !important;
+}
+.bld-armory-icon .gw2a-skills-embed > div,
+.bld-armory-icon .gw2a-skills-embed > span > div,
+.bld-armory-icon .gw2a-traits-embed > div,
+.skill-strip-armory .gw2a-skills-embed > div,
+.skill-strip-armory .gw2a-skills-embed > span > div,
+.tt-armory .gw2a-skills-embed > div,
+.tt-armory .gw2a-skills-embed > span > div,
+.tt-armory .gw2a-items-embed > div,
+.tt-armory .gw2a-items-embed > span > div,
+.tt-armory .gw2a-items-embed > span > div > div,
+.tt-armory .gw2a-traits-embed > div,
+.tt-armory .gw2a-traits-embed > span > div {
+  border: 0 !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -1511,6 +1525,7 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .scrapper-page .bld-line.tl-1 { background-color: #4a2a17; }
 .scrapper-page .bld-line.tl-2 { background-color: #5a321a; }
 .scrapper-page .bld-line.tl-3 { background-color: #4f2b15; }
+.scrapper-page .bld-line.has-art::before { background-size: cover; }
 .scrapper-page .bld-line.has-art::after {
   background: linear-gradient(90deg, rgba(14, 7, 3, 0.68) 0%, rgba(14, 7, 3, 0.35) 45%, rgba(14, 7, 3, 0.08) 72%, rgba(14, 7, 3, 0.02) 100%);
 }

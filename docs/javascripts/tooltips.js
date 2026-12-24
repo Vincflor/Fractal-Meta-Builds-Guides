@@ -322,7 +322,10 @@
       var c = (rev && rev.slots && rev.slots.main && rev.slots.main.content) || '';
       var id = /\|\s*id\s*=\s*(\d+)/i.exec(c);
       if (!id) { return null; }
-      var kind = /\{\{\s*skill infobox/i.test(c) ? 'skills' : /\{\{\s*trait infobox/i.test(c) ? 'traits' : 'items';
+      var kind = /\{\{\s*skill infobox/i.test(c) ? 'skills' :
+        /\{\{\s*trait infobox/i.test(c) ? 'traits' :
+        /\{\{\s*(?:item|weapon|armor|trinket|back item) infobox/i.test(c) ? 'items' : null;
+      if (!kind) { return null; }
       return { kind: kind, id: parseInt(id[1], 10) };
     });
   }
