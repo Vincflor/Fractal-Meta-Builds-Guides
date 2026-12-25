@@ -6,7 +6,10 @@
   var SPEC_ART = {
     beastmastery: '../../assets/spec/beastmastery.png',
     skirmishing: '../../assets/spec/skirmishing.png',
-    soulbeast: '../../assets/spec/soulbeast.png'
+    soulbeast: '../../assets/spec/soulbeast.png',
+    explosives: '../../assets/spec/explosives.png',
+    firearms: '../../assets/spec/firearms.png',
+    scrapper: '../../assets/spec/scrapper.png'
   };
   function getJSON(path) {
     return fetch(API + path).then(function (r) {

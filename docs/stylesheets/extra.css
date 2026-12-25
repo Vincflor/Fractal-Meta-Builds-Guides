@@ -1525,7 +1525,6 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .scrapper-page .bld-line.tl-1 { background-color: #4a2a17; }
 .scrapper-page .bld-line.tl-2 { background-color: #5a321a; }
 .scrapper-page .bld-line.tl-3 { background-color: #4f2b15; }
-.scrapper-page .bld-line.has-art::before { background-size: cover; }
 .scrapper-page .bld-line.has-art::after {
   background: linear-gradient(90deg, rgba(14, 7, 3, 0.68) 0%, rgba(14, 7, 3, 0.35) 45%, rgba(14, 7, 3, 0.08) 72%, rgba(14, 7, 3, 0.02) 100%);
 }
