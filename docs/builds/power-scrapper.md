@@ -25,7 +25,7 @@ The <img class="inline-icon" src="../../icons/overview/scrapper.png" alt=""><spa
 
 The build benefits from slaying potions such as <span class="t-item"><img class="inline-icon" src="../../icons/overview/icebrood-potion.png" alt="">Powerful Potion of Icebrood Slaying</span> or <span class="t-item"><img class="inline-icon" src="../../icons/overview/demon-potion.png" alt="">Powerful Potion of Demon Slaying</span> and <span class="tt" data-tt="sigil-icebrood-slaying"><img class="inline-icon" src="../../icons/overview/sigil-icebrood-slaying.png" alt=""><span class="t-sigil">Superior Sigil of Icebrood Slaying</span></span> or <span class="tt" data-tt="sigil-demon-slaying"><img class="inline-icon" src="../../icons/overview/sigil-demon-slaying.png" alt=""><span class="t-sigil">Superior Sigil of Demon Slaying</span></span> or <span class="tt" data-tt="sigil-night"><img class="inline-icon" src="../../icons/overview/sigil-night.png" alt=""><span class="t-sigil">Superior Sigil of the Night</span></span>.
 
-<img class="inline-icon" src="../../icons/overview/scrapper.png" alt=""><span class="t-skill">Power Scrapper</span> is used in Dark AI, Lonely Tower CM, Solidary Throne CM, Kinfall CM.
+<img class="inline-icon" src="../../icons/overview/scrapper.png" alt=""><span class="t-skill">Power Scrapper</span> is used in Dark AI Early Reflect, Lonely Tower CM, Solidary Throne CM, Kinfall CM.
 
 ## Equipment { .section-divider }
 
