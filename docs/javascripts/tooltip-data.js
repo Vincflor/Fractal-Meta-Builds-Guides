@@ -34,6 +34,7 @@ window.TIP_DATA = {
   'sharpening-stone': { item: 9443 },
   'sigil-force': { item: 24615 },
   'sigil-impact': { item: 24868 },
+  'sigil-bloodlust': { item: 24575 },
   'infusion-mighty': { item: 37131 },
   'sigil-celerity-superior': { item: 24865 },
   'sigil-celerity-major': { item: 24864 },

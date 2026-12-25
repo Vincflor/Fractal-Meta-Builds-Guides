@@ -183,7 +183,8 @@ _GEAR_IDS = {
     'd-amulet': 79980, 'd-ring-1': 79982, 'd-ring-2': 79982,
     # weapons
     'hammer': 46763, 'axe-main': 46759, 'axe-off': 46759,
-    'sword': 46774, 'warhorn': 46777, 'longbow': 46765, 'staff': 46773,
+    'sword': 46774, 'warhorn': 46777, 'longbow': 46765, 'shortbow': 46771,
+    'staff': 46773,
     # Scrapper gear: Dragon's leggings + stat-selectable Mist trinkets (same icons as Soulbeast)
     'dr-leggings': 96230,
     'sc-backpiece': 74155, 'sc-accessory-1': 80002, 'sc-accessory-2': 80002,
@@ -201,6 +202,7 @@ _SUB_IDS = {
     'rune-dragonhunter': 74978,
     'sigil-force': 24615,
     'sigil-impact': 24868,
+    'sigil-bloodlust': 24575,
     'sigil-celerity-superior': 24865,
     'sigil-celerity-major': 24864,
     'sigil-serpent-slaying': 24658,

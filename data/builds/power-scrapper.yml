@@ -228,6 +228,224 @@ gear:
           - tt: infusion-mighty
             icon: icons/gear/infusion-mighty.png
             text: Mighty +9 Agony Infusion
+      - heading: Secondary Weapon Set
+      - items:
+        - name: Berserker's Hammer
+          slot: Main Hand
+          icon: icons/gear/hammer.png
+          tt: hammer
+          stat: 1077
+          subs:
+          - tt: sigil-force
+            icon: icons/gear/sigil-force.png
+            text: Superior Sigil of Force
+          - tt: sigil-bloodlust
+            icon: icons/gear/sigil-bloodlust.png
+            text: Superior Sigil of Bloodlust
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+      - heading: Other Items
+      - items:
+        - name: Food
+          slot: null
+          icon: icons/gear/food-steak.png
+          tt: null
+          subs:
+          - tt: food-steak
+            icon: icons/gear/food-steak.png
+            text: Cilantro Lime Sous-Vide Steak
+        - name: Utility
+          slot: null
+          icon: icons/gear/sharpening-stone.png
+          tt: null
+          subs:
+          - tt: sharpening-stone
+            icon: icons/gear/sharpening-stone.png
+            text: Superior Sharpening Stone
+  - num: '#2'
+    label: Pre-cast
+    stat: 1538
+    info: Must use the same Ascended Bloodlust Hammer as the Main Build
+    columns:
+    - blocks:
+      - items:
+        - name: Diviner's
+          slot: Helm
+          icon: icons/gear/helm.png
+          tt: d-helm
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Shoulders
+          icon: icons/gear/shoulders.png
+          tt: d-shoulders
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Coat
+          icon: icons/gear/coat.png
+          tt: d-coat
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Gloves
+          icon: icons/gear/gloves.png
+          tt: d-gloves
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Leggings
+          icon: icons/gear/leggings.png
+          tt: d-leggings
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Boots
+          icon: icons/gear/boots.png
+          tt: d-boots
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+    - blocks:
+      - items:
+        - name: Diviner's
+          slot: Backpiece
+          icon: icons/gear/backpiece.png
+          tt: d-backpiece
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Accessory
+          icon: icons/gear/accessory-1.png
+          tt: d-accessory-1
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Accessory
+          icon: icons/gear/accessory-2.png
+          tt: d-accessory-2
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Amulet
+          icon: icons/gear/amulet.png
+          tt: d-amulet
+          subs: []
+        - name: Diviner's
+          slot: Ring
+          icon: icons/gear/ring-1.png
+          tt: d-ring-1
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Ring
+          icon: icons/gear/ring-2.png
+          tt: d-ring-2
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Relic of the Claw
+          slot: Relic
+          icon: icons/gear/relic-claw.png
+          tt: relic-claw
+          subs: []
+    - blocks:
+      - heading: Primary Weapon Set
+      - items:
+        - name: Diviner's Short Bow
+          slot: Main Hand
+          icon: icons/gear/shortbow.png
+          tt: shortbow
+          subs:
+          - tt: sigil-celerity-major
+            icon: icons/gear/sigil-celerity-major.png
+            text: Major Sigil of Celerity
+          - tt: sigil-celerity-superior
+            icon: icons/gear/sigil-celerity.png
+            text: Superior Sigil of Celerity
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+      - heading: Secondary Weapon Set
+      - items:
+        - name: Berserker's Hammer
+          slot: Main Hand
+          icon: icons/gear/hammer.png
+          tt: hammer
+          stat: 1077
+          subs:
+          - tt: sigil-force
+            icon: icons/gear/sigil-force.png
+            text: Superior Sigil of Force
+          - tt: sigil-bloodlust
+            icon: icons/gear/sigil-bloodlust.png
+            text: Superior Sigil of Bloodlust
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
       - heading: Other Items
       - items:
         - name: Food

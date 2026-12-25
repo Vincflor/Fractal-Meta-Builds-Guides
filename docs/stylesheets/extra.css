@@ -1233,6 +1233,8 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
   line-height: 1;
 }
 .rotation-opener .inline-icon { width: 1.3rem; height: 1.3rem; vertical-align: -0.3rem; }
+.rotation-icon-only { gap: 0; }
+.rotation-icon-only .gw2a-skills-embed a { display: none !important; }
 .rotation-loops { margin-top: 0.85rem; }
 .rotation-loop { padding: 0; background: transparent; border: 0; }
 .rotation-loop + .rotation-loop { margin-top: 1rem; }
