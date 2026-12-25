@@ -1206,9 +1206,14 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 .rotation-warning-icon { flex: 0 0 auto; width: 1.65rem; height: 1.65rem; margin-top: 0.1rem; color: #d7d9dc; }
 .rotation-warning p { margin: 0; line-height: 1.5; }
 .rotation-opener h3 { margin: 0 0 0.6rem; font-size: 1.1rem; }
+.rotation-relic-rotations > ol + h3 { margin-top: 1.15rem; }
 .rotation-opener .rotation-warning { margin: 0.35rem 0 0.65rem; }
 .rotation-opener .rotation-warning p { margin: 0; }
 .rotation-note .rotation-warning-icon { display: none; }
+.rotation-opener .rotation-tip,
+.rotation-panel-body .rotation-tip { color: var(--md-default-fg-color--light); }
+.rotation-opener .rotation-tip,
+.rotation-panel-body li .rotation-tip { display: block; margin-top: 0.15rem; line-height: 1.4; }
 .rotation-opener ol { margin: 0.35rem 0 0; padding-left: 0; list-style: none; counter-reset: rotation-step; }
 .rotation-opener li { position: relative; margin: 0.3rem 0; padding-left: 1.9rem; font-size: 0.92rem; line-height: 1.45; counter-increment: rotation-step; }
 .rotation-opener li::before {
@@ -1265,20 +1270,29 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
   transition: color 0.15s, border-color 0.15s;
 }
 .rotation-relic-tabs label:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.rotation-relic-tabs-single label,
+.rotation-relic-tabs-single label:hover {
+  cursor: default;
+  color: var(--md-default-fg-color--light);
+  border-color: rgba(255, 255, 255, 0.2);
+}
 #rotation-relic-dh:checked ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
-#rotation-relic-firework:checked ~ .rotation-relic-tabs label[for="rotation-relic-firework"] {
+#rotation-relic-firework:checked ~ .rotation-relic-tabs label[for="rotation-relic-firework"],
+#rotation-relic-bloodstone:checked ~ .rotation-relic-tabs label[for="rotation-relic-bloodstone"] {
   color: #fff;
   border-color: #3f9a4f;
   font-weight: 600;
 }
 #rotation-relic-dh:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
-#rotation-relic-firework:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-firework"] {
+#rotation-relic-firework:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-firework"],
+#rotation-relic-bloodstone:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-bloodstone"] {
   outline: 2px solid #6fce80;
   outline-offset: 2px;
 }
 .rotation-relic-bar { display: none; }
 #rotation-relic-dh:checked ~ .rotation-relic-bars .rotation-relic-dh-skills,
-#rotation-relic-firework:checked ~ .rotation-relic-bars .rotation-relic-firework-skills { display: block; }
+#rotation-relic-firework:checked ~ .rotation-relic-bars .rotation-relic-firework-skills,
+#rotation-relic-bloodstone:checked ~ .rotation-relic-bars .rotation-relic-bloodstone-skills { display: block; }
 .rotation-opener:has(#rotation-relic-dh:checked) .rotation-firework-rotation,
 .rotation-opener:has(#rotation-relic-firework:checked) .rotation-dh-rotation { display: none; }
 .rotation-relic-bar .bld-bar { max-width: 100%; margin: 0; }
@@ -1534,12 +1548,14 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
 }
 .scrapper-page #rotation-relic-dh:checked ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
 .scrapper-page #rotation-relic-firework:checked ~ .rotation-relic-tabs label[for="rotation-relic-firework"],
+.scrapper-page #rotation-relic-bloodstone:checked ~ .rotation-relic-tabs label[for="rotation-relic-bloodstone"],
 .scrapper-page #rotation-pug:checked ~ .rotation-preset-tabs label[for="rotation-pug"],
 .scrapper-page #rotation-static:checked ~ .rotation-preset-tabs label[for="rotation-static"] {
   border-color: #c9763a;
 }
 .scrapper-page #rotation-relic-dh:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
 .scrapper-page #rotation-relic-firework:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-firework"],
+.scrapper-page #rotation-relic-bloodstone:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-bloodstone"],
 .scrapper-page #rotation-pug:focus-visible ~ .rotation-preset-tabs label[for="rotation-pug"],
 .scrapper-page #rotation-static:focus-visible ~ .rotation-preset-tabs label[for="rotation-static"] {
   outline: 2px solid #e09a5c;

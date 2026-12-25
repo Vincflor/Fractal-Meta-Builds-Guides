@@ -167,6 +167,7 @@
     var pSlot = document.querySelector('.bld-slot-pets');
     var dragonhunterSkills = document.querySelector('.rotation-relic-dh-skills');
     var fireworkSkills = document.querySelector('.rotation-relic-firework-skills');
+    var bloodstoneSkills = document.querySelector('.rotation-relic-bloodstone-skills');
     if (bar && dragonhunterSkills && fireworkSkills) {
       dragonhunterSkills.appendChild(bar.cloneNode(true));
       var fireworkBar = bar.cloneNode(true);
@@ -176,6 +177,9 @@
         frostTrap.outerHTML = img(signet.icon, norm(signet, 'skills'));
       }
       fireworkSkills.appendChild(fireworkBar);
+    }
+    if (bar && bloodstoneSkills) {
+      bloodstoneSkills.appendChild(bar.cloneNode(true));
     }
     if (bar && sSlot) { sSlot.appendChild(bar); }
     if (pets && pSlot) { pSlot.appendChild(pets); }
