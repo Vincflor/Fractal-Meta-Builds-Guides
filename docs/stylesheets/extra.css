@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
 /* ============================================================
    Fractal Meta Build Guides - one clean stylesheet.
    Change the number on the next line to resize the WHOLE site
@@ -40,6 +42,7 @@ body::before {
 .md-container, .md-main { background: transparent; }
 
 /* ---- Page width, panels, hidden top bar ---- */
+.md-main__inner { margin-top: 0; }
 .md-grid { max-width: 110rem; }
 .md-content { padding-left: 1.5rem; padding-right: 1.5rem; }
 .md-content__inner {
@@ -58,38 +61,155 @@ body::before {
 }
 .md-content__inner::before { display: none; }
 @media screen and (min-width: 76.25em) {
-  .md-sidebar--primary { padding-top: 0; width: 14rem; }
+  .md-sidebar--primary { padding: 0; width: 300px; }
+  .md-sidebar--primary .md-sidebar__scrollwrap {
+    height: 100vh;
+    margin: 0;
+    overflow-x: hidden;
+  }
   .md-sidebar--primary .md-sidebar__inner {
-    background: rgba(10, 14, 20, 0.9);
-    border: 1px solid var(--md-default-fg-color--lightest);
-    padding: 0.9rem 0.55rem;
+    padding: 0;
+    width: 300px;
   }
   .md-header, [data-md-component="header"] { display: none !important; }
   .md-sidebar { top: 0 !important; }
 }
-.md-sidebar--primary .md-nav__title {
-  height: auto;
-  padding: 0.4rem 0.5rem 0.7rem;
-  font-size: 0.96rem;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
+
+/* ---- Build menu ---- */
+.build-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  padding: 16px;
+  overflow: hidden;
+  font-family: Inter, sans-serif;
+  font-size: 14px;
+  line-height: normal;
+  color: #d5d9e0;
+  background: #0d0f14;
+}
+.build-menu__title {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: normal;
   color: #fff;
 }
-.md-sidebar--primary .md-nav__link {
-  margin-top: 0;
-  padding: 0.32rem 0.5rem;
-  font-size: 0.93rem;
-  line-height: 1.4;
+.build-menu__search {
+  flex: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+  color: #d5d9e0;
+  background: #161a22;
+  border: 1px solid #2b303b;
+  border-radius: 10px;
 }
-.md-sidebar--primary .md-nav--secondary { border-left: 0 !important; }
-.md-sidebar--primary .md-nav .md-nav .md-nav__link { font-size: 0.86rem; }
-.md-sidebar--primary .md-nav__item { padding: 0.06rem 0; }
-.md-sidebar--primary .md-nav--secondary .md-nav__list .md-nav__link { font-size: 0.78rem; }
-.md-sidebar--primary .md-nav--secondary .md-nav__link--active {
-  box-shadow: inset 2px 0 0 #5488e8;
+.build-menu__search::placeholder { color: #8b93a1; opacity: 1; }
+.build-menu__search:focus-visible {
+  border-color: #7aa2ff;
+  outline: none;
 }
-.md-sidebar--primary .md-nav__link > svg { width: 1.35em; height: 1.35em; min-width: 1.35em; }
+.build-menu__cats { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.build-menu__cat { flex: none; }
+.build-menu__cat[hidden],
+.build-menu__link[hidden],
+.build-menu__tabs[hidden] { display: none !important; }
+.build-menu__cat-summary {
+  display: flex;
+  flex: none;
+  gap: 6px;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #9aa1ad;
+  cursor: pointer;
+  list-style: none;
+}
+.build-menu__cat-summary::-webkit-details-marker { display: none; }
+.build-menu__cat-summary::marker { content: ""; }
+.build-menu__cat-summary .ch { margin-left: auto; }
+.build-menu__cat:not([open]) .ch { transform: rotate(-90deg); }
+.build-menu__link {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  align-items: center;
+  min-height: 40px;
+  color: #d5d9e0;
+  text-decoration: none;
+}
+a.build-menu__link:hover { color: #7aa2ff; }
+.build-menu__link.is-unavailable { cursor: default; }
+.build-menu__icon {
+  display: block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.build-menu__name { flex: 1; line-height: 1.35; }
+.build-menu__status {
+  flex: none;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.build-menu__status.is-up-to-date { background: #3ddc84; }
+.build-menu__status.is-outdated { border: 3px solid #ff5c5c; }
+.build-menu__link.is-active {
+  margin: 0 -8px;
+  padding: 0 8px;
+  color: #7aa2ff;
+  background: #1b2745;
+  border-radius: 8px;
+}
+.build-menu__tabs {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  margin-left: 6px;
+  border-left: 1px solid #2b303b;
+}
+.build-menu__tab {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding-left: 17px;
+  font-size: 13px;
+  color: #b4bac6;
+  text-decoration: none;
+}
+.build-menu__tab:hover { color: #7aa2ff; }
+.build-menu__tab.is-active {
+  color: #7aa2ff;
+  box-shadow: inset 2px 0 #7aa2ff;
+}
+@media screen and (max-width: 76.234375em) {
+  [dir="ltr"] .md-sidebar--primary { left: -300px; width: 300px; padding: 0; }
+  .md-sidebar--primary .md-sidebar__inner { padding: 0; }
+  [data-md-toggle="drawer"]:checked ~ .md-container .md-sidebar--primary {
+    transform: translateX(300px);
+  }
+  .build-menu {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
 @media screen and (min-width: 60em) {
   .md-sidebar--secondary { padding-top: 0; }
   .md-sidebar--secondary .md-sidebar__inner {

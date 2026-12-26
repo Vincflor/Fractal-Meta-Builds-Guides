@@ -1,0 +1,47 @@
+{% set current_src = page.file.src_uri if page and page.file else '' %}
+<nav class="md-nav md-nav--primary build-menu" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <h1 class="build-menu__title">Fractal Meta Build Guides</h1>
+  <input class="build-menu__search" type="search" aria-label="Search builds" placeholder="Search builds…" autocomplete="off">
+  <div class="build-menu__cats">
+    {% for category in config.extra.build_menu %}
+      <details class="build-menu__cat"{% if category.open %} open{% endif %} data-default-open="{{ 'true' if category.open else 'false' }}">
+        <summary class="build-menu__cat-summary">
+          <span>{{ category.name }}</span>
+          <span class="ch" aria-hidden="true">▾</span>
+        </summary>
+        {% for build in category.builds %}
+          {% set is_active = build.pages and current_src in build.pages %}
+          {% if build.url %}
+            <a class="build-menu__link{% if is_active %} is-active{% endif %}" href="{% if is_active %}{{ page.url | url }}{% else %}{{ build.url | url }}{% endif %}" data-build-menu-item{% if is_active %} aria-current="page"{% endif %}>
+          {% else %}
+            <span class="build-menu__link is-unavailable" data-build-menu-item title="Guide not available yet" aria-disabled="true">
+          {% endif %}
+            <img class="build-menu__icon" src="{{ build.icon | url }}" alt="" width="14" height="14">
+            <span class="build-menu__name">{{ build.name }}</span>
+            {% if build.status == 'up-to-date' %}
+              <span class="build-menu__status is-up-to-date" role="img" aria-label="Up to date" title="Up to date"></span>
+            {% elif build.status == 'outdated' %}
+              <span class="build-menu__status is-outdated" role="img" aria-label="Outdated" title="Outdated"></span>
+            {% endif %}
+          {% if build.url %}
+            </a>
+          {% else %}
+            </span>
+          {% endif %}
+          {% if is_active and page.toc %}
+            {% set toc_items = page.toc %}
+            {% set first_toc = toc_items | first %}
+            {% if first_toc and first_toc.level == 1 %}
+              {% set toc_items = first_toc.children %}
+            {% endif %}
+            <div class="build-menu__tabs">
+              {% for toc in toc_items %}
+                <a class="build-menu__tab" href="#{{ toc.id }}">{{ toc.title | striptags }}</a>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endfor %}
+      </details>
+    {% endfor %}
+  </div>
+</nav>

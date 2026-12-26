@@ -16,6 +16,7 @@ extra_javascript:
   - javascripts/gear-notes.js
   - javascripts/armory-loader.js
   - javascripts/section-nav.js
+  - javascripts/build-menu.js
 hooks:
   - hooks/gear.py
 markdown_extensions:
@@ -30,3 +31,70 @@ nav:
     - Power Soulbeast: builds/power-soulbeast.md
     - Power Soulbeast: builds/power-soulbeast-es.md
     - Power Scrapper: builds/power-scrapper.md
+
+extra:
+  build_menu:
+    - name: Dps
+      open: true
+      builds:
+        - name: Condition Specter
+          icon: icons/builds/specter.png
+          status: up-to-date
+        - name: Condition Harbinger
+          icon: icons/builds/harbinger.png
+          status: up-to-date
+        - name: Dark AI Late Reflect Virtuoso
+          icon: icons/builds/virtuoso.png
+          status: outdated
+        - name: Power Scrapper
+          icon: icons/builds/scrapper.png
+          status: up-to-date
+          url: builds/power-scrapper/
+          pages:
+            - builds/power-scrapper.md
+        - name: Power Dragonhunter
+          icon: icons/builds/dragonhunter.png
+          status: outdated
+        - name: Power Soulbeast
+          icon: icons/builds/soulbeast.png
+          status: up-to-date
+          url: builds/power-soulbeast/
+          pages:
+            - builds/power-soulbeast.md
+            - builds/power-soulbeast-es.md
+    - name: Alacrity Dps
+      open: true
+      builds:
+        - name: Condition Alacrity Specter
+          icon: icons/builds/specter.png
+          status: up-to-date
+        - name: Power Alacrity Amalgam
+          icon: icons/builds/amalgam.png
+          status: up-to-date
+        - name: Power Alacrity Renegade
+          icon: icons/builds/renegade.png
+          status: up-to-date
+    - name: Quickness Dps
+      open: true
+      builds:
+        - name: Condition Quickness Harbinger
+          icon: icons/builds/harbinger.png
+          status: up-to-date
+        - name: Power Quickness Scrapper
+          icon: icons/builds/scrapper.png
+          status: up-to-date
+    - name: Support
+      open: true
+      builds:
+        - name: Heal Quickness Troubadour/Chronomancer
+          icon: icons/builds/troubadour.png
+          status: up-to-date
+        - name: Heal Alacrity Paragon
+          icon: icons/builds/paragon.png
+          status: outdated
+    - name: Niche
+      open: true
+      builds:
+        - name: Gluttony Willbender
+          icon: icons/builds/willbender.png
+          status: up-to-date

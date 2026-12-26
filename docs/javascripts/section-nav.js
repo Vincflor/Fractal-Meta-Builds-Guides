@@ -4,12 +4,12 @@
   var THRESHOLD = 0.5;
 
   function init() {
-    var nav = document.querySelector('.md-nav--secondary');
+    var nav = document.querySelector('.build-menu__tabs');
     var article = document.querySelector('.md-content__inner');
     if (!nav || !article) { return; }
 
     var links = Array.prototype.slice.call(
-      nav.querySelectorAll('.md-nav__link[href^="#"]')
+      nav.querySelectorAll('.build-menu__tab[href^="#"]')
     );
     var entries = [];
     Array.prototype.forEach.call(links, function (link) {
@@ -68,8 +68,13 @@
       applying = true;
       links.forEach(function (item) {
         var active = item === link;
-        if (item.classList.contains('md-nav__link--active') !== active) {
-          item.classList.toggle('md-nav__link--active', active);
+        if (item.classList.contains('is-active') !== active) {
+          item.classList.toggle('is-active', active);
+        }
+        if (active) {
+          item.setAttribute('aria-current', 'location');
+        } else {
+          item.removeAttribute('aria-current');
         }
       });
       applying = false;
