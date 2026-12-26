@@ -17,7 +17,7 @@ gear:
     match: Relic of Bloodstone
     body: |
       <ul>
-      <li>Replace with <span class="tt" data-tt="relic-claw"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Claw</span></span> or <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of Fireworks</span></span> if an encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
+      <li>Swap to <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of Fireworks</span></span> if you want to kill small adds faster. (e.g. Kinfall CM, Solidary Throne CM).</li>
       </ul>
   - title: Impact Sigil Note
     anchor: sigil

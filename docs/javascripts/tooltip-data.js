@@ -104,6 +104,7 @@ window.TIP_DATA = {
   'equalizing-blow': { skill: 30489 },
   'function-gyro': { skill: 56920 },
   'medic-gyro': { skill: 30357 },
+  'shredder-gyro': { skill: 29921 },
   'artillery-barrage': { skill: 12343 },
   'warband-support': { skill: 12340 },
   'fire-elemental-powder': { item: 8702 },

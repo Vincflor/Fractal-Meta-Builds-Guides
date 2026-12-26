@@ -35,6 +35,15 @@ The build benefits from slaying potions such as <span class="t-item"><img class=
 
 <div class="bld-layout bld-layout-single">
 <div class="bld-left">
+<div class="bld-note bld-merged">
+<div class="bld-slot bld-slot-skills"></div>
+<div class="note-body">
+<ul>
+<li>Swap <span class="tt" data-tt="a-e-d"><img class="inline-icon" src="../../icons/overview/a-e-d.png" alt=""><span class="t-skill">A.E.D.</span></span> to <span class="tt" data-tt="medic-gyro"><img class="inline-icon" src="../../icons/gameplay/medic-gyro.png" alt=""><span class="t-skill">Medic Gyro</span></span> and <span class="tt" data-tt="supply-crate"><img class="inline-icon" src="../../icons/overview/supply-crate.png" alt=""><span class="t-skill">Supply Crate</span></span> to <span class="tt" data-tt="artillery-barrage"><img class="inline-icon" src="../../icons/gameplay/artillery-barrage.png" alt=""><span class="t-skill">Artillery Barrage</span></span> for Dark AI.</li>
+<li>Swap <span class="tt" data-tt="bomb-kit"><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt=""><span class="t-skill">Bomb Kit</span></span> to <span class="tt" data-tt="shredder-gyro"><img class="inline-icon" src="../../icons/gameplay/shredder-gyro.png" alt=""><span class="t-skill">Shredder Gyro</span></span> if you want to kill small adds faster. (e.g. Kinfall CM, Solidary Throne CM).</li>
+</ul>
+</div>
+</div>
 <div class="bld-auto" data-build="[&DQMGOyYfKz0qDyoPhgCGAAcBBwEmASYBiQGJAQAAAAAAAAAAAAAAAAAAAAABMwAA]">Loading build…</div>
 <div class="bld-note">
 <div class="note-title">Situational Trait Options</div>
