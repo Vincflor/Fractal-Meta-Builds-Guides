@@ -19,6 +19,28 @@ gear:
       <ul>
       <li>Replace with <span class="tt" data-tt="relic-claw"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of the Claw</span></span> or <span class="tt" data-tt="relic-firework"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Relic of Fireworks</span></span> if an encounter requires you to kill adds (e.g. Arkk, MAMA).</li>
       </ul>
+  - title: Impact Sigil Note
+    anchor: sigil
+    when: '#1'
+    body: |
+      <ul>
+      <li>Swap to <span class="tt" data-tt="sigil-night"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of the Night</span></span> for Dark AI, <span class="tt" data-tt="sigil-demon-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Demon Slaying</span></span> at Eparch/The Eternal Tyrant, or <span class="tt" data-tt="sigil-icebrood-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Icebrood Slaying</span></span> for Kinfall.</li>
+      </ul>
+  - title: Force Sigil Note
+    anchor: sigil-force
+    when: '#1'
+    group: Primary Weapon Set
+    item: Berserker's Hammer
+    body: |
+      <ul>
+      <li>Swap to <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> for Dark AI.</li>
+      </ul>
+  - title: Utility Note
+    anchor: utility
+    body: |
+      <ul>
+      <li>Swap to <span class="tt" data-tt="potion-demon"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Powerful Potion of Demon Slaying</span></span> at Eparch/The Eternal Tyrant or <span class="tt" data-tt="potion-icebrood"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-item">Powerful Potion of Ice Brood Slaying</span></span> for Kinfall.</li>
+      </ul>
   stats:
   - label: Power
     value: '4238'

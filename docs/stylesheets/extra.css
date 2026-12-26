@@ -222,6 +222,20 @@ span.tt-armory:not(.trait-icon):not(.gear-sub-name) .gw2a-traits-embed > span {
   text-decoration: none !important;
   pointer-events: none;
 }
+/* Item tooltip labels stay in the text flow so they wrap naturally at line end. */
+span.tt-armory.t-item,
+span.tt-armory.t-sigil {
+  display: inline;
+}
+span.tt-armory.t-item > .gw2a-items-embed,
+span.tt-armory.t-sigil > .gw2a-items-embed {
+  display: inline !important;
+  width: auto !important;
+}
+span.tt-armory.t-item > .gw2a-items-embed > span,
+span.tt-armory.t-sigil > .gw2a-items-embed > span {
+  display: inline !important;
+}
 .tt-armory.trait-icon,
 .bld-note .note-body .tt-armory.trait-icon {
   display: block;

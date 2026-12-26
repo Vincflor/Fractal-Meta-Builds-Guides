@@ -58,8 +58,7 @@ def _sub_classes(tt):
     return classes
 
 
-def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact',
-                  name_note='', tab_stat=None):
+def _item_content(item, prefix, sub_notes=None, name_note='', tab_stat=None):
     """Everything inside an item row, without the row wrapper."""
     item_id, upgrades, infusions = _item_armory(item)
     stat = _item_stat(item, tab_stat)
@@ -96,8 +95,8 @@ def _item_content(item, prefix, sub_note=None, sub_note_tt='sigil-impact',
                 out.append('%s' % _esc(sub.get('text')))
         else:
             out.append('%s' % _esc(sub.get('text')))
-        if sub_note and stt == sub_note_tt:
-            out.append(sub_note)
+        if sub_notes and stt in sub_notes:
+            out.append(sub_notes[stt])
         out.append('</div>')
     out.append('</div>')
     return ''.join(out)
@@ -114,11 +113,10 @@ def _item_classes(item):
     return classes
 
 
-def _item_html(item, prefix, sub_note=None, sub_note_tt='sigil-impact',
-               name_note='', tab_stat=None):
+def _item_html(item, prefix, sub_notes=None, name_note='', tab_stat=None):
     return '<div class="%s">%s</div>' % (
         _item_classes(item),
-        _item_content(item, prefix, sub_note, sub_note_tt, name_note, tab_stat))
+        _item_content(item, prefix, sub_notes, name_note, tab_stat))
 
 
 def _buff_html(buff, prefix):
@@ -420,6 +418,27 @@ def _note_lookup(notes, anchor):
     return None
 
 
+def _weapon_sub_note(notes, sub_tt, group_heading, item):
+    """Find a note attached to a weapon upgrade (e.g. sigil-impact or sigil-force)."""
+    item_name = (item.get('name') or '').strip()
+    for note in notes or []:
+        anchor = note.get('anchor') or ''
+        if anchor == 'sigil':
+            target_tt = 'sigil-impact'
+        elif anchor.startswith('sigil-'):
+            target_tt = anchor
+        else:
+            continue
+        if target_tt != sub_tt:
+            continue
+        if note.get('group') and (group_heading or '').strip() != note.get('group'):
+            continue
+        if note.get('item') and item_name != note.get('item'):
+            continue
+        return note
+    return None
+
+
 def _note_body(note):
     title = _esc(note.get('title') or 'Note')
     body = (note.get('body') or '').strip().replace('\n', ' ')
@@ -470,7 +489,6 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1,
     consumables.extend(relics)
 
     note_list = _notes_for_tab(notes, tab.get('num'))
-    sigil_note = _note_lookup(note_list, 'sigil')
     tab_stat = tab.get('stat')
 
     out = []
@@ -492,20 +510,25 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1,
     out.append('<div class="gear-weapons">')
     if weapon_groups:
         inner = []
-        sigil_count = 0
+        sub_note_count = 0
         for gi, group in enumerate(weapon_groups):
             if gi > 0:
                 inner.append('<div class="gear-group-gap" aria-hidden="true"></div>')
+            group_heading = group.get('heading') or ''
             for item in group['items']:
-                sub_note = None
-                has_impact = any((s.get('tt') or '') == 'sigil-impact'
-                                 for s in item.get('subs') or [])
-                if sigil_note and has_impact:
-                    sigil_count += 1
-                    note_id = 'gn%d-sigil-%d' % (panel_index, sigil_count)
-                    sub_note = _note_button(sigil_note, note_id)
-                    note_panels.append(_note_panel(sigil_note, note_id))
-                inner.append(_item_html(item, prefix, sub_note=sub_note,
+                sub_notes = {}
+                for sub in item.get('subs') or []:
+                    stt = sub.get('tt') or ''
+                    note = _weapon_sub_note(note_list, stt, group_heading, item)
+                    if not note:
+                        continue
+                    sub_note_count += 1
+                    raw_anchor = note.get('anchor') or 'sigil'
+                    anchor = 'sigil' if raw_anchor == 'sigil' else raw_anchor.replace('sigil-', '')
+                    note_id = 'gn%d-%s-%d' % (panel_index, anchor, sub_note_count)
+                    sub_notes[stt] = _note_button(note, note_id)
+                    note_panels.append(_note_panel(note, note_id))
+                inner.append(_item_html(item, prefix, sub_notes=sub_notes,
                                         tab_stat=tab_stat))
         out.append(_box_html('', ''.join(inner)))
     out.append('</div>')
