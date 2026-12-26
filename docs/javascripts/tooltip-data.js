@@ -100,6 +100,8 @@ window.TIP_DATA = {
   'freeze-grenade': { skill: 5809 },
   'poison-grenade': { skill: 5806 },
   'positive-strike': { skill: 30501 },
+  'negative-bash': { skill: 29785 },
+  'equalizing-blow': { skill: 30489 },
   'function-gyro': { skill: 56920 },
   'medic-gyro': { skill: 30357 },
   'artillery-barrage': { skill: 12343 },
