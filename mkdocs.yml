@@ -39,10 +39,10 @@ extra:
       builds:
         - name: Condition Specter
           icon: icons/builds/specter.png
-          status: up-to-date
+          status: outdated
         - name: Condition Harbinger
           icon: icons/builds/harbinger.png
-          status: up-to-date
+          status: outdated
         - name: Dark AI Late Reflect Virtuoso
           icon: icons/builds/virtuoso.png
           status: outdated
@@ -67,28 +67,28 @@ extra:
       builds:
         - name: Condition Alacrity Specter
           icon: icons/builds/specter.png
-          status: up-to-date
+          status: outdated
         - name: Power Alacrity Amalgam
           icon: icons/builds/amalgam.png
-          status: up-to-date
+          status: outdated
         - name: Power Alacrity Renegade
           icon: icons/builds/renegade.png
-          status: up-to-date
+          status: outdated
     - name: Quickness Dps
       open: true
       builds:
         - name: Condition Quickness Harbinger
           icon: icons/builds/harbinger.png
-          status: up-to-date
+          status: outdated
         - name: Power Quickness Scrapper
           icon: icons/builds/scrapper.png
-          status: up-to-date
+          status: outdated
     - name: Support
       open: true
       builds:
         - name: Heal Quickness Troubadour/Chronomancer
           icon: icons/builds/troubadour.png
-          status: up-to-date
+          status: outdated
         - name: Heal Alacrity Paragon
           icon: icons/builds/paragon.png
           status: outdated
@@ -97,4 +97,4 @@ extra:
       builds:
         - name: Gluttony Willbender
           icon: icons/builds/willbender.png
-          status: up-to-date
+          status: outdated
