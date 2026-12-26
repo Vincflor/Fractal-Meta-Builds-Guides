@@ -44,15 +44,14 @@ body::before {
 
 /* ---- Page width, floating content island, hidden top bar ---- */
 .md-main__inner { margin: 0; max-width: none; }
-.md-grid { max-width: 110rem; }
+.md-grid { max-width: none; }
 .md-content { padding: 12px 14px 22px; background: transparent; }
 .md-content__inner {
-  background: rgba(10, 14, 20, 0.86);
+  background: #0b1018;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 18px;
-  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
-  backdrop-filter: blur(4px);
-  max-width: 72rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  max-width: 90rem;
   margin-top: 0;
   margin-bottom: 1.25rem;
   margin-left: auto !important;
@@ -77,8 +76,7 @@ body::before {
   }
   .md-header, [data-md-component="header"] { display: none !important; }
   .md-sidebar { top: 0 !important; }
-  .md-content { padding: 20px 26px 30px 24px; }
-  [dir="ltr"] .md-content__inner { margin-left: 0 !important; margin-right: auto !important; }
+  .md-content { padding: 20px 24px 30px; }
 }
 
 /* Keep the sidebar scrollbar neutral instead of accent-highlighting on hover. */
@@ -149,19 +147,6 @@ body::before {
   border-color: #7aa2ff;
   outline: none;
 }
-.build-menu__legend {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 12px;
-  padding: 7px 2px 1px;
-  font-size: 10px;
-  line-height: 1.2;
-  color: #7e8694;
-}
-.build-menu__legend-item { display: inline-flex; align-items: center; gap: 5px; }
-.build-menu__legend-item:hover .build-menu__status.is-up-to-date { background: #2dbd72; }
-.build-menu__legend-item:hover .build-menu__status.is-outdated { border-color: #d94848; }
 .build-menu__cats { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .build-menu__cat { flex: none; }
 .build-menu__cat[hidden],
@@ -257,7 +242,7 @@ a.build-menu__link:hover { color: #7aa2ff; }
   flex: none;
   flex-direction: column;
   margin-left: 6px;
-  border-left: 1px solid #2b303b;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 .build-menu__tab {
   display: flex;
@@ -268,8 +253,8 @@ a.build-menu__link:hover { color: #7aa2ff; }
   color: #b4bac6;
   text-decoration: none;
 }
-.build-menu__tab:hover { color: #7aa2ff; }
-.build-menu__tab.is-active { color: #7aa2ff; }
+.build-menu__tab:hover { color: #fff; }
+.build-menu__tab.is-active { color: #fff; font-weight: 500; }
 @media screen and (max-width: 76.234375em) {
   [dir="ltr"] .md-sidebar--primary { left: -264px; width: 264px; padding: 0; }
   .md-sidebar--primary .md-sidebar__inner { padding: 0; }

@@ -2,10 +2,6 @@
 <nav class="md-nav md-nav--primary build-menu" aria-label="{{ lang.t('nav') }}" data-md-level="0">
   <h1 class="build-menu__title">Fractal Meta Build Guides</h1>
   <input class="build-menu__search" type="search" aria-label="Search builds" placeholder="Search builds…" autocomplete="off">
-  <div class="build-menu__legend" aria-label="Guide status">
-    <span class="build-menu__legend-item"><span class="build-menu__status is-up-to-date" aria-hidden="true"></span>Up to date</span>
-    <span class="build-menu__legend-item"><span class="build-menu__status is-outdated" aria-hidden="true"></span>Outdated</span>
-  </div>
   <div class="build-menu__cats">
     {% for category in config.extra.build_menu %}
       <details class="build-menu__cat"{% if category.open %} open{% endif %} data-default-open="{{ 'true' if category.open else 'false' }}">
