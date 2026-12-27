@@ -789,9 +789,29 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   height: 1.2rem;
   object-fit: contain;
 }
+.gear-attr-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 0.02rem;
+}
+.gear-attr-name {
+  overflow: hidden;
+  color: #8e979f;
+  font-size: 0.56rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .gear-attr-val {
   color: #aaa;
   font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.05;
   font-variant-numeric: tabular-nums;
   text-align: left;
   white-space: nowrap;

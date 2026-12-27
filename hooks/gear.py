@@ -381,6 +381,22 @@ _ATTR_ICONS = {
 }
 
 
+_ATTR_SHORT = {
+    'critical chance': 'Crit. Chance',
+    'critical damage': 'Crit. Damage',
+    'condition damage': 'Cond. Damage',
+    'condition duration': 'Cond. Duration',
+    'pet attribute bonus': 'Pet Bonus',
+    'tool belt recharge rate': 'Belt Recharge',
+    'agony resistance': 'Agony Resist.',
+}
+
+
+def _attr_label(label):
+    key = (label or '').strip().lower()
+    return _ATTR_SHORT.get(key, label or '')
+
+
 def _attr_icon(label, prefix):
     key = (label or '').strip().lower()
     name = _ATTR_ICONS.get(key, 'attr-power')
@@ -391,9 +407,12 @@ def _attr_icon(label, prefix):
 def _stats_html(stats, prefix):
     rows = ''.join(
         '<div class="gear-attr" title="%s">%s'
-        '<span class="gear-attr-val">%s</span></div>' %
+        '<span class="gear-attr-text">'
+        '<span class="gear-attr-name">%s</span>'
+        '<span class="gear-attr-val">%s</span></span></div>' %
         (_esc(s.get('label')),
          _attr_icon(s.get('label'), prefix),
+         _esc(_attr_label(s.get('label'))),
          _esc(s.get('value')))
         for s in stats)
     return ('<div class="gear-box gear-attributes">'
