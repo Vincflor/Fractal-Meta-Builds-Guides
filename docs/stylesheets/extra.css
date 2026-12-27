@@ -84,8 +84,6 @@ body::before {
   background: transparent;
 }
 .md-sidebar--primary .md-sidebar__scrollwrap {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
@@ -111,14 +109,13 @@ body::before {
   gap: 2px;
   box-sizing: border-box;
   width: 100%;
-  min-height: 100vh;
   padding: 16px 16px 120px;
   overflow: hidden;
   font-family: Inter, sans-serif;
   font-size: 14px;
   line-height: normal;
   color: #d5d9e0;
-  background: #0d0f14;
+  background: linear-gradient(to bottom, #0d0f14 calc(100% - 120px), rgba(13, 15, 20, 0));
   border-right: 1px solid rgba(255, 255, 255, 0.05);
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
@@ -280,8 +277,9 @@ a.build-menu__link:hover { color: #7aa2ff; }
   }
   .build-menu {
     position: absolute;
-    inset: 0;
-    height: 100%;
+    inset: 0 0 auto 0;
+    height: auto;
+    max-height: 100%;
     min-height: 0;
     overflow-y: auto;
     border-right: 0;

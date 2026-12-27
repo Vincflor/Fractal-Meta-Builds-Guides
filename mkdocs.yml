@@ -61,6 +61,11 @@ extra:
           url: builds/power-scrapper/
           pages:
             - builds/power-scrapper.md
+        - name: Gluttony Willbender
+          icon: icons/builds/willbender.png
+          status: outdated
+          subtitles:
+            - Fractal 100
         - name: Power Dragonhunter
           icon: icons/builds/dragonhunter.png
           status: outdated
@@ -109,21 +114,23 @@ extra:
     - name: Support
       open: true
       builds:
+        - name: Celestial Heal Quickness Troubadour
+          icon: icons/builds/troubadour.png
+          status: outdated
+          subtitles:
+            - Fractal 99
         - name: Heal Quickness Troubadour/Chronomancer
           icon: icons/builds/troubadour.png
           status: outdated
           subtitles:
             - All Fractal
+        - name: Celestial Heal Alacrity Specter
+          icon: icons/builds/specter.png
+          status: outdated
+          subtitles:
+            - Fractal 99
         - name: Heal Alacrity Paragon
           icon: icons/builds/paragon.png
           status: outdated
           subtitles:
             - All Fractal
-    - name: Niche
-      open: true
-      builds:
-        - name: Gluttony Willbender
-          icon: icons/builds/willbender.png
-          status: outdated
-          subtitles:
-            - Fractal 100
