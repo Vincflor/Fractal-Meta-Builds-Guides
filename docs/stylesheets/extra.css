@@ -314,7 +314,7 @@ a.build-menu__link:hover { color: #7aa2ff; }
 .build-header > p:first-child { grid-row: 1 / 3; margin: 0; line-height: 0; }
 .build-header .build-icon { width: 2.909rem; height: 2.909rem; display: block; }
 .build-header .build-icon svg { width: 100%; height: 100%; max-height: none; }
-.build-header h1 { grid-column: 2; grid-row: 1; margin: 0; font-weight: 400; line-height: 1.1; color: #fff; }
+.build-header h1 { grid-column: 2; grid-row: 1; margin: 0; font-family: inherit; font-weight: 400; line-height: 1.1; letter-spacing: normal; color: inherit; }
 .build-header .build-sub { grid-column: 2; grid-row: 2; margin: 0.2rem 0 0; font-weight: 700; }
 .build-header .lang-select {
   grid-column: 3;
