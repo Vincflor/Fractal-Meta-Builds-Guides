@@ -80,7 +80,12 @@ body::before {
 }
 
 /* Keep the sidebar scrollbar neutral instead of accent-highlighting on hover. */
+.md-sidebar--primary {
+  background: transparent;
+}
 .md-sidebar--primary .md-sidebar__scrollwrap {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 120px), transparent);
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
 }
@@ -107,7 +112,7 @@ body::before {
   box-sizing: border-box;
   width: 100%;
   min-height: 100vh;
-  padding: 16px;
+  padding: 16px 16px 120px;
   overflow: hidden;
   font-family: Inter, sans-serif;
   font-size: 14px;
@@ -189,6 +194,12 @@ a.build-menu__link:hover { color: #7aa2ff; }
   object-fit: contain;
 }
 .build-menu__name { flex: 1; line-height: 1.35; }
+.build-menu__subtitle {
+  display: block;
+  font-size: 11px;
+  line-height: 1.35;
+  color: #9aa1ad;
+}
 .build-menu__status {
   position: relative;
   flex: none;

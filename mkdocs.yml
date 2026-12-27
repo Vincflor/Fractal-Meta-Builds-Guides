@@ -40,24 +40,37 @@ extra:
         - name: Condition Specter
           icon: icons/builds/specter.png
           status: outdated
+          subtitles:
+            - Fractal 99 · 98
         - name: Condition Harbinger
           icon: icons/builds/harbinger.png
           status: outdated
-        - name: Dark AI Late Reflect Virtuoso
+          subtitles:
+            - Fractal 99 · 98
+        - name: Power Virtuoso
           icon: icons/builds/virtuoso.png
           status: outdated
+          subtitles:
+            - Dark AI · Late Reflect
         - name: Power Scrapper
           icon: icons/builds/scrapper.png
           status: up-to-date
+          subtitles:
+            - Fractal 100 · 94 · 95
+            - Dark AI · Early Reflect
           url: builds/power-scrapper/
           pages:
             - builds/power-scrapper.md
         - name: Power Dragonhunter
           icon: icons/builds/dragonhunter.png
           status: outdated
+          subtitles:
+            - Fractal 97 · 96
         - name: Power Soulbeast
           icon: icons/builds/soulbeast.png
           status: up-to-date
+          subtitles:
+            - Fractal 97 · 96
           url: builds/power-soulbeast/
           pages:
             - builds/power-soulbeast.md
@@ -68,33 +81,49 @@ extra:
         - name: Condition Alacrity Specter
           icon: icons/builds/specter.png
           status: outdated
+          subtitles:
+            - Fractal 99 · 98
         - name: Power Alacrity Amalgam
           icon: icons/builds/amalgam.png
           status: outdated
+          subtitles:
+            - Fractal 100 · 94 · 95
         - name: Power Alacrity Renegade
           icon: icons/builds/renegade.png
           status: outdated
+          subtitles:
+            - Fractal 97 · 96
     - name: Quickness Dps
       open: true
       builds:
         - name: Condition Quickness Harbinger
           icon: icons/builds/harbinger.png
           status: outdated
+          subtitles:
+            - Fractal 99 · 98
         - name: Power Quickness Scrapper
           icon: icons/builds/scrapper.png
           status: outdated
+          subtitles:
+            - Fractal 100 · 94 · 95 · 97 · 96
     - name: Support
       open: true
       builds:
         - name: Heal Quickness Troubadour/Chronomancer
           icon: icons/builds/troubadour.png
           status: outdated
+          subtitles:
+            - All Fractal
         - name: Heal Alacrity Paragon
           icon: icons/builds/paragon.png
           status: outdated
+          subtitles:
+            - All Fractal
     - name: Niche
       open: true
       builds:
         - name: Gluttony Willbender
           icon: icons/builds/willbender.png
           status: outdated
+          subtitles:
+            - Fractal 100
