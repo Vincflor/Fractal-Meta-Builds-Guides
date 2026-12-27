@@ -33,6 +33,7 @@ nav:
     - Power Scrapper: builds/power-scrapper.md
 
 extra:
+  generator: false
   build_menu:
     - name: Dps
       open: true
