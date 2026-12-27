@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <link rel="preload" as="image" href="{{ 'assets/bg.jpg' | url }}" fetchpriority="high">
+{% endblock %}

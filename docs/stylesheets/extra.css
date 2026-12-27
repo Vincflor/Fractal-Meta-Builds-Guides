@@ -31,15 +31,15 @@ body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; 
 .bld-line.tl-3 { animation-delay: 0.22s; }
 
 /* ---- Background picture ---- */
-html { background: #0b0f14 !important; }
-body { background: transparent !important; }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(rgba(8, 12, 18, 0.45), rgba(8, 12, 18, 0.7)), url(../assets/bg.jpg) center / cover no-repeat;
+html {
+  background-color: #0b0f14 !important;
+  background-image: linear-gradient(rgba(8, 12, 18, 0.45), rgba(8, 12, 18, 0.7)), url(../assets/bg.jpg) !important;
+  background-position: center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
 }
+body { background: transparent !important; }
 .md-container, .md-main, .md-content, .md-main__inner { background: transparent; }
 
 /* ---- Page width, floating content island, hidden top bar ---- */
