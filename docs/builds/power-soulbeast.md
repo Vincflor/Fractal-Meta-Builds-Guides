@@ -33,26 +33,26 @@ Power Damage Build
       </div>
     </div>
     <div class="sb-row"><strong>Used in</strong>
-      <ul>
-        <li><span><em>Shattered Observatory CM</em></span></li>
-        <li><span><em>Nightmare CM</em></span></li>
+      <ul class="sb-plain">
+        <li><span>Shattered Observatory CM</span></li>
+        <li><span>Nightmare CM</span></li>
       </ul>
     </div>
     <div class="sb-row"><strong>Boons</strong>
-      <ul>
-        <li style="--c:#d9860f"><i aria-hidden="true">Q</i><span><em>Quickness</em>: ~90% - self</span></li>
-        <li style="--c:#d9860f"><i aria-hidden="true">F</i><span><em>Fury</em>: ~100% - self, ~46% - group</span></li>
-        <li style="--c:#d9860f"><i aria-hidden="true">M</i><span><em>Might</em>: ~8 stacks - self</span></li>
-        <li style="--c:#d9860f"><i aria-hidden="true">S</i><span><em>Swiftness</em>: ~100% - self</span></li>
-        <li style="--c:#d9860f"><i aria-hidden="true">R</i><span><em>Resolution</em>: ~25% - self</span></li>
+      <ul class="sb-boons">
+        <li><img class="sb-ic" src="../../icons/overview/quickness.png" alt=""><span><em>Quickness</em>: ~90% - self</span></li>
+        <li><img class="sb-ic" src="../../icons/overview/fury.png" alt=""><span><em>Fury</em>: ~100% - self, ~46% - group</span></li>
+        <li><img class="sb-ic" src="../../icons/overview/might.png" alt=""><span><em>Might</em>: ~8 stacks - self</span></li>
+        <li><img class="sb-ic" src="../../icons/gameplay/swiftness.png" alt=""><span><em>Swiftness</em>: ~100% - self</span></li>
+        <li><img class="sb-ic" src="../../icons/overview/resolution.png" alt=""><span><em>Resolution</em>: ~25% - self</span></li>
       </ul>
     </div>
     <div class="sb-row"><strong>Conditions</strong>
-      <ul>
-        <li style="--c:#d63a34"><i aria-hidden="true">V</i><span><em>Vulnerability</em>: ~12 stacks</span></li>
-        <li style="--c:#d63a34"><i aria-hidden="true">B</i><span><em>Bleeding</em>: ~11 stacks</span></li>
-        <li style="--c:#d63a34"><i aria-hidden="true">W</i><span><em>Weakness</em>: ~85%</span></li>
-        <li style="--c:#d63a34"><i aria-hidden="true">C</i><span><em>Chilled</em>: ~60%</span></li>
+      <ul class="sb-conds">
+        <li><img class="sb-ic" src="../../icons/overview/vulnerability.png" alt=""><span><em>Vulnerability</em>: ~12 stacks</span></li>
+        <li><img class="sb-ic" src="../../icons/overview/bleeding.png" alt=""><span><em>Bleeding</em>: ~11 stacks</span></li>
+        <li><img class="sb-ic" src="../../icons/status/weakness.png" alt=""><span><em>Weakness</em>: ~85%</span></li>
+        <li><img class="sb-ic" src="../../icons/status/chilled.png" alt=""><span><em>Chilled</em>: ~60%</span></li>
       </ul>
     </div>
   </section>
@@ -155,6 +155,151 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 <div class="bld-right">
 <!-- gear-note: power-soulbeast situational-weapons -->
+<div class="sb-box-wrap">
+<div class="sb-box" aria-label="Fractal set-up reference">
+<div class="sb-box-title">Fractal Set-up Reference</div>
+<section class="sb-box-sec sb-so">
+<div class="sb-sec-title">Shattered Observatory CM</div>
+<div class="sb-track">
+<div class="sb-tl" aria-hidden="true">
+<span class="sb-line"></span>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:25%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:41.6%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:66.67%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:92%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<span class="sb-mini" style="left:33.333%"><i></i><em>Mini-event</em></span>
+</div>
+<div class="sb-bosses">
+<article class="sb-boss">
+<span class="sb-hex"><img src="../../icons/bosses/skorvald.png" alt=""></span>
+<div class="sb-boss-name">Skorvald</div>
+<ul class="sb-cons">
+<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
+<li><span class="tt rotation-icon-only" data-tt="sigil-impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span><span class="t-sigil">Impact</span></li>
+<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
+<li><span class="tt rotation-icon-only" data-tt="sharpening-stone" aria-label="Superior Sharpening Stone"><img src="../../icons/gear/sharpening-stone.png" alt=""></span><span class="t-item">Sharp Stone</span></li>
+<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span><span class="t-item">Relic of the Dragonhunter</span></li>
+</ul>
+<div class="sb-bar">
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="sic-em" aria-label="“Sic ’Em!”"><img src="../../icons/overview/sic-em.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="storm-spirit" aria-label="Storm Spirit"><img src="../../icons/skills/storm-spirit.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="frost-trap" aria-label="Frost Trap"><img src="../../icons/skills/frost-trap.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="strength-of-the-pack" aria-label="Strength of the Pack!"><img src="../../icons/skills/strength-of-the-pack.png" alt=""></span></span>
+</div>
+</article>
+<article class="sb-boss">
+<span class="sb-hex"><img src="../../icons/bosses/artsariiv.png" alt=""></span>
+<div class="sb-boss-name">Artsariiv</div>
+<ul class="sb-cons">
+<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
+<li><span class="tt rotation-icon-only" data-tt="sigil-severance" aria-label="Superior Sigil of Severance"><img src="../../icons/gear/sigil-severance.png" alt=""></span><span class="t-sigil">Severance</span></li>
+<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
+<li><span class="tt rotation-icon-only" data-tt="sharpening-stone" aria-label="Superior Sharpening Stone"><img src="../../icons/gear/sharpening-stone.png" alt=""></span><span class="t-item">Sharp Stone</span></li>
+<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span><span class="t-item">Relic of the Dragonhunter</span></li>
+</ul>
+<div class="sb-bar">
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="sic-em" aria-label="“Sic ’Em!”"><img src="../../icons/overview/sic-em.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="storm-spirit" aria-label="Storm Spirit"><img src="../../icons/skills/storm-spirit.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="frost-trap" aria-label="Frost Trap"><img src="../../icons/skills/frost-trap.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="strength-of-the-pack" aria-label="Strength of the Pack!"><img src="../../icons/skills/strength-of-the-pack.png" alt=""></span></span>
+</div>
+</article>
+<article class="sb-boss">
+<span class="sb-hex"><img src="../../icons/bosses/arkk.png" alt=""></span>
+<div class="sb-boss-name">Arkk</div>
+<ul class="sb-cons">
+<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
+<li><span class="tt rotation-icon-only" data-tt="sigil-impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span><span class="t-sigil">Impact</span></li>
+<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
+<li><span class="tt rotation-icon-only" data-tt="slaying-potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span><span class="t-item">Scarlet Potion</span></li>
+<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-firework" aria-label="Relic of the Firework"><img src="../../icons/gear/relic-firework.png" alt=""></span><span class="t-item">Relic of Fireworks</span></li>
+</ul>
+<div class="sb-bar">
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="sic-em" aria-label="“Sic ’Em!”"><img src="../../icons/overview/sic-em.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="storm-spirit" aria-label="Storm Spirit"><img src="../../icons/skills/storm-spirit.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="signet-of-the-wild" aria-label="Signet of the Wild"><img src="../../icons/skills/signet-of-the-wild.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="strength-of-the-pack" aria-label="Strength of the Pack!"><img src="../../icons/skills/strength-of-the-pack.png" alt=""></span></span>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="sb-box-sec sb-nm">
+<div class="sb-sec-title">Nightmare CM</div>
+<div class="sb-track">
+<div class="sb-tl" aria-hidden="true">
+<span class="sb-line"></span>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:8%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:25%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:41.6%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:58.4%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<svg class="sb-chev" viewBox="0 0 16 14" style="left:75%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<span class="sb-mini" style="left:33.333%"><i></i><em>Mini-event</em></span>
+<span class="sb-mini" style="left:66.667%"><i></i><em>Mini-event</em></span>
+</div>
+<div class="sb-bosses">
+<article class="sb-boss">
+<span class="sb-hex"><img src="../../icons/bosses/mama.png" alt=""></span>
+<div class="sb-boss-name">MAMA</div>
+<ul class="sb-cons">
+<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
+<li><span class="tt rotation-icon-only" data-tt="sigil-impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span><span class="t-sigil">Impact</span></li>
+<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
+<li><span class="tt rotation-icon-only" data-tt="slaying-potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span><span class="t-item">Scarlet Potion</span></li>
+<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-firework" aria-label="Relic of the Firework"><img src="../../icons/gear/relic-firework.png" alt=""></span><span class="t-item">Relic of Fireworks</span></li>
+</ul>
+<div class="sb-bar">
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="sic-em" aria-label="“Sic ’Em!”"><img src="../../icons/overview/sic-em.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="storm-spirit" aria-label="Storm Spirit"><img src="../../icons/skills/storm-spirit.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="signet-of-the-wild" aria-label="Signet of the Wild"><img src="../../icons/skills/signet-of-the-wild.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="strength-of-the-pack" aria-label="Strength of the Pack!"><img src="../../icons/skills/strength-of-the-pack.png" alt=""></span></span>
+</div>
+</article>
+<article class="sb-boss">
+<span class="sb-hex"><img src="../../icons/bosses/siax.png" alt=""></span>
+<div class="sb-boss-name">Siax</div>
+<ul class="sb-cons">
+<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
+<li><span class="tt rotation-icon-only" data-tt="sigil-serpent-slaying" aria-label="Superior Sigil of Serpent Slaying"><img src="../../icons/overview/sigil-serpent-slaying.png" alt=""></span><span class="t-sigil">Serpent</span></li>
+<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
+<li><span class="tt rotation-icon-only" data-tt="slaying-potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span><span class="t-item">Scarlet Potion</span></li>
+<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span><span class="t-item">Relic of the Dragonhunter</span></li>
+</ul>
+<div class="sb-bar">
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="sic-em" aria-label="“Sic ’Em!”"><img src="../../icons/overview/sic-em.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="storm-spirit" aria-label="Storm Spirit"><img src="../../icons/skills/storm-spirit.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="frost-trap" aria-label="Frost Trap"><img src="../../icons/skills/frost-trap.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="strength-of-the-pack" aria-label="Strength of the Pack!"><img src="../../icons/skills/strength-of-the-pack.png" alt=""></span></span>
+</div>
+</article>
+<article class="sb-boss">
+<span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span>
+<div class="sb-boss-name">Ensolyss</div>
+<ul class="sb-cons">
+<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
+<li><span class="tt rotation-icon-only" data-tt="sigil-serpent-slaying" aria-label="Superior Sigil of Serpent Slaying"><img src="../../icons/overview/sigil-serpent-slaying.png" alt=""></span><span class="t-sigil">Serpent</span></li>
+<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
+<li><span class="tt rotation-icon-only" data-tt="slaying-potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span><span class="t-item">Scarlet Potion</span></li>
+<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span><span class="t-item">Relic of the Dragonhunter</span></li>
+</ul>
+<div class="sb-bar">
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="sic-em" aria-label="“Sic ’Em!”"><img src="../../icons/overview/sic-em.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="storm-spirit" aria-label="Storm Spirit"><img src="../../icons/skills/storm-spirit.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="frost-trap" aria-label="Frost Trap"><img src="../../icons/skills/frost-trap.png" alt=""></span></span>
+<span class="sb-slot"><span class="tt rotation-icon-only" data-tt="strength-of-the-pack" aria-label="Strength of the Pack!"><img src="../../icons/skills/strength-of-the-pack.png" alt=""></span></span>
+</div>
+</article>
+</div>
+</div>
+</section>
+</div>
+</div>
 </div>
 </div>
 
