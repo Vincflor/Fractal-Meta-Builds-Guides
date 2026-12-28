@@ -88,7 +88,7 @@ Power Damage Build
   </section>
 </div>
 
-The <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> is a DPS build offering:
+The <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> is a strong Power Dps build offering:
 
 - Very high burst damage thanks to <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../icons/overview/sic-em.png" alt=""><span class="t-skill">“Sic ’Em!”</span></span>.
 - Strong party buff with <span class="tt" data-tt="one-wolf-pack"><img class="inline-icon" src="../../icons/overview/one-wolf-pack.png" alt=""><span class="t-skill">One Wolf Pack</span></span>.
