@@ -24,6 +24,70 @@ Power Damage Build
 
 ## Overview { .section-divider }
 
+<div class="sb">
+  <section>
+    <div class="sb-row"><strong>Up-to-date</strong>
+      <div class="sb-up">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M6.5 12.5l3.5 3.5 7.5-7.5"/></svg>
+        <span>updated for the 11/10/2026 patch</span>
+      </div>
+    </div>
+    <div class="sb-row"><strong>Used in</strong>
+      <ul>
+        <li><span><em>Shattered Observatory CM</em></span></li>
+        <li><span><em>Nightmare CM</em></span></li>
+      </ul>
+    </div>
+    <div class="sb-row"><strong>Boons</strong>
+      <ul>
+        <li style="--c:#d9860f"><i aria-hidden="true">Q</i><span><em>Quickness</em>: ~90% - self</span></li>
+        <li style="--c:#d9860f"><i aria-hidden="true">F</i><span><em>Fury</em>: ~100% - self, ~46% - group</span></li>
+        <li style="--c:#d9860f"><i aria-hidden="true">M</i><span><em>Might</em>: ~8 stacks - self</span></li>
+        <li style="--c:#d9860f"><i aria-hidden="true">S</i><span><em>Swiftness</em>: ~100% - self</span></li>
+        <li style="--c:#d9860f"><i aria-hidden="true">R</i><span><em>Resolution</em>: ~25% - self</span></li>
+      </ul>
+    </div>
+    <div class="sb-row"><strong>Conditions</strong>
+      <ul>
+        <li style="--c:#d63a34"><i aria-hidden="true">V</i><span><em>Vulnerability</em>: ~12 stacks</span></li>
+        <li style="--c:#d63a34"><i aria-hidden="true">B</i><span><em>Bleeding</em>: ~11 stacks</span></li>
+        <li style="--c:#d63a34"><i aria-hidden="true">W</i><span><em>Weakness</em>: ~85%</span></li>
+        <li style="--c:#d63a34"><i aria-hidden="true">C</i><span><em>Chilled</em>: ~60%</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- To change a rating, move that point in the chart and edit its number in the label. Each point is out of 5. -->
+  <section class="sb-stats">
+    <div class="sb-chart">
+    <svg viewBox="0 0 400 270" role="img" aria-label="Synergy 5 of 5, DPS 5 of 5, Independence 3 of 5, Crowd control 1 of 5, Difficulty 2 of 5">
+      <polygon class="grid" points="200.0,117.0 217.1,129.4 210.6,149.6 189.4,149.6 182.9,129.4"/>
+      <polygon class="grid" points="200.0,99.0 234.2,123.9 221.2,164.1 178.8,164.1 165.8,123.9"/>
+      <polygon class="grid" points="200.0,81.0 251.4,118.3 231.7,178.7 168.3,178.7 148.6,118.3"/>
+      <polygon class="grid" points="200.0,63.0 268.5,112.8 242.3,193.2 157.7,193.2 131.5,112.8"/>
+      <polygon class="grid" points="200.0,45.0 285.6,107.2 252.9,207.8 147.1,207.8 114.4,107.2"/>
+      <line class="grid" x1="200" y1="135" x2="200.0" y2="45.0"/>
+      <line class="grid" x1="200" y1="135" x2="285.6" y2="107.2"/>
+      <line class="grid" x1="200" y1="135" x2="252.9" y2="207.8"/>
+      <line class="grid" x1="200" y1="135" x2="147.1" y2="207.8"/>
+      <line class="grid" x1="200" y1="135" x2="114.4" y2="107.2"/>
+      <polygon class="shape" points="200.0,45.0 285.6,107.2 231.7,178.7 189.4,149.6 165.8,123.9"/>
+      <circle cx="200.0" cy="45.0" r="3.5"/>
+      <circle cx="285.6" cy="107.2" r="3.5"/>
+      <circle cx="231.7" cy="178.7" r="3.5"/>
+      <circle cx="189.4" cy="149.6" r="3.5"/>
+      <circle cx="165.8" cy="123.9" r="3.5"/>
+    </svg>
+      <span class="sb-lab t" style="left:50%;top:11%">Synergy <b>5</b><button type="button" aria-label="About Synergy" aria-describedby="sb-tip0">?</button><span class="sb-tip" role="tooltip" id="sb-tip0">How well it works with your team</span></span>
+      <span class="sb-lab r side" style="left:73.5%;top:39.7%">DPS <b>5</b><button type="button" aria-label="About DPS" aria-describedby="sb-tip1">?</button><span class="sb-tip" role="tooltip" id="sb-tip1">How much damage the build deals</span></span>
+      <span class="sb-lab r up" style="left:71%;top:89%">Independence <b>3</b><button type="button" aria-label="About Independence" aria-describedby="sb-tip2">?</button><span class="sb-tip" role="tooltip" id="sb-tip2">How tanky the build is and how well it gives itself boons</span></span>
+      <span class="sb-lab l up" style="left:29%;top:89%">Crowd control <b>1</b><button type="button" aria-label="About Crowd control" aria-describedby="sb-tip3">?</button><span class="sb-tip" role="tooltip" id="sb-tip3">How much crowd control the build brings</span></span>
+      <span class="sb-lab l side" style="left:26.5%;top:39.7%">Difficulty <b>2</b><button type="button" aria-label="About Difficulty" aria-describedby="sb-tip4">?</button><span class="sb-tip" role="tooltip" id="sb-tip4">How hard the build is to master</span></span>
+    </div>
+    <p><b>Synergy:</b> works great with other Soulbeasts. With the Leader of the Pack trait used in the Static pre-cast, stances like One Wolf Pack also buff nearby allies, and multiple Soulbeasts’ stances stack.</p>
+  </section>
+</div>
+
 The <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> is a DPS build offering:
 
 - Very high burst damage thanks to <span class="tt" data-tt="sic-em"><img class="inline-icon" src="../../icons/overview/sic-em.png" alt=""><span class="t-skill">“Sic ’Em!”</span></span>.
