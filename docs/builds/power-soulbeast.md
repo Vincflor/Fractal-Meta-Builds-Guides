@@ -60,7 +60,7 @@ Power Damage Build
   <!-- To change a rating, move that point in the chart and edit its number in the label. Each point is out of 5. -->
   <section class="sb-stats">
     <div class="sb-chart">
-    <svg viewBox="0 0 400 270" role="img" aria-label="Synergy 5 of 5, DPS 5 of 5, Independence 3 of 5, Crowd control 1 of 5, Difficulty 2 of 5">
+    <svg viewBox="0 0 400 270" role="img" aria-label="Synergy 5 of 5, DPS 5 of 5, Independence 3 of 5, Crowd control 1 of 5, Achieving mastery 4 of 5">
       <polygon class="grid" points="200.0,117.0 217.1,129.4 210.6,149.6 189.4,149.6 182.9,129.4"/>
       <polygon class="grid" points="200.0,99.0 234.2,123.9 221.2,164.1 178.8,164.1 165.8,123.9"/>
       <polygon class="grid" points="200.0,81.0 251.4,118.3 231.7,178.7 168.3,178.7 148.6,118.3"/>
@@ -80,9 +80,9 @@ Power Damage Build
     </svg>
       <span class="sb-lab t" style="left:50%;top:11%">Synergy <b>5</b><button type="button" aria-label="About Synergy" aria-describedby="sb-tip0">?</button><span class="sb-tip" role="tooltip" id="sb-tip0">How well it works with your team</span></span>
       <span class="sb-lab r side" style="left:73.5%;top:39.7%">DPS <b>5</b><button type="button" aria-label="About DPS" aria-describedby="sb-tip1">?</button><span class="sb-tip" role="tooltip" id="sb-tip1">How much damage the build deals</span></span>
-      <span class="sb-lab r up" style="left:71%;top:89%">Independence <b>3</b><button type="button" aria-label="About Independence" aria-describedby="sb-tip2">?</button><span class="sb-tip" role="tooltip" id="sb-tip2">How tanky the build is and how well it gives itself boons</span></span>
+      <span class="sb-lab r up" style="left:71%;top:89%">Independence <b>3</b><button type="button" aria-label="About Independence" aria-describedby="sb-tip2">?</button><span class="sb-tip" role="tooltip" id="sb-tip2">How much sustain the build has and how well it gives itself boons</span></span>
       <span class="sb-lab l up" style="left:29%;top:89%">Crowd control <b>1</b><button type="button" aria-label="About Crowd control" aria-describedby="sb-tip3">?</button><span class="sb-tip" role="tooltip" id="sb-tip3">How much crowd control the build brings</span></span>
-      <span class="sb-lab l side" style="left:26.5%;top:39.7%">Difficulty <b>2</b><button type="button" aria-label="About Difficulty" aria-describedby="sb-tip4">?</button><span class="sb-tip" role="tooltip" id="sb-tip4">How hard the build is to master</span></span>
+      <span class="sb-lab l side" style="left:26.5%;top:39.7%">Achieving mastery <b>2</b><button type="button" aria-label="About Achieving mastery" aria-describedby="sb-tip4">?</button><span class="sb-tip" role="tooltip" id="sb-tip4">How easy it is to master the build</span></span>
     </div>
     <p><b>Synergy:</b> works great with other Soulbeasts. With the Leader of the Pack trait used in the Static pre-cast, stances like One Wolf Pack also buff nearby allies, and multiple Soulbeasts’ stances stack.</p>
   </section>
