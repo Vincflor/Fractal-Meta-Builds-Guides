@@ -618,20 +618,28 @@
     if (!ref || !ref.id || !ref.kind || !el.parentNode) { return false; }
     var color = '';
     var inner = el.querySelector('[class*="t-"]');
-    if (inner) {
-      var classes = (inner.className || '').split(/\s+/);
-      for (var i = 0; i < classes.length; i++) {
-        if (/^t-[a-z]/.test(classes[i])) { color = classes[i]; break; }
-      }
+    var colorClasses = inner ? (inner.className || '').split(/\s+/) :
+      (el.classList.contains('t-item') || el.classList.contains('t-sigil') ||
+        el.classList.contains('t-skill') || el.classList.contains('t-boon')) ?
+        (el.className || '').split(/\s+/) : [];
+    for (var i = 0; i < colorClasses.length; i++) {
+      if (/^t-[a-z]/.test(colorClasses[i])) { color = colorClasses[i]; break; }
     }
     var big = el.classList.contains('trait-icon');
     var iconOnly = el.classList.contains('rotation-icon-only');
+    var labelTip = el.classList.contains('sb-cons-tip');
+    var label = el.getAttribute('data-label');
     var span = document.createElement('span');
     span.className = 'tt-armory' + (color ? ' ' + color : '') +
       (el.classList.contains('gear-sub-name') ? ' gear-sub-name' : '') +
       (big ? ' trait-icon' : '') +
       (el.classList.contains('mistlock-icon') ? ' mistlock-icon' : '') +
-      (iconOnly ? ' rotation-icon-only' : '');
+      (iconOnly ? ' rotation-icon-only' : '') +
+      (labelTip ? ' sb-cons-tip' : '');
+    if (label) {
+      span.setAttribute('data-label', label);
+      span.style.setProperty('--sb-label', '"' + label.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"');
+    }
     span.setAttribute('data-armory-embed', ref.kind);
     span.setAttribute('data-armory-ids', String(ref.id));
     span.setAttribute('data-armory-size',

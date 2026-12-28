@@ -174,11 +174,11 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <span class="sb-hex"><img src="../../icons/bosses/skorvald.png" alt=""></span>
 <div class="sb-boss-name">Skorvald</div>
 <ul class="sb-cons">
-<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
-<li><span class="tt rotation-icon-only" data-tt="sigil-impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span><span class="t-sigil">Impact</span></li>
-<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
-<li><span class="tt rotation-icon-only" data-tt="sharpening-stone" aria-label="Superior Sharpening Stone"><img src="../../icons/gear/sharpening-stone.png" alt=""></span><span class="t-item">Sharp Stone</span></li>
-<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span><span class="t-item">Relic of the Dragonhunter</span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-impact" data-label="Impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="food-steak" data-label="Cilantro Steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="sharpening-stone" data-label="Sharp Stone" aria-label="Superior Sharpening Stone"><img src="../../icons/gear/sharpening-stone.png" alt=""></span></li>
+<li class="sb-row-full"><span class="tt sb-cons-tip t-item" data-tt="relic-dragonhunter" data-label="Relic of the Dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span></li>
 </ul>
 <div class="sb-bar">
 <span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
@@ -192,11 +192,11 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <span class="sb-hex"><img src="../../icons/bosses/artsariiv.png" alt=""></span>
 <div class="sb-boss-name">Artsariiv</div>
 <ul class="sb-cons">
-<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
-<li><span class="tt rotation-icon-only" data-tt="sigil-severance" aria-label="Superior Sigil of Severance"><img src="../../icons/gear/sigil-severance.png" alt=""></span><span class="t-sigil">Severance</span></li>
-<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
-<li><span class="tt rotation-icon-only" data-tt="sharpening-stone" aria-label="Superior Sharpening Stone"><img src="../../icons/gear/sharpening-stone.png" alt=""></span><span class="t-item">Sharp Stone</span></li>
-<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span><span class="t-item">Relic of the Dragonhunter</span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-severance" data-label="Severance" aria-label="Superior Sigil of Severance"><img src="../../icons/gear/sigil-severance.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="food-steak" data-label="Cilantro Steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="sharpening-stone" data-label="Sharp Stone" aria-label="Superior Sharpening Stone"><img src="../../icons/gear/sharpening-stone.png" alt=""></span></li>
+<li class="sb-row-full"><span class="tt sb-cons-tip t-item" data-tt="relic-dragonhunter" data-label="Relic of the Dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span></li>
 </ul>
 <div class="sb-bar">
 <span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
@@ -210,11 +210,11 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <span class="sb-hex"><img src="../../icons/bosses/arkk.png" alt=""></span>
 <div class="sb-boss-name">Arkk</div>
 <ul class="sb-cons">
-<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
-<li><span class="tt rotation-icon-only" data-tt="sigil-impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span><span class="t-sigil">Impact</span></li>
-<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
-<li><span class="tt rotation-icon-only" data-tt="slaying-potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span><span class="t-item">Scarlet Potion</span></li>
-<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-firework" aria-label="Relic of the Firework"><img src="../../icons/gear/relic-firework.png" alt=""></span><span class="t-item">Relic of Fireworks</span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-impact" data-label="Impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="food-steak" data-label="Cilantro Steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="slaying-potion" data-label="Scarlet Potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span></li>
+<li class="sb-row-full"><span class="tt sb-cons-tip t-item" data-tt="relic-firework" data-label="Relic of Fireworks" aria-label="Relic of the Firework"><img src="../../icons/gear/relic-firework.png" alt=""></span></li>
 </ul>
 <div class="sb-bar">
 <span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
@@ -245,11 +245,11 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <span class="sb-hex"><img src="../../icons/bosses/mama.png" alt=""></span>
 <div class="sb-boss-name">MAMA</div>
 <ul class="sb-cons">
-<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
-<li><span class="tt rotation-icon-only" data-tt="sigil-impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span><span class="t-sigil">Impact</span></li>
-<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
-<li><span class="tt rotation-icon-only" data-tt="slaying-potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span><span class="t-item">Scarlet Potion</span></li>
-<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-firework" aria-label="Relic of the Firework"><img src="../../icons/gear/relic-firework.png" alt=""></span><span class="t-item">Relic of Fireworks</span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-impact" data-label="Impact" aria-label="Superior Sigil of Impact"><img src="../../icons/gear/sigil-impact.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="food-steak" data-label="Cilantro Steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="slaying-potion" data-label="Scarlet Potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span></li>
+<li class="sb-row-full"><span class="tt sb-cons-tip t-item" data-tt="relic-firework" data-label="Relic of Fireworks" aria-label="Relic of the Firework"><img src="../../icons/gear/relic-firework.png" alt=""></span></li>
 </ul>
 <div class="sb-bar">
 <span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
@@ -263,11 +263,11 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <span class="sb-hex"><img src="../../icons/bosses/siax.png" alt=""></span>
 <div class="sb-boss-name">Siax</div>
 <ul class="sb-cons">
-<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
-<li><span class="tt rotation-icon-only" data-tt="sigil-serpent-slaying" aria-label="Superior Sigil of Serpent Slaying"><img src="../../icons/overview/sigil-serpent-slaying.png" alt=""></span><span class="t-sigil">Serpent</span></li>
-<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
-<li><span class="tt rotation-icon-only" data-tt="slaying-potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span><span class="t-item">Scarlet Potion</span></li>
-<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span><span class="t-item">Relic of the Dragonhunter</span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-serpent-slaying" data-label="Serpent" aria-label="Superior Sigil of Serpent Slaying"><img src="../../icons/overview/sigil-serpent-slaying.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="food-steak" data-label="Cilantro Steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="slaying-potion" data-label="Scarlet Potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span></li>
+<li class="sb-row-full"><span class="tt sb-cons-tip t-item" data-tt="relic-dragonhunter" data-label="Relic of the Dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span></li>
 </ul>
 <div class="sb-bar">
 <span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
@@ -281,11 +281,11 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span>
 <div class="sb-boss-name">Ensolyss</div>
 <ul class="sb-cons">
-<li><span class="tt rotation-icon-only" data-tt="sigil-force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span><span class="t-sigil">Force</span></li>
-<li><span class="tt rotation-icon-only" data-tt="sigil-serpent-slaying" aria-label="Superior Sigil of Serpent Slaying"><img src="../../icons/overview/sigil-serpent-slaying.png" alt=""></span><span class="t-sigil">Serpent</span></li>
-<li><span class="tt rotation-icon-only" data-tt="food-steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span><span class="t-item">Cilantro Steak</span></li>
-<li><span class="tt rotation-icon-only" data-tt="slaying-potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span><span class="t-item">Scarlet Potion</span></li>
-<li class="sb-row-full"><span class="tt rotation-icon-only" data-tt="relic-dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span><span class="t-item">Relic of the Dragonhunter</span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-serpent-slaying" data-label="Serpent" aria-label="Superior Sigil of Serpent Slaying"><img src="../../icons/overview/sigil-serpent-slaying.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="food-steak" data-label="Cilantro Steak" aria-label="Cilantro Lime Sous-Vide Steak"><img src="../../icons/gear/food-steak.png" alt=""></span></li>
+<li><span class="tt sb-cons-tip t-item" data-tt="slaying-potion" data-label="Scarlet Potion" aria-label="Powerful Potion of Slaying Scarlet’s Armies"><img src="../../icons/overview/slaying-potion.png" alt=""></span></li>
+<li class="sb-row-full"><span class="tt sb-cons-tip t-item" data-tt="relic-dragonhunter" data-label="Relic of the Dragonhunter" aria-label="Relic of the Dragonhunter"><img src="../../icons/gear/relic-dragonhunter.png" alt=""></span></li>
 </ul>
 <div class="sb-bar">
 <span class="sb-slot"><span class="tt rotation-icon-only" data-tt="we-heal-as-one" aria-label="“We Heal As One!”"><img src="../../icons/overview/we-heal-as-one.png" alt=""></span></span>
