@@ -164,7 +164,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="sb-track">
 <div class="sb-tl" aria-hidden="true">
 <span class="sb-line"></span>
-<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:0.3s"><i></i></span><em>Mini-event</em></span>
+<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:1.10s"><i></i></span><em>Mini-event</em></span>
 </div>
 <div class="sb-bosses">
 <article class="sb-boss">
@@ -186,7 +186,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:0.61s"><span class="sb-hex"><img src="../../icons/bosses/artsariiv.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:2.21s"><span class="sb-hex"><img src="../../icons/bosses/artsariiv.png" alt=""></span></span>
 <div class="sb-boss-name">Artsariiv</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -204,7 +204,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:1.21s"><span class="sb-hex"><img src="../../icons/bosses/arkk.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:4.01s"><span class="sb-hex"><img src="../../icons/bosses/arkk.png" alt=""></span></span>
 <div class="sb-boss-name">Arkk</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -229,12 +229,12 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="sb-track">
 <div class="sb-tl" aria-hidden="true">
 <span class="sb-line"></span>
-<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:2.33s"><i></i></span><em>Mini-event</em></span>
-<span class="sb-mini" style="left:66.667%"><span class="sb-mini-ic" style="--glow-delay:2.94s"><i></i></span><em>Mini-event</em></span>
+<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:7.08s"><i></i></span><em>Mini-event</em></span>
+<span class="sb-mini" style="left:66.667%"><span class="sb-mini-ic" style="--glow-delay:9.29s"><i></i></span><em>Mini-event</em></span>
 </div>
 <div class="sb-bosses">
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:2.03s"><span class="sb-hex"><img src="../../icons/bosses/mama.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:5.96s"><span class="sb-hex"><img src="../../icons/bosses/mama.png" alt=""></span></span>
 <div class="sb-boss-name">MAMA</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -252,7 +252,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:2.64s"><span class="sb-hex"><img src="../../icons/bosses/siax.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:8.18s"><span class="sb-hex"><img src="../../icons/bosses/siax.png" alt=""></span></span>
 <div class="sb-boss-name">Siax</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -270,7 +270,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:3.24s"><span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:10.39s"><span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span></span>
 <div class="sb-boss-name">Ensolyss</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>

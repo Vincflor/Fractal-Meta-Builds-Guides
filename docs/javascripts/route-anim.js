@@ -1,10 +1,9 @@
 (function () {
   'use strict';
 
-  var CYCLE = 3600;
-  var SO_END = 0.40;
-  var TRANS_END = 0.50;
-  var NM_END = 0.90;
+  var HIDE_MS = 420;      // arrow vanishes briefly at each hexagon
+  var TELEPORT_MS = 520;  // hidden gap when jumping to the next encounter row
+  var TRAVEL_TOTAL_MS = 6500;
 
   function init() {
     var box = document.querySelector('.sb-box');
@@ -17,44 +16,67 @@
     var nmLine = sections[1].querySelector('.sb-line');
     if (!soLine || !nmLine) { return; }
 
-    box.style.setProperty('--route-duration', CYCLE + 'ms');
-
     var anim = null;
     var raf = 0;
     var startStamp = null;
-
-    function frameTransform(x, y, deg) {
-      return 'translate(' + x.toFixed(2) + 'px, ' + y.toFixed(2) + 'px) rotate(' + deg.toFixed(2) + 'deg)';
-    }
+    var cycle = 10800;
 
     function linePoints(line, boxRect) {
       var r = line.getBoundingClientRect();
       var left = r.left - boxRect.left - box.clientLeft;
-      var top = r.top + r.height / 2 - boxRect.top - box.clientTop;
+      var width = r.width;
       return {
-        start: { x: left, y: top },
-        end: { x: left + r.width, y: top },
-        width: r.width,
-        viewLeft: r.left,
-        viewWidth: r.width
+        left: left,
+        right: left + width,
+        y: r.top + r.height / 2 - boxRect.top - box.clientTop,
+        width: width
       };
     }
 
-    function scheduleGlows(section, line, phaseStart, phaseEnd, boxRect) {
-      var r = line.getBoundingClientRect();
-      var icons = section.querySelectorAll('.sb-hex-wrap, .sb-mini-ic');
-      Array.prototype.forEach.call(icons, function (icon) {
-        var ir = icon.getBoundingClientRect();
-        var centerX = ir.left + ir.width / 2;
-        var frac = r.width > 0 ? (centerX - r.left) / r.width : 0;
-        frac = Math.max(0, Math.min(1, frac));
-        var arrival = (phaseStart + frac * (phaseEnd - phaseStart)) * CYCLE;
-        icon.style.setProperty('--glow-delay', Math.round(arrival) + 'ms');
+    function iconPoints(section, line, boxRect) {
+      var nodes = section.querySelectorAll('.sb-hex-wrap, .sb-mini-ic');
+      var list = [];
+      Array.prototype.forEach.call(nodes, function (el) {
+        var r = el.getBoundingClientRect();
+        var cx = r.left + r.width / 2 - (boxRect.left + box.clientLeft);
+        cx = Math.max(line.left, Math.min(line.right, cx));
+        list.push({ el: el, x: cx });
       });
+      list.sort(function (a, b) { return a.x - b.x; });
+      return list;
+    }
+
+    function makeRow(line, icons, isLastRow) {
+      var stops = [];
+      var start = { x: line.left, y: line.y, el: null, isEnd: false };
+      stops.push(start);
+      icons.forEach(function (icon) {
+        if (stops.length === 1 && Math.abs(icon.x - start.x) < 0.75) {
+          start.el = icon.el;
+        } else {
+          stops.push({ x: icon.x, y: line.y, el: icon.el, isEnd: false });
+        }
+      });
+      var last = stops[stops.length - 1];
+      if (Math.abs(last.x - line.right) < 0.75) {
+        last.isEnd = true;
+      } else {
+        stops.push({ x: line.right, y: line.y, el: null, isEnd: true });
+      }
+      stops.forEach(function (stop) {
+        if (stop.el) {
+          stop.hide = HIDE_MS;
+        } else if (stop.isEnd && !isLastRow) {
+          stop.hide = TELEPORT_MS;
+        } else {
+          stop.hide = 0;
+        }
+      });
+      return { stops: stops, isLastRow: isLastRow };
     }
 
     function build() {
-      var phase = startStamp === null ? 0 : (performance.now() - startStamp) % CYCLE;
+      var phase = startStamp === null ? 0 : (performance.now() - startStamp) % cycle;
       if (anim) {
         anim.cancel();
         anim = null;
@@ -62,66 +84,125 @@
       var boxRect = box.getBoundingClientRect();
       if (boxRect.width < 1) { return; }
 
-      var so = linePoints(soLine, boxRect);
-      var nm = linePoints(nmLine, boxRect);
+      var soGeo = linePoints(soLine, boxRect);
+      var nmGeo = linePoints(nmLine, boxRect);
+      var rows = [
+        makeRow(soGeo, iconPoints(sections[0], soGeo, boxRect), false),
+        makeRow(nmGeo, iconPoints(sections[1], nmGeo, boxRect), true)
+      ];
 
-      scheduleGlows(sections[0], soLine, 0, SO_END, boxRect);
-      scheduleGlows(sections[1], nmLine, TRANS_END, NM_END, boxRect);
-
-      var p0 = so.end;
-      var p3 = nm.start;
-      var dy = p3.y - p0.y;
-      var c1 = { x: p0.x, y: p0.y + dy * 0.55 };
-      var c2 = { x: Math.max(8, p3.x - 14), y: p3.y };
-
-      function cubic(t) {
-        var mt = 1 - t;
-        var x = mt * mt * mt * p0.x + 3 * mt * mt * t * c1.x + 3 * mt * t * t * c2.x + t * t * t * p3.x;
-        var y = mt * mt * mt * p0.y + 3 * mt * mt * t * c1.y + 3 * mt * t * t * c2.y + t * t * t * p3.y;
-        var dx = 3 * mt * mt * (c1.x - p0.x) + 6 * mt * t * (c2.x - c1.x) + 3 * t * t * (p3.x - c2.x);
-        var ddy = 3 * mt * mt * (c1.y - p0.y) + 6 * mt * t * (c2.y - c1.y) + 3 * t * t * (p3.y - c2.y);
-        var deg = Math.atan2(ddy, dx) * 180 / Math.PI;
-        if (!isFinite(deg)) { deg = 0; }
-        return { x: x, y: y, deg: deg };
-      }
+      var totalDist = 0;
+      rows.forEach(function (row) {
+        for (var i = 1; i < row.stops.length; i++) {
+          totalDist += Math.abs(row.stops[i].x - row.stops[i - 1].x);
+        }
+      });
+      var speed = totalDist > 0 ? totalDist / TRAVEL_TOTAL_MS : 0;
 
       var frames = [];
-      frames.push({ offset: 0, opacity: 0, transform: frameTransform(so.start.x, so.start.y, 0) });
-      frames.push({ offset: 0.015, opacity: 1, transform: frameTransform(so.start.x + (so.end.x - so.start.x) * 0.0375, so.start.y, 0) });
-      frames.push({ offset: SO_END, opacity: 1, transform: frameTransform(so.end.x, so.end.y, 0) });
+      var arrivals = [];
+      var lastTime = -1;
 
-      var steps = 12;
-      for (var i = 1; i <= steps; i++) {
-        var t = i / steps;
-        var p = cubic(t);
-        var off = SO_END + (TRANS_END - SO_END) * t;
-        frames.push({ offset: off, opacity: 1, transform: frameTransform(p.x, p.y, p.deg) });
+      function push(t, x, y, opacity) {
+        if (t <= lastTime) { t = lastTime + 0.01; }
+        lastTime = t;
+        frames.push({ t: t, x: x, y: y, opacity: opacity });
       }
 
-      frames.push({ offset: NM_END, opacity: 1, transform: frameTransform(nm.end.x, nm.end.y, 0) });
-      frames.push({ offset: 0.94, opacity: 0, transform: frameTransform(nm.end.x, nm.end.y, 0) });
-      frames.push({ offset: 1, opacity: 0, transform: frameTransform(nm.end.x, nm.end.y, 0) });
+      var cursor = 0;
+      var prevRowEndTime = null;
 
-      anim = arrow.animate(frames, {
-        duration: CYCLE,
+      rows.forEach(function (row, rowIndex) {
+        var stops = row.stops;
+        var start = stops[0];
+
+        if (rowIndex === 0) {
+          if (start.el) {
+            arrivals.push({ el: start.el, t: 0 });
+            push(0, start.x, start.y, 0);
+            push(HIDE_MS, start.x, start.y, 0);
+            cursor = HIDE_MS + 1;
+            push(cursor, start.x, start.y, 1);
+          } else {
+            cursor = 0;
+            push(0, start.x, start.y, 1);
+          }
+        } else {
+          // Teleport from the previous row end: stay hidden, then appear at
+          // the next row's starting point without travelling across.
+          cursor = prevRowEndTime + TELEPORT_MS + 1;
+          push(cursor, start.x, start.y, 1);
+        }
+
+        for (var i = 1; i < stops.length; i++) {
+          var from = stops[i - 1];
+          var stop = stops[i];
+          var dist = Math.abs(stop.x - from.x);
+          var arrival = cursor + (speed > 0 ? dist / speed : 0);
+          push(arrival, stop.x, stop.y, 1);
+
+          if (stop.el) {
+            arrivals.push({ el: stop.el, t: arrival });
+          }
+
+          var isLastStopOfPath = row.isLastRow && i === stops.length - 1;
+          if (stop.hide > 0) {
+            push(arrival + 1, stop.x, stop.y, 0);
+            if (row.isLastRow && isLastStopOfPath) {
+              push(arrival + stop.hide + 1, stop.x, stop.y, 0);
+              cursor = arrival + stop.hide + 1;
+            } else if (stop.isEnd && !row.isLastRow) {
+              push(arrival + stop.hide, stop.x, stop.y, 0);
+              prevRowEndTime = arrival;
+              cursor = arrival + stop.hide + 1;
+            } else {
+              push(arrival + stop.hide, stop.x, stop.y, 0);
+              cursor = arrival + stop.hide + 1;
+              push(cursor, stop.x, stop.y, 1);
+            }
+          } else {
+            cursor = arrival;
+          }
+        }
+      });
+
+      var duration = lastTime;
+      cycle = duration;
+      box.style.setProperty('--route-duration', duration.toFixed(2) + 'ms');
+
+      var keyframes = frames.map(function (f) {
+        return {
+          offset: f.t / duration,
+          opacity: f.opacity,
+          transform: 'translate(' + f.x.toFixed(2) + 'px, ' + f.y.toFixed(2) + 'px)'
+        };
+      });
+
+      anim = arrow.animate(keyframes, {
+        duration: duration,
         iterations: Infinity,
         easing: 'linear'
       });
       anim.id = 'sb-route-arrow';
       box._routeArrowAnim = anim;
 
+      arrivals.forEach(function (item) {
+        item.el.style.setProperty('--glow-delay', item.t.toFixed(2) + 'ms');
+      });
+
       // Keep the icon glows locked to the arrow timeline so they peak exactly
       // as the arrow reaches each boss/mini-event, even after a re-layout.
-      anim.currentTime = phase;
+      var phaseNow = phase % cycle;
+      anim.currentTime = phaseNow;
       Array.prototype.forEach.call(box.querySelectorAll('.sb-hex-wrap, .sb-mini-ic'), function (icon) {
         if (!icon.getAnimations) { return; }
         icon.getAnimations().forEach(function (a) {
           if (a.animationName === 'sb-icon-glow') {
-            a.currentTime = phase;
+            a.currentTime = phaseNow;
           }
         });
       });
-      startStamp = performance.now() - phase;
+      startStamp = performance.now() - phaseNow;
     }
 
     function schedule() {
