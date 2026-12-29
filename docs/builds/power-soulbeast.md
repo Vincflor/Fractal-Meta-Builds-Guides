@@ -81,31 +81,31 @@ Power Damage Build
       </defs>
       <line class="links" stroke="url(#fade0)" style="display: none;"/>
       <line class="links" stroke="url(#fade1)" style="display: none;"/>
-      <g class="stat" tabindex="0" role="button" aria-label="Synergy 5" data-name="Synergy" data-value="5" data-desc="How well it works with your team">
+      <g class="stat" tabindex="0" role="button" aria-label="Synergy 5" data-name="Synergy" data-value="5" data-desc="Extremely powerful when utilize the synergy">
         <line class="axis" x1="220" y1="145" x2="220" y2="60"/>
         <circle class="ring" r="5" cx="220" cy="60"/>
         <circle class="dot" r="4" cx="220" cy="60"/>
         <text x="220" y="42" text-anchor="middle">Synergy 5</text>
       </g>
-      <g class="stat" tabindex="0" role="button" aria-label="DPS 5" data-name="DPS" data-value="5" data-desc="How much damage the build deals">
+      <g class="stat" tabindex="0" role="button" aria-label="Dps 5" data-name="Dps" data-value="5" data-desc="Highest damage output">
         <line class="axis" x1="220" y1="145" x2="300.84" y2="118.734"/>
         <circle class="ring" r="5" cx="300.84" cy="118.734"/>
         <circle class="dot" r="4" cx="300.84" cy="118.734"/>
-        <text x="321.763" y="115.935" text-anchor="start">DPS 5</text>
+        <text x="321.763" y="115.935" text-anchor="start">Dps 5</text>
       </g>
-      <g class="stat" tabindex="0" role="button" aria-label="Independence 3" data-name="Independence" data-value="3" data-desc="How much sustain the build has and how well it gives itself boons">
+      <g class="stat" tabindex="0" role="button" aria-label="Independence 3" data-name="Independence" data-value="3" data-desc="Can survive for a little while without healer and self-provide necessary boons">
         <line class="axis" x1="220" y1="145" x2="269.962" y2="213.766"/>
         <circle class="ring" r="5" cx="249.977" cy="186.26"/>
         <circle class="dot" r="4" cx="249.977" cy="186.26"/>
         <text x="282.893" y="235.565" text-anchor="start">Independence 3</text>
       </g>
-      <g class="stat" tabindex="0" role="button" aria-label="Crowd control 1" data-name="Crowd control" data-value="1" data-desc="How much crowd control the build brings">
+      <g class="stat" tabindex="0" role="button" aria-label="Crowd control 1" data-name="Crowd control" data-value="1" data-desc="Little to none CC available options">
         <line class="axis" x1="220" y1="145" x2="170.038" y2="213.766"/>
         <circle class="ring" r="5" cx="210.008" cy="158.753"/>
         <circle class="dot" r="4" cx="210.008" cy="158.753"/>
         <text x="157.107" y="235.565" text-anchor="end">Crowd control 1</text>
       </g>
-      <g class="stat" tabindex="0" role="button" aria-label="Achieving mastery 5" data-name="Achieving mastery" data-value="5" data-desc="How easy it is to master the build">
+      <g class="stat" tabindex="0" role="button" aria-label="Achieving mastery 5" data-name="Achieving mastery" data-value="5" data-desc="Extremely easy to reach full potential">
         <line class="axis" x1="220" y1="145" x2="139.16" y2="118.734"/>
         <circle class="ring" r="5" cx="139.16" cy="118.734"/>
         <circle class="dot" r="4" cx="139.16" cy="118.734"/>
