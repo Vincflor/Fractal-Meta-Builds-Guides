@@ -57,34 +57,62 @@ Power Damage Build
     </div>
   </section>
 
-  <!-- To change a rating, move that point in the chart and edit its number in the label. Each point is out of 5. -->
+  <!-- Radar ratings are drawn by radar-anim.js from these data attributes. Each point is out of 5. -->
   <section class="sb-stats">
-    <div class="sb-chart">
-    <svg viewBox="0 0 400 270" role="img" aria-label="Synergy 5 of 5, DPS 5 of 5, Independence 3 of 5, Crowd control 1 of 5, Achieving mastery 5 of 5">
-      <polygon class="grid" points="200.0,117.0 217.1,129.4 210.6,149.6 189.4,149.6 182.9,129.4"/>
-      <polygon class="grid" points="200.0,99.0 234.2,123.9 221.2,164.1 178.8,164.1 165.8,123.9"/>
-      <polygon class="grid" points="200.0,81.0 251.4,118.3 231.7,178.7 168.3,178.7 148.6,118.3"/>
-      <polygon class="grid" points="200.0,63.0 268.5,112.8 242.3,193.2 157.7,193.2 131.5,112.8"/>
-      <polygon class="grid" points="200.0,45.0 285.6,107.2 252.9,207.8 147.1,207.8 114.4,107.2"/>
-      <line class="grid" x1="200" y1="135" x2="200.0" y2="45.0"/>
-      <line class="grid" x1="200" y1="135" x2="285.6" y2="107.2"/>
-      <line class="grid" x1="200" y1="135" x2="252.9" y2="207.8"/>
-      <line class="grid" x1="200" y1="135" x2="147.1" y2="207.8"/>
-      <line class="grid" x1="200" y1="135" x2="114.4" y2="107.2"/>
-      <g class="sb-plot">
-        <polygon class="shape" points="200.0,45.0 285.6,107.2 231.7,178.7 189.4,149.6 114.4,107.2"/>
-        <circle cx="200.0" cy="45.0" r="3.5"/>
-        <circle cx="285.6" cy="107.2" r="3.5"/>
-        <circle cx="231.7" cy="178.7" r="3.5"/>
-        <circle cx="189.4" cy="149.6" r="3.5"/>
-        <circle cx="114.4" cy="107.2" r="3.5"/>
+    <div class="sb-radar">
+    <svg id="chart" viewBox="0 0 440 290">
+      <polygon class="grid" points="220,128 236.168,139.747 229.992,158.753 210.008,158.753 203.832,139.747"/>
+      <polygon class="grid" points="220,111 252.336,134.493 239.985,172.507 200.015,172.507 187.664,134.493"/>
+      <polygon class="grid" points="220,94 268.504,129.24 249.977,186.26 190.023,186.26 171.496,129.24"/>
+      <polygon class="grid" points="220,77 284.672,123.987 259.969,200.013 180.031,200.013 155.328,123.987"/>
+      <polygon class="grid" points="220,60 300.84,118.734 269.962,213.766 170.038,213.766 139.16,118.734"/>
+      <polygon id="shape" points="220,60 300.84,118.734 249.977,186.26 210.008,158.753 139.16,118.734"/>
+      <defs>
+        <linearGradient id="fade0" gradientUnits="userSpaceOnUse" style="display: none;">
+          <stop offset="0" stop-color="#b5dd98" stop-opacity="1"/>
+          <stop offset="0.4" stop-color="#b5dd98" stop-opacity="0.8"/>
+          <stop offset="1" stop-color="#b5dd98" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="fade1" gradientUnits="userSpaceOnUse" style="display: none;">
+          <stop offset="0" stop-color="#b5dd98" stop-opacity="1"/>
+          <stop offset="0.4" stop-color="#b5dd98" stop-opacity="0.8"/>
+          <stop offset="1" stop-color="#b5dd98" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line class="links" stroke="url(#fade0)" style="display: none;"/>
+      <line class="links" stroke="url(#fade1)" style="display: none;"/>
+      <g class="stat" tabindex="0" role="button" aria-label="Synergy 5" data-name="Synergy" data-value="5" data-desc="How well it works with your team">
+        <line class="axis" x1="220" y1="145" x2="220" y2="60"/>
+        <circle class="ring" r="5" cx="220" cy="60"/>
+        <circle class="dot" r="4" cx="220" cy="60"/>
+        <text x="220" y="42" text-anchor="middle">Synergy 5</text>
+      </g>
+      <g class="stat" tabindex="0" role="button" aria-label="DPS 5" data-name="DPS" data-value="5" data-desc="How much damage the build deals">
+        <line class="axis" x1="220" y1="145" x2="300.84" y2="118.734"/>
+        <circle class="ring" r="5" cx="300.84" cy="118.734"/>
+        <circle class="dot" r="4" cx="300.84" cy="118.734"/>
+        <text x="321.763" y="115.935" text-anchor="start">DPS 5</text>
+      </g>
+      <g class="stat" tabindex="0" role="button" aria-label="Independence 3" data-name="Independence" data-value="3" data-desc="How much sustain the build has and how well it gives itself boons">
+        <line class="axis" x1="220" y1="145" x2="269.962" y2="213.766"/>
+        <circle class="ring" r="5" cx="249.977" cy="186.26"/>
+        <circle class="dot" r="4" cx="249.977" cy="186.26"/>
+        <text x="282.893" y="235.565" text-anchor="start">Independence 3</text>
+      </g>
+      <g class="stat" tabindex="0" role="button" aria-label="Crowd control 1" data-name="Crowd control" data-value="1" data-desc="How much crowd control the build brings">
+        <line class="axis" x1="220" y1="145" x2="170.038" y2="213.766"/>
+        <circle class="ring" r="5" cx="210.008" cy="158.753"/>
+        <circle class="dot" r="4" cx="210.008" cy="158.753"/>
+        <text x="157.107" y="235.565" text-anchor="end">Crowd control 1</text>
+      </g>
+      <g class="stat" tabindex="0" role="button" aria-label="Achieving mastery 5" data-name="Achieving mastery" data-value="5" data-desc="How easy it is to master the build">
+        <line class="axis" x1="220" y1="145" x2="139.16" y2="118.734"/>
+        <circle class="ring" r="5" cx="139.16" cy="118.734"/>
+        <circle class="dot" r="4" cx="139.16" cy="118.734"/>
+        <text x="118.237" y="115.935" text-anchor="end">Achieving mastery 5</text>
       </g>
     </svg>
-      <span class="sb-lab t" style="left:50%;top:11%">Synergy <b>5</b><button type="button" aria-label="About Synergy" aria-describedby="sb-tip0">?</button><span class="sb-tip" role="tooltip" id="sb-tip0">How well it works with your team</span></span>
-      <span class="sb-lab r side" style="left:73.5%;top:39.7%">DPS <b>5</b><button type="button" aria-label="About DPS" aria-describedby="sb-tip1">?</button><span class="sb-tip" role="tooltip" id="sb-tip1">How much damage the build deals</span></span>
-      <span class="sb-lab r up" style="left:71%;top:89%">Independence <b>3</b><button type="button" aria-label="About Independence" aria-describedby="sb-tip2">?</button><span class="sb-tip" role="tooltip" id="sb-tip2">How much sustain the build has and how well it gives itself boons</span></span>
-      <span class="sb-lab l up" style="left:29%;top:89%">Crowd control <b>1</b><button type="button" aria-label="About Crowd control" aria-describedby="sb-tip3">?</button><span class="sb-tip" role="tooltip" id="sb-tip3">How much crowd control the build brings</span></span>
-      <span class="sb-lab l side" style="left:26.5%;top:39.7%">Achieving mastery <b>5</b><button type="button" aria-label="About Achieving mastery" aria-describedby="sb-tip4">?</button><span class="sb-tip" role="tooltip" id="sb-tip4">How easy it is to master the build</span></span>
+      <div id="info" class="sb-radar-info" aria-live="polite"></div>
     </div>
     <p><b>Synergy:</b> works great with other Soulbeasts. With the Leader of the Pack trait used in the Static pre-cast, stances like One Wolf Pack also buff nearby allies, and multiple Soulbeasts’ stances stack.</p>
   </section>
