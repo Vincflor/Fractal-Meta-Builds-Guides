@@ -273,7 +273,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:5.6s"><span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:5.53s"><span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span></span>
 <div class="sb-boss-name">Ensolyss</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
