@@ -1893,12 +1893,15 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 .sb .shape { fill: rgba(134, 201, 107, 0.22); stroke: #86c96b; stroke-width: 2; stroke-linejoin: round; }
 .sb .sb-plot {
   transform-box: view-box;
-  transform-origin: 50% 50%;
-  animation: sb-plot-expand 400ms cubic-bezier(0.22, 0.8, 0.28, 1) both;
+  transform-origin: 200px 135px;
+  animation: sb-plot-expand 900ms linear both;
+  will-change: transform;
 }
 @keyframes sb-plot-expand {
-  from { transform: scale(0); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  0% { transform: scale(0); animation-timing-function: cubic-bezier(0.16, 0.84, 0.3, 1); }
+  65% { transform: scale(1.13); animation-timing-function: ease-in-out; }
+  82% { transform: scale(0.96); animation-timing-function: ease-out; }
+  100% { transform: scale(1); }
 }
 .sb circle { fill: #a8e063; }
 .sb text { fill: var(--md-typeset-color); font-size: 13px; dominant-baseline: middle; }
@@ -1918,7 +1921,7 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 .sb .sb-chart { position: relative; width: 100%; max-width: 21.5rem; margin: 0 auto; }
 .sb .sb-chart > svg { display: block; }
 .sb .sb-lab { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font-size: 0.82rem; }
-.sb .sb-lab b { color: inherit; }
+.sb .sb-lab b { color: #a8e063; }
 .sb .sb-lab button {
   width: 16px;
   height: 16px;
@@ -1979,6 +1982,7 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 .sb-box-wrap { min-width: 0; container: sb-box / inline-size; }
 .sb-box, .sb-box *, .sb-box *::before, .sb-box *::after { box-sizing: border-box; }
 .sb-box {
+  position: relative;
   --sb-fs: 0.72rem;
   --sb-ic: 18px;
   --sb-gap: 4px;
@@ -2039,43 +2043,38 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   position: absolute;
   top: var(--sb-tl-top);
   height: 2px;
-  background: repeating-linear-gradient(90deg, #8ecf6c 0 12px, transparent 12px 16px, #8ecf6c 16px 19px, transparent 19px 23px);
+  background: repeating-linear-gradient(90deg, #a8e063 0 12px, transparent 12px 16px, #a8e063 16px 19px, transparent 19px 23px);
   background-size: 23px 2px;
-  animation: sb-route-flow 1.7s linear infinite;
+  box-shadow: 0 0 6px rgba(168, 224, 99, 0.45);
+  animation: sb-route-flow 0.85s linear infinite;
 }
-.sb-box .sb-so { --route-start: 16.67%; --route-end: 96%; --route-duration: 5.6s; }
-.sb-box .sb-nm { --route-start: 4%; --route-end: 83.33%; --route-duration: 5.6s; }
 .sb-box .sb-so .sb-line { left: 16.67%; right: 4%; }
 .sb-box .sb-nm .sb-line { left: 4%; right: 16.67%; }
 @keyframes sb-route-flow {
   to { background-position: 23px 0; }
 }
-@keyframes sb-route-travel {
-  0% { left: var(--route-start); opacity: 0; }
-  2% { opacity: 0.9; }
-  99% { opacity: 0.9; }
-  100% { left: var(--route-end); opacity: 0; }
-}
 @keyframes sb-icon-glow {
-  0% { filter: drop-shadow(0 0 0 rgba(142, 207, 108, 0)); }
-  1.2% { filter: drop-shadow(0 0 3px rgba(142, 207, 108, 0.85)) drop-shadow(0 0 7px rgba(142, 207, 108, 0.35)); }
-  6%, 100% { filter: drop-shadow(0 0 0 rgba(142, 207, 108, 0)); }
+  0% { filter: drop-shadow(0 0 6px rgba(168, 224, 99, 1)) drop-shadow(0 0 16px rgba(168, 224, 99, 0.8)); transform: scale(1.18); }
+  8%, 100% { filter: drop-shadow(0 0 0 rgba(168, 224, 99, 0)); transform: scale(1); }
 }
 .sb-box .sb-chev {
   position: absolute;
-  top: var(--sb-chev-top);
-  left: var(--route-start, 4%);
-  width: 16px;
-  height: 14px;
-  margin-left: -8px;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 19px;
+  margin: -9.5px 0 0 -11px;
   background: #090d13;
   fill: none;
-  stroke: #8ecf6c;
-  stroke-width: 2;
+  stroke: #b6ef7b;
+  stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.9;
-  animation: sb-route-travel var(--route-duration, 5.6s) linear infinite;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 0 5px rgba(168, 224, 99, 0.95));
+  will-change: transform, opacity;
 }
 .sb-box .sb-mini {
   position: absolute;
@@ -2092,7 +2091,7 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   z-index: 1;
   display: block;
   line-height: 0;
-  animation: sb-icon-glow var(--route-duration, 5.6s) linear infinite;
+  animation: sb-icon-glow var(--route-duration, 3.6s) linear infinite;
   animation-delay: var(--glow-delay, 0s);
 }
 .sb-box .sb-mini i {
@@ -2114,7 +2113,7 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 .sb-box .sb-hex-wrap {
   display: inline-flex;
   line-height: 0;
-  animation: sb-icon-glow var(--route-duration, 5.6s) linear infinite;
+  animation: sb-icon-glow var(--route-duration, 3.6s) linear infinite;
   animation-delay: var(--glow-delay, 0s);
 }
 .sb-box .sb-hex {
@@ -2335,20 +2334,16 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
    completely static. */
 @media (prefers-reduced-motion: reduce) {
   .sb .sb-plot {
-    animation-duration: 400ms !important;
+    animation-duration: 900ms !important;
     animation-delay: 0s !important;
   }
   .sb-box .sb-line {
-    animation-duration: 1.7s !important;
-    animation-delay: 0s !important;
-  }
-  .sb-box .sb-chev {
-    animation-duration: var(--route-duration, 5.6s) !important;
+    animation-duration: 0.85s !important;
     animation-delay: 0s !important;
   }
   .sb-box .sb-hex-wrap,
   .sb-box .sb-mini-ic {
-    animation-duration: var(--route-duration, 5.6s) !important;
+    animation-duration: var(--route-duration, 3.6s) !important;
     animation-delay: var(--glow-delay, 0s) !important;
   }
   .gear-tablist label,

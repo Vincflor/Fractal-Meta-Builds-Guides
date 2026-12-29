@@ -103,8 +103,6 @@ The build is rather self-sufficient due to:
 
 This build benefits from slaying potions and slaying sigils such as <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span> and <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon" src="../../icons/overview/sigil-serpent-slaying.png" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span>.
 
-<img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> is used in Shattered Observatory CM and Nightmare CM.
-
 ## Equipment { .section-divider }
 
 <!-- gear: power-soulbeast -->
@@ -160,13 +158,13 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="sb-box-wrap">
 <div class="sb-box" aria-label="Fractal set-up reference">
 <div class="sb-box-title">Fractal Set-up Reference</div>
+<svg class="sb-chev" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
 <section class="sb-box-sec sb-so">
 <div class="sb-sec-title">Shattered Observatory CM</div>
 <div class="sb-track">
 <div class="sb-tl" aria-hidden="true">
 <span class="sb-line"></span>
-<svg class="sb-chev" viewBox="0 0 16 14"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:1.18s"><i></i></span><em>Mini-event</em></span>
+<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:0.3s"><i></i></span><em>Mini-event</em></span>
 </div>
 <div class="sb-bosses">
 <article class="sb-boss">
@@ -188,7 +186,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:2.35s"><span class="sb-hex"><img src="../../icons/bosses/artsariiv.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:0.61s"><span class="sb-hex"><img src="../../icons/bosses/artsariiv.png" alt=""></span></span>
 <div class="sb-boss-name">Artsariiv</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -206,7 +204,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:4.7s"><span class="sb-hex"><img src="../../icons/bosses/arkk.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:1.21s"><span class="sb-hex"><img src="../../icons/bosses/arkk.png" alt=""></span></span>
 <div class="sb-boss-name">Arkk</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -231,13 +229,12 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="sb-track">
 <div class="sb-tl" aria-hidden="true">
 <span class="sb-line"></span>
-<svg class="sb-chev" viewBox="0 0 16 14"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:2.07s"><i></i></span><em>Mini-event</em></span>
-<span class="sb-mini" style="left:66.667%"><span class="sb-mini-ic" style="--glow-delay:4.42s"><i></i></span><em>Mini-event</em></span>
+<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:2.33s"><i></i></span><em>Mini-event</em></span>
+<span class="sb-mini" style="left:66.667%"><span class="sb-mini-ic" style="--glow-delay:2.94s"><i></i></span><em>Mini-event</em></span>
 </div>
 <div class="sb-bosses">
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:0.9s"><span class="sb-hex"><img src="../../icons/bosses/mama.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:2.03s"><span class="sb-hex"><img src="../../icons/bosses/mama.png" alt=""></span></span>
 <div class="sb-boss-name">MAMA</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -255,7 +252,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:3.25s"><span class="sb-hex"><img src="../../icons/bosses/siax.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:2.64s"><span class="sb-hex"><img src="../../icons/bosses/siax.png" alt=""></span></span>
 <div class="sb-boss-name">Siax</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -273,7 +270,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex-wrap" style="--glow-delay:5.53s"><span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span></span>
+<span class="sb-hex-wrap" style="--glow-delay:3.24s"><span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span></span>
 <div class="sb-boss-name">Ensolyss</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>

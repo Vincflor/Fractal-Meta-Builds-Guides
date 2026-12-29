@@ -37,8 +37,6 @@ La build es bastante autosuficiente gracias a:
 
 Esta build se beneficia de pociones y sellos de exterminio, como <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span> y <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon" src="../../icons/overview/sigil-serpent-slaying.png" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span>.
 
-<img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> se usa en los modos CM de Shattered Observatory y Nightmare.
-
 ## Equipamiento { .section-divider }
 
 <!-- gear: power-soulbeast -->

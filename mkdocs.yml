@@ -15,6 +15,7 @@ extra_javascript:
   - javascripts/build.js
   - javascripts/gear-notes.js
   - javascripts/panel-anim.js
+  - javascripts/route-anim.js
   - javascripts/armory-loader.js
   - javascripts/section-nav.js
   - javascripts/build-menu.js
