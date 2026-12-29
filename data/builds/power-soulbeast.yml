@@ -33,13 +33,13 @@ gear:
     anchor: sigil
     body: |
       <ul>
-      <li>Replace <span class="tt" data-tt="sigil-impact"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Impact</span></span> with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> where you don’t benefit from Exposed (e.g. Artsariiv).</li>
+      <li>Replace with <span class="tt" data-tt="sigil-serpent-slaying"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Serpent Slaying</span></span> at Siax and Ensolyss, or with <span class="tt" data-tt="sigil-severance"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-sigil">Superior Sigil of Severance</span></span> where you don’t benefit from Exposed (e.g. Artsariiv).</li>
       </ul>
   - title: Utility Note
     anchor: utility
     body: |
       <ul>
-      <li>At Arkk, swap <span class="tt" data-tt="sharpening-stone"><img class="inline-icon" src="../../icons/gear/sharpening-stone.png" alt=""><span class="t-item">Superior Sharpening Stone</span></span> for <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span>.</li>
+      <li>At Arkk, swap to <span class="tt" data-tt="slaying-potion"><img class="inline-icon" src="../../icons/overview/slaying-potion.png" alt=""><span class="t-item">Powerful Potion of Slaying Scarlet’s Armies</span></span>.</li>
       </ul>
   - title: Food Note
     anchor: food
