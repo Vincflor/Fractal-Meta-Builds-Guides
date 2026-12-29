@@ -1880,6 +1880,7 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 .sb .sb-conds { --c: #e0523a; }
 .sb .sb-row em { font-style: normal; color: inherit; }
 .sb .sb-row .sb-boons em { color: var(--c); }
+.sb .sb-row .sb-conds em { color: var(--c); }
 .sb .sb-stats {
   display: flex;
   flex-direction: column;
@@ -2329,10 +2330,31 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   color: var(--md-typeset-color);
 }
 
+/* Keep the requested overview, route, and tab animations running even when
+   the OS/browser requests reduced motion; those controls otherwise appeared
+   completely static. */
 @media (prefers-reduced-motion: reduce) {
-  .sb .sb-plot,
-  .sb-box .sb-line,
-  .sb-box .sb-chev,
+  .sb .sb-plot {
+    animation-duration: 400ms !important;
+    animation-delay: 0s !important;
+  }
+  .sb-box .sb-line {
+    animation-duration: 1.7s !important;
+    animation-delay: 0s !important;
+  }
+  .sb-box .sb-chev {
+    animation-duration: var(--route-duration, 5.6s) !important;
+    animation-delay: 0s !important;
+  }
   .sb-box .sb-hex-wrap,
-  .sb-box .sb-mini-ic { animation: none !important; filter: none !important; }
+  .sb-box .sb-mini-ic {
+    animation-duration: var(--route-duration, 5.6s) !important;
+    animation-delay: var(--glow-delay, 0s) !important;
+  }
+  .gear-tablist label,
+  .rotation-relic-tabs label,
+  .rotation-preset-tabs label {
+    transition-duration: 0.15s !important;
+    transition-delay: 0s !important;
+  }
 }

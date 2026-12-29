@@ -3,7 +3,6 @@
 
   var DURATION = 150;
   var EASING = 'ease-out';
-  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 
   var GROUPS = [
     {
@@ -58,7 +57,7 @@
     if (!el) { return; }
     cleanupLeave(el);
     cleanupEnter(el);
-    if (!el.animate || (reduce && reduce.matches)) { return; }
+    if (!el.animate) { return; }
     el.classList.add('tab-panel-leaving');
     var top = 0;
     if (reference && reference.parentNode === el.parentNode) {
@@ -89,7 +88,7 @@
     if (!el) { return; }
     cleanupEnter(el);
     cleanupLeave(el);
-    if (!el.animate || (reduce && reduce.matches)) { return; }
+    if (!el.animate) { return; }
     var anim = el.animate(
       [
         { opacity: 0, transform: 'translateY(-4px)' },
