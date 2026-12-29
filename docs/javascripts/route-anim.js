@@ -1,9 +1,10 @@
 (function () {
   'use strict';
 
-  var HIDE_MS = 420;      // arrow vanishes briefly at each hexagon
+  var HIDE_MS = 420;      // arrow pauses behind each hexagon
   var TELEPORT_MS = 520;  // hidden gap when jumping to the next encounter row
   var TRAVEL_TOTAL_MS = 6500;
+  var ARROW_HALF_W = 7;   // half of the 14px arrow width
 
   function init() {
     var box = document.querySelector('.sb-box');
@@ -38,9 +39,11 @@
       var list = [];
       Array.prototype.forEach.call(nodes, function (el) {
         var r = el.getBoundingClientRect();
-        var cx = r.left + r.width / 2 - (boxRect.left + box.clientLeft);
-        cx = Math.max(line.left, Math.min(line.right, cx));
-        list.push({ el: el, x: cx });
+        var left = r.left - (boxRect.left + box.clientLeft);
+        var cx = left + r.width / 2;
+        var x = Math.max(line.left, Math.min(line.right, cx));
+        var touchX = Math.max(line.left, Math.min(line.right, left - ARROW_HALF_W));
+        list.push({ el: el, x: x, touchX: touchX });
       });
       list.sort(function (a, b) { return a.x - b.x; });
       return list;
@@ -54,7 +57,7 @@
         if (stops.length === 1 && Math.abs(icon.x - start.x) < 0.75) {
           start.el = icon.el;
         } else {
-          stops.push({ x: icon.x, y: line.y, el: icon.el, isEnd: false });
+          stops.push({ x: icon.x, y: line.y, el: icon.el, touchX: icon.touchX, isEnd: false });
         }
       });
       var last = stops[stops.length - 1];
@@ -119,10 +122,9 @@
         if (rowIndex === 0) {
           if (start.el) {
             arrivals.push({ el: start.el, t: 0 });
-            push(0, start.x, start.y, 0);
-            push(HIDE_MS, start.x, start.y, 0);
-            cursor = HIDE_MS + 1;
-            push(cursor, start.x, start.y, 1);
+            push(0, start.x, start.y, 1);
+            push(HIDE_MS, start.x, start.y, 1);
+            cursor = HIDE_MS;
           } else {
             cursor = 0;
             push(0, start.x, start.y, 1);
@@ -138,28 +140,28 @@
           var from = stops[i - 1];
           var stop = stops[i];
           var dist = Math.abs(stop.x - from.x);
-          var arrival = cursor + (speed > 0 ? dist / speed : 0);
+          var travel = speed > 0 ? dist / speed : 0;
+          var arrival = cursor + travel;
           push(arrival, stop.x, stop.y, 1);
 
           if (stop.el) {
-            arrivals.push({ el: stop.el, t: arrival });
+            var span = stop.x - from.x;
+            var ratio = span > 0.001 ? (stop.touchX - from.x) / span : 0;
+            ratio = Math.max(0, Math.min(1, ratio));
+            arrivals.push({ el: stop.el, t: cursor + travel * ratio });
           }
 
-          var isLastStopOfPath = row.isLastRow && i === stops.length - 1;
-          if (stop.hide > 0) {
+          if (stop.isEnd && !row.isLastRow) {
+            // Hide for the teleport gap, then jump to the next row start.
             push(arrival + 1, stop.x, stop.y, 0);
-            if (row.isLastRow && isLastStopOfPath) {
-              push(arrival + stop.hide + 1, stop.x, stop.y, 0);
-              cursor = arrival + stop.hide + 1;
-            } else if (stop.isEnd && !row.isLastRow) {
-              push(arrival + stop.hide, stop.x, stop.y, 0);
-              prevRowEndTime = arrival;
-              cursor = arrival + stop.hide + 1;
-            } else {
-              push(arrival + stop.hide, stop.x, stop.y, 0);
-              cursor = arrival + stop.hide + 1;
-              push(cursor, stop.x, stop.y, 1);
-            }
+            push(arrival + stop.hide, stop.x, stop.y, 0);
+            prevRowEndTime = arrival;
+            cursor = arrival + stop.hide + 1;
+          } else if (stop.el) {
+            // Pause at the icon center behind the hexagon (opacity stays 1
+            // so the icon itself covers the arrow).
+            push(arrival + HIDE_MS, stop.x, stop.y, 1);
+            cursor = arrival + HIDE_MS;
           } else {
             cursor = arrival;
           }

@@ -2036,12 +2036,12 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   right: 0;
   top: 0;
   height: calc(var(--sb-hex-h) + 2px);
-  z-index: 2;
   pointer-events: none;
 }
 .sb-box .sb-line {
   position: absolute;
   top: var(--sb-tl-top);
+  z-index: 1;
   height: 2px;
   background: repeating-linear-gradient(90deg, #a8e063 0 12px, transparent 12px 16px, #a8e063 16px 19px, transparent 19px 23px);
   background-size: 23px 2px;
@@ -2071,13 +2071,13 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   stroke-linecap: round;
   stroke-linejoin: round;
   opacity: 0;
-  z-index: 4;
+  z-index: 2;
   pointer-events: none;
-  filter: drop-shadow(0 0 4px rgba(168, 224, 99, 0.95));
   will-change: transform, opacity;
 }
 .sb-box .sb-mini {
   position: absolute;
+  z-index: 3;
   top: var(--sb-mini-top);
   width: 60px;
   margin-left: -30px;
