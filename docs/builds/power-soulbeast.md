@@ -60,7 +60,7 @@ Power Damage Build
   <!-- To change a rating, move that point in the chart and edit its number in the label. Each point is out of 5. -->
   <section class="sb-stats">
     <div class="sb-chart">
-    <svg viewBox="0 0 400 270" role="img" aria-label="Synergy 5 of 5, DPS 5 of 5, Independence 3 of 5, Crowd control 1 of 5, Achieving mastery 4 of 5">
+    <svg viewBox="0 0 400 270" role="img" aria-label="Synergy 5 of 5, DPS 5 of 5, Independence 3 of 5, Crowd control 1 of 5, Achieving mastery 5 of 5">
       <polygon class="grid" points="200.0,117.0 217.1,129.4 210.6,149.6 189.4,149.6 182.9,129.4"/>
       <polygon class="grid" points="200.0,99.0 234.2,123.9 221.2,164.1 178.8,164.1 165.8,123.9"/>
       <polygon class="grid" points="200.0,81.0 251.4,118.3 231.7,178.7 168.3,178.7 148.6,118.3"/>
@@ -71,18 +71,20 @@ Power Damage Build
       <line class="grid" x1="200" y1="135" x2="252.9" y2="207.8"/>
       <line class="grid" x1="200" y1="135" x2="147.1" y2="207.8"/>
       <line class="grid" x1="200" y1="135" x2="114.4" y2="107.2"/>
-      <polygon class="shape" points="200.0,45.0 285.6,107.2 231.7,178.7 189.4,149.6 165.8,123.9"/>
-      <circle cx="200.0" cy="45.0" r="3.5"/>
-      <circle cx="285.6" cy="107.2" r="3.5"/>
-      <circle cx="231.7" cy="178.7" r="3.5"/>
-      <circle cx="189.4" cy="149.6" r="3.5"/>
-      <circle cx="165.8" cy="123.9" r="3.5"/>
+      <g class="sb-plot">
+        <polygon class="shape" points="200.0,45.0 285.6,107.2 231.7,178.7 189.4,149.6 114.4,107.2"/>
+        <circle cx="200.0" cy="45.0" r="3.5"/>
+        <circle cx="285.6" cy="107.2" r="3.5"/>
+        <circle cx="231.7" cy="178.7" r="3.5"/>
+        <circle cx="189.4" cy="149.6" r="3.5"/>
+        <circle cx="114.4" cy="107.2" r="3.5"/>
+      </g>
     </svg>
       <span class="sb-lab t" style="left:50%;top:11%">Synergy <b>5</b><button type="button" aria-label="About Synergy" aria-describedby="sb-tip0">?</button><span class="sb-tip" role="tooltip" id="sb-tip0">How well it works with your team</span></span>
       <span class="sb-lab r side" style="left:73.5%;top:39.7%">DPS <b>5</b><button type="button" aria-label="About DPS" aria-describedby="sb-tip1">?</button><span class="sb-tip" role="tooltip" id="sb-tip1">How much damage the build deals</span></span>
       <span class="sb-lab r up" style="left:71%;top:89%">Independence <b>3</b><button type="button" aria-label="About Independence" aria-describedby="sb-tip2">?</button><span class="sb-tip" role="tooltip" id="sb-tip2">How much sustain the build has and how well it gives itself boons</span></span>
       <span class="sb-lab l up" style="left:29%;top:89%">Crowd control <b>1</b><button type="button" aria-label="About Crowd control" aria-describedby="sb-tip3">?</button><span class="sb-tip" role="tooltip" id="sb-tip3">How much crowd control the build brings</span></span>
-      <span class="sb-lab l side" style="left:26.5%;top:39.7%">Achieving mastery <b>2</b><button type="button" aria-label="About Achieving mastery" aria-describedby="sb-tip4">?</button><span class="sb-tip" role="tooltip" id="sb-tip4">How easy it is to master the build</span></span>
+      <span class="sb-lab l side" style="left:26.5%;top:39.7%">Achieving mastery <b>5</b><button type="button" aria-label="About Achieving mastery" aria-describedby="sb-tip4">?</button><span class="sb-tip" role="tooltip" id="sb-tip4">How easy it is to master the build</span></span>
     </div>
     <p><b>Synergy:</b> works great with other Soulbeasts. With the Leader of the Pack trait used in the Static pre-cast, stances like One Wolf Pack also buff nearby allies, and multiple Soulbeasts’ stances stack.</p>
   </section>
@@ -163,15 +165,12 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="sb-track">
 <div class="sb-tl" aria-hidden="true">
 <span class="sb-line"></span>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:25%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:41.6%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:66.67%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:92%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<span class="sb-mini" style="left:33.333%"><i></i><em>Mini-event</em></span>
+<svg class="sb-chev" viewBox="0 0 16 14"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:1.18s"><i></i></span><em>Mini-event</em></span>
 </div>
 <div class="sb-bosses">
 <article class="sb-boss">
-<span class="sb-hex"><img src="../../icons/bosses/skorvald.png" alt=""></span>
+<span class="sb-hex-wrap" style="--glow-delay:0s"><span class="sb-hex"><img src="../../icons/bosses/skorvald.png" alt=""></span></span>
 <div class="sb-boss-name">Skorvald</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -189,7 +188,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex"><img src="../../icons/bosses/artsariiv.png" alt=""></span>
+<span class="sb-hex-wrap" style="--glow-delay:2.35s"><span class="sb-hex"><img src="../../icons/bosses/artsariiv.png" alt=""></span></span>
 <div class="sb-boss-name">Artsariiv</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -207,7 +206,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex"><img src="../../icons/bosses/arkk.png" alt=""></span>
+<span class="sb-hex-wrap" style="--glow-delay:4.7s"><span class="sb-hex"><img src="../../icons/bosses/arkk.png" alt=""></span></span>
 <div class="sb-boss-name">Arkk</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -232,17 +231,13 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="sb-track">
 <div class="sb-tl" aria-hidden="true">
 <span class="sb-line"></span>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:8%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:25%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:41.6%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:58.4%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<svg class="sb-chev" viewBox="0 0 16 14" style="left:75%"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
-<span class="sb-mini" style="left:33.333%"><i></i><em>Mini-event</em></span>
-<span class="sb-mini" style="left:66.667%"><i></i><em>Mini-event</em></span>
+<svg class="sb-chev" viewBox="0 0 16 14"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<span class="sb-mini" style="left:33.333%"><span class="sb-mini-ic" style="--glow-delay:2.07s"><i></i></span><em>Mini-event</em></span>
+<span class="sb-mini" style="left:66.667%"><span class="sb-mini-ic" style="--glow-delay:4.42s"><i></i></span><em>Mini-event</em></span>
 </div>
 <div class="sb-bosses">
 <article class="sb-boss">
-<span class="sb-hex"><img src="../../icons/bosses/mama.png" alt=""></span>
+<span class="sb-hex-wrap" style="--glow-delay:0.9s"><span class="sb-hex"><img src="../../icons/bosses/mama.png" alt=""></span></span>
 <div class="sb-boss-name">MAMA</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -260,7 +255,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex"><img src="../../icons/bosses/siax.png" alt=""></span>
+<span class="sb-hex-wrap" style="--glow-delay:3.25s"><span class="sb-hex"><img src="../../icons/bosses/siax.png" alt=""></span></span>
 <div class="sb-boss-name">Siax</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
@@ -278,7 +273,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 </div>
 </article>
 <article class="sb-boss">
-<span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span>
+<span class="sb-hex-wrap" style="--glow-delay:5.6s"><span class="sb-hex"><img src="../../icons/bosses/ensolyss.png" alt=""></span></span>
 <div class="sb-boss-name">Ensolyss</div>
 <ul class="sb-cons">
 <li><span class="tt sb-cons-tip t-sigil" data-tt="sigil-force" data-label="Force" aria-label="Superior Sigil of Force"><img src="../../icons/gear/sigil-force.png" alt=""></span></li>
