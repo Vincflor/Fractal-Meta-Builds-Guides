@@ -1153,9 +1153,8 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem 0.6rem;
-  margin: 0.8rem 0 0.9rem;
+  margin: 0;
 }
-.bld-toolbar + .bld-layout { margin-top: 0; }
 .bld-options { position: relative; }
 .bld-options > input { position: absolute; opacity: 0; pointer-events: none; }
 .bld-tablist { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }

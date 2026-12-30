@@ -43,6 +43,8 @@ Esta build se beneficia de pociones y sellos de exterminio, como <span class="tt
 
 ## Configuración { .section-divider }
 
+<div class="bld-layout">
+<div class="bld-left">
 <div class="bld-toolbar">
   <div class="bld-options">
     <input type="radio" name="build-option" id="bo1" checked>
@@ -52,9 +54,6 @@ Esta build se beneficia de pociones y sellos de exterminio, como <span class="tt
   </div>
   <button type="button" class="bld-template-btn" data-copy-build data-copied-label="¡Copiado!" data-failed-label="Error al copiar"><span class="bld-template-code" aria-hidden="true">&lt;/&gt;</span> <span class="bld-template-label" aria-live="polite">Plantilla de build</span></button>
 </div>
-
-<div class="bld-layout">
-<div class="bld-left">
 <div class="bld-note bld-merged">
 <div class="bld-slot bld-slot-skills"></div>
 <div class="note-body">

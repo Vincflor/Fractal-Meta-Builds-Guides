@@ -138,6 +138,8 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 
 ## Build { .section-divider }
 
+<div class="bld-layout">
+<div class="bld-left">
 <div class="bld-toolbar">
   <div class="bld-options">
     <input type="radio" name="build-option" id="bo1" checked>
@@ -147,9 +149,6 @@ This build benefits from slaying potions and slaying sigils such as <span class=
   </div>
   <button type="button" class="bld-template-btn" data-copy-build><span class="bld-template-code" aria-hidden="true">&lt;/&gt;</span> <span class="bld-template-label" aria-live="polite">Build Template</span></button>
 </div>
-
-<div class="bld-layout">
-<div class="bld-left">
 <div class="bld-note bld-merged">
 <div class="bld-slot bld-slot-skills"></div>
 <div class="note-body">
