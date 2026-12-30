@@ -25,6 +25,66 @@ Power Damage Build
 ## Overview { .section-divider }
 
 <div class="sb">
+  <!-- Radar ratings are drawn by radar-anim.js from these data attributes. Each point is out of 5. -->
+  <section class="sb-stats">
+    <div class="sb-radar">
+    <svg id="chart" viewBox="0 0 440 290">
+      <polygon class="grid" points="220,128 236.168,139.747 229.992,158.753 210.008,158.753 203.832,139.747"/>
+      <polygon class="grid" points="220,111 252.336,134.493 239.985,172.507 200.015,172.507 187.664,134.493"/>
+      <polygon class="grid" points="220,94 268.504,129.24 249.977,186.26 190.023,186.26 171.496,129.24"/>
+      <polygon class="grid" points="220,77 284.672,123.987 259.969,200.013 180.031,200.013 155.328,123.987"/>
+      <polygon class="grid" points="220,60 300.84,118.734 269.962,213.766 170.038,213.766 139.16,118.734"/>
+      <polygon id="shape" points="220,60 300.84,118.734 249.977,186.26 210.008,158.753 139.16,118.734"/>
+      <defs>
+        <linearGradient id="fade0" gradientUnits="userSpaceOnUse" style="display: none;">
+          <stop offset="0" stop-color="#b5dd98" stop-opacity="1"/>
+          <stop offset="0.4" stop-color="#b5dd98" stop-opacity="0.8"/>
+          <stop offset="1" stop-color="#b5dd98" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="fade1" gradientUnits="userSpaceOnUse" style="display: none;">
+          <stop offset="0" stop-color="#b5dd98" stop-opacity="1"/>
+          <stop offset="0.4" stop-color="#b5dd98" stop-opacity="0.8"/>
+          <stop offset="1" stop-color="#b5dd98" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line class="links" stroke="url(#fade0)" style="display: none;"/>
+      <line class="links" stroke="url(#fade1)" style="display: none;"/>
+      <g class="stat" tabindex="0" role="button" aria-label="Synergy 5" data-name="Synergy" data-value="5" data-desc="Extremely powerful when utilize the synergy">
+        <line class="axis" x1="220" y1="145" x2="220" y2="60"/>
+        <circle class="ring" r="5" cx="220" cy="60"/>
+        <circle class="dot" r="4" cx="220" cy="60"/>
+        <text x="220" y="42" text-anchor="middle">Synergy <tspan class="sb-radar-val">5</tspan></text>
+      </g>
+      <g class="stat" tabindex="0" role="button" aria-label="Dps 5" data-name="Dps" data-value="5" data-desc="Highest damage output">
+        <line class="axis" x1="220" y1="145" x2="300.84" y2="118.734"/>
+        <circle class="ring" r="5" cx="300.84" cy="118.734"/>
+        <circle class="dot" r="4" cx="300.84" cy="118.734"/>
+        <text x="321.763" y="115.935" text-anchor="start">Dps <tspan class="sb-radar-val">5</tspan></text>
+      </g>
+      <g class="stat" tabindex="0" role="button" aria-label="Independence 3" data-name="Independence" data-value="3" data-desc="Can survive for a little while without healer and self-provide necessary boons">
+        <line class="axis" x1="220" y1="145" x2="269.962" y2="213.766"/>
+        <circle class="ring" r="5" cx="249.977" cy="186.26"/>
+        <circle class="dot" r="4" cx="249.977" cy="186.26"/>
+        <text x="282.893" y="235.565" text-anchor="start">Independence <tspan class="sb-radar-val">3</tspan></text>
+      </g>
+      <g class="stat" tabindex="0" role="button" aria-label="Crowd control 1" data-name="Crowd control" data-value="1" data-desc="Little to none CC available options">
+        <line class="axis" x1="220" y1="145" x2="170.038" y2="213.766"/>
+        <circle class="ring" r="5" cx="210.008" cy="158.753"/>
+        <circle class="dot" r="4" cx="210.008" cy="158.753"/>
+        <text x="157.107" y="235.565" text-anchor="end">Crowd control <tspan class="sb-radar-val">1</tspan></text>
+      </g>
+      <g class="stat" tabindex="0" role="button" aria-label="Achieving mastery 5" data-name="Achieving mastery" data-value="5" data-desc="Extremely easy to reach full potential">
+        <line class="axis" x1="220" y1="145" x2="139.16" y2="118.734"/>
+        <circle class="ring" r="5" cx="139.16" cy="118.734"/>
+        <circle class="dot" r="4" cx="139.16" cy="118.734"/>
+        <text x="118.237" y="115.935" text-anchor="end">Achieving mastery <tspan class="sb-radar-val">5</tspan></text>
+      </g>
+    </svg>
+      <div id="info" class="sb-radar-info" aria-live="polite"></div>
+    </div>
+    <p><b>Synergy:</b> works great with other Soulbeasts. With the Leader of the Pack trait used in the Static pre-cast, stances like One Wolf Pack also buff nearby allies, and multiple Soulbeasts’ stances stack.</p>
+  </section>
+
   <section>
     <div class="sb-row"><strong>Up-to-date</strong>
       <div class="sb-up">
@@ -56,66 +116,6 @@ Power Damage Build
       </ul>
     </div>
   </section>
-
-  <!-- Radar ratings are drawn by radar-anim.js from these data attributes. Each point is out of 5. -->
-  <section class="sb-stats">
-    <div class="sb-radar">
-    <svg id="chart" viewBox="0 0 440 290">
-      <polygon class="grid" points="220,128 236.168,139.747 229.992,158.753 210.008,158.753 203.832,139.747"/>
-      <polygon class="grid" points="220,111 252.336,134.493 239.985,172.507 200.015,172.507 187.664,134.493"/>
-      <polygon class="grid" points="220,94 268.504,129.24 249.977,186.26 190.023,186.26 171.496,129.24"/>
-      <polygon class="grid" points="220,77 284.672,123.987 259.969,200.013 180.031,200.013 155.328,123.987"/>
-      <polygon class="grid" points="220,60 300.84,118.734 269.962,213.766 170.038,213.766 139.16,118.734"/>
-      <polygon id="shape" points="220,60 300.84,118.734 249.977,186.26 210.008,158.753 139.16,118.734"/>
-      <defs>
-        <linearGradient id="fade0" gradientUnits="userSpaceOnUse" style="display: none;">
-          <stop offset="0" stop-color="#b5dd98" stop-opacity="1"/>
-          <stop offset="0.4" stop-color="#b5dd98" stop-opacity="0.8"/>
-          <stop offset="1" stop-color="#b5dd98" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="fade1" gradientUnits="userSpaceOnUse" style="display: none;">
-          <stop offset="0" stop-color="#b5dd98" stop-opacity="1"/>
-          <stop offset="0.4" stop-color="#b5dd98" stop-opacity="0.8"/>
-          <stop offset="1" stop-color="#b5dd98" stop-opacity="0"/>
-        </linearGradient>
-      </defs>
-      <line class="links" stroke="url(#fade0)" style="display: none;"/>
-      <line class="links" stroke="url(#fade1)" style="display: none;"/>
-      <g class="stat" tabindex="0" role="button" aria-label="Synergy 5" data-name="Synergy" data-value="5" data-desc="Extremely powerful when utilize the synergy">
-        <line class="axis" x1="220" y1="145" x2="220" y2="60"/>
-        <circle class="ring" r="5" cx="220" cy="60"/>
-        <circle class="dot" r="4" cx="220" cy="60"/>
-        <text x="220" y="42" text-anchor="middle">Synergy 5</text>
-      </g>
-      <g class="stat" tabindex="0" role="button" aria-label="Dps 5" data-name="Dps" data-value="5" data-desc="Highest damage output">
-        <line class="axis" x1="220" y1="145" x2="300.84" y2="118.734"/>
-        <circle class="ring" r="5" cx="300.84" cy="118.734"/>
-        <circle class="dot" r="4" cx="300.84" cy="118.734"/>
-        <text x="321.763" y="115.935" text-anchor="start">Dps 5</text>
-      </g>
-      <g class="stat" tabindex="0" role="button" aria-label="Independence 3" data-name="Independence" data-value="3" data-desc="Can survive for a little while without healer and self-provide necessary boons">
-        <line class="axis" x1="220" y1="145" x2="269.962" y2="213.766"/>
-        <circle class="ring" r="5" cx="249.977" cy="186.26"/>
-        <circle class="dot" r="4" cx="249.977" cy="186.26"/>
-        <text x="282.893" y="235.565" text-anchor="start">Independence 3</text>
-      </g>
-      <g class="stat" tabindex="0" role="button" aria-label="Crowd control 1" data-name="Crowd control" data-value="1" data-desc="Little to none CC available options">
-        <line class="axis" x1="220" y1="145" x2="170.038" y2="213.766"/>
-        <circle class="ring" r="5" cx="210.008" cy="158.753"/>
-        <circle class="dot" r="4" cx="210.008" cy="158.753"/>
-        <text x="157.107" y="235.565" text-anchor="end">Crowd control 1</text>
-      </g>
-      <g class="stat" tabindex="0" role="button" aria-label="Achieving mastery 5" data-name="Achieving mastery" data-value="5" data-desc="Extremely easy to reach full potential">
-        <line class="axis" x1="220" y1="145" x2="139.16" y2="118.734"/>
-        <circle class="ring" r="5" cx="139.16" cy="118.734"/>
-        <circle class="dot" r="4" cx="139.16" cy="118.734"/>
-        <text x="118.237" y="115.935" text-anchor="end">Achieving mastery 5</text>
-      </g>
-    </svg>
-      <div id="info" class="sb-radar-info" aria-live="polite"></div>
-    </div>
-    <p><b>Synergy:</b> works great with other Soulbeasts. With the Leader of the Pack trait used in the Static pre-cast, stances like One Wolf Pack also buff nearby allies, and multiple Soulbeasts’ stances stack.</p>
-  </section>
 </div>
 
 The <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> is a strong Power Dps build offering:
@@ -136,6 +136,16 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <!-- gear: power-soulbeast -->
 
 ## Build { .section-divider }
+
+<div class="bld-toolbar">
+  <div class="bld-options">
+    <input type="radio" name="build-option" id="bo1" checked>
+    <div class="bld-tablist" role="group" aria-label="Build options">
+      <label for="bo1">#1 <small>Main</small></label>
+    </div>
+  </div>
+  <button type="button" class="bld-template-btn" data-copy-build><span class="bld-template-code" aria-hidden="true">&lt;/&gt;</span> <span class="bld-template-label" aria-live="polite">Build Template</span></button>
+</div>
 
 <div class="bld-layout">
 <div class="bld-left">
@@ -186,7 +196,7 @@ This build benefits from slaying potions and slaying sigils such as <span class=
 <div class="sb-box-wrap">
 <div class="sb-box" aria-label="Fractal set-up reference">
 <div class="sb-box-title">Fractal Set-up Reference</div>
-<svg class="sb-chev" viewBox="0 0 16 14" aria-hidden="true"><path d="M2 2l5 5-5 5M9 2l5 5-5 5"/></svg>
+<img class="sb-chev" src="../../icons/overview/soulbeast.png" alt="" aria-hidden="true">
 <section class="sb-box-sec sb-so">
 <div class="sb-sec-title">Shattered Observatory CM</div>
 <div class="sb-track">

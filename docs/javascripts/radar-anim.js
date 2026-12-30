@@ -76,6 +76,15 @@
       });
     }
 
+    function setLabel(node, stat) {
+      if (!node.text) { return; }
+      node.text.textContent = stat.name + ' ';
+      var value = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
+      value.setAttribute('class', 'sb-radar-val');
+      value.textContent = stat.value;
+      node.text.appendChild(value);
+    }
+
     function reset() {
       active = -1;
       svg.classList.remove('spot');
@@ -83,7 +92,7 @@
       nodes.forEach(function (n, i) {
         n.g.classList.remove('on', 'near');
         if (n.ring) { n.ring.classList.remove('go'); }
-        if (n.text) { n.text.textContent = stats[i].name + ' ' + stats[i].value; }
+        setLabel(n, stats[i]);
       });
       draw(stats.map(function (s) { return s.value; }));
     }
@@ -99,12 +108,42 @@
       svg.classList.add('spot');
       nodes[(i + 4) % 5].g.classList.add('near');
       nodes[(i + 1) % 5].g.classList.add('near');
-      info.innerHTML = '<b>' + stat.name + ': ' + stat.value + ' / 5</b><br>' + stat.desc;
+      info.innerHTML = '<b>' + stat.name + ': <span class="sb-radar-info-val">' + stat.value + ' / 5</span></b><br>' + stat.desc;
       info.classList.add('show');
       var r = n.text.getBoundingClientRect();
-      var w = radar.getBoundingClientRect();
-      info.style.left = Math.max(0, Math.min(r.left + r.width / 2 - w.left - info.offsetWidth / 2, w.width - info.offsetWidth)) + 'px';
-      info.style.top = (i === 0 ? r.top - w.top - info.offsetHeight - 8 : r.bottom - w.top + 8) + 'px';
+      var wrap = radar.getBoundingClientRect();
+      var host = (radar.parentElement || radar).getBoundingClientRect();
+      var labelLeft = r.left - wrap.left;
+      var labelRight = r.right - wrap.left;
+      var labelTop = r.top - wrap.top;
+      var labelBottom = r.bottom - wrap.top;
+      var infoW = info.offsetWidth;
+      var infoH = info.offsetHeight;
+      var gap = 10;
+      var pad = 8;
+      var left = null;
+      var top = null;
+      if (i === 4) {
+        // Achieving mastery: the info panel opens to the left of its label.
+        var leftSide = labelLeft - infoW - gap;
+        if (leftSide >= host.left - wrap.left + pad) {
+          left = leftSide;
+          top = labelTop + (r.height - infoH) / 2;
+        }
+      } else if (i === 1) {
+        // Dps: the info panel opens to the right of its label.
+        var rightSide = labelRight + gap;
+        if (rightSide + infoW <= host.right - wrap.left - pad) {
+          left = rightSide;
+          top = labelTop + (r.height - infoH) / 2;
+        }
+      }
+      if (left === null) {
+        left = Math.max(0, Math.min(labelLeft + r.width / 2 - infoW / 2, wrap.width - infoW));
+        top = i === 0 ? labelTop - infoH - pad : labelBottom + pad;
+      }
+      info.style.left = Math.round(left) + 'px';
+      info.style.top = Math.round(top) + 'px';
       draw(stats.map(function (s) { return s.value; }));
     }
 
