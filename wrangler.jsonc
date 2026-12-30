@@ -1,0 +1,7 @@
+{
+  "name": "fractal-meta-builds-guides",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./site"
+  }
+}
