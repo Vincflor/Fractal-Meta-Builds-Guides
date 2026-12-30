@@ -2,9 +2,8 @@ backend:
   name: github
   repo: Vincflor/Fractal-Meta-Builds-Guides
   branch: main
-  # Replace this URL with your deployed Cloudflare Worker OAuth endpoint (see CMS-SETUP.md).
-  # No secrets or passwords belong in this file.
-  base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+  # Cloudflare Worker OAuth endpoint (no secrets or passwords belong in this file).
+  base_url: https://sveltia-cms-auth.jalaha1357912-b62.workers.dev
 
 publish_mode: editorial_workflow
 
