@@ -1,0 +1,228 @@
+backend:
+  name: github
+  repo: Vincflor/Fractal-Meta-Builds-Guides
+  branch: main
+  # Replace this URL with your deployed Cloudflare Worker OAuth endpoint (see CMS-SETUP.md).
+  # No secrets or passwords belong in this file.
+  base_url: https://sveltia-cms-auth.YOUR-SUBDOMAIN.workers.dev
+
+publish_mode: editorial_workflow
+
+site_url: https://vincflor.github.io/Fractal-Meta-Builds-Guides
+display_url: https://vincflor.github.io/Fractal-Meta-Builds-Guides
+
+media_folder: docs/assets/uploads
+public_folder: /Fractal-Meta-Builds-Guides/assets/uploads
+
+collections:
+  - name: builds
+    label: Builds
+    label_singular: Build
+    folder: docs/builds
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{filename}}.md)"
+    preview_path: "builds/{{filename}}/"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Icon, name: icon, widget: string, required: false, hint: "e.g. gw2/soulbeast" }
+      - label: Body
+        name: body
+        widget: markdown
+        modes: [raw, rich_text]
+        hint: "Use Raw mode on pages with custom HTML/tooltip spans (like Power Soulbeast) so custom classes are preserved."
+
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    folder: docs/guides
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    preview_path: "guides/{{filename}}/"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Summary, name: summary, widget: string, required: false }
+      - label: Content
+        name: body
+        widget: markdown
+        modes: [rich_text, raw]
+
+  - name: gear
+    label: Build Gear Data
+    label_singular: Gear Dataset
+    folder: data/builds
+    extension: yml
+    format: yaml
+    create: true
+    delete: false
+    slug: "{{slug}}"
+    summary: "{{filename}}.yml"
+    fields:
+      - label: Gear
+        name: gear
+        widget: object
+        fields:
+          - { label: Artwork Path, name: art, widget: string, required: false, default: "assets/soulbeast-art.png" }
+          - { label: Artwork Alt Text, name: art_alt, widget: string, required: false }
+          - { label: General Note, name: note, widget: text, required: false }
+          - label: Buffs
+            name: buffs
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Icon Path, name: icon, widget: string }
+              - { label: Tooltip Key, name: tt, widget: string, required: false }
+          - label: Stats
+            name: stats
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Value, name: value, widget: string }
+          - label: Tabs
+            name: tabs
+            widget: list
+            collapsed: true
+            summary: "{{fields.num}} {{fields.label}}"
+            fields:
+              - { label: Tab Number, name: num, widget: string }
+              - { label: Tab Label, name: label, widget: string, required: false }
+              - { label: Default Stat ID, name: stat, widget: number, required: false }
+              - { label: Info Banner, name: info, widget: text, required: false }
+              - label: Columns
+                name: columns
+                widget: list
+                collapsed: true
+                fields:
+                  - label: Blocks
+                    name: blocks
+                    widget: list
+                    collapsed: true
+                    summary: "{{fields.heading}}"
+                    fields:
+                      - { label: Heading, name: heading, widget: string, required: false }
+                      - label: Items
+                        name: items
+                        widget: list
+                        collapsed: true
+                        summary: "{{fields.name}} ({{fields.slot}})"
+                        fields:
+                          - { label: Name, name: name, widget: string }
+                          - { label: Slot, name: slot, widget: string, required: false }
+                          - { label: Tooltip / Armory Key, name: tt, widget: string, required: false }
+                          - { label: Icon Path, name: icon, widget: string, required: false }
+                          - { label: Stat Override ID, name: stat, widget: number, required: false }
+                          - { label: Blank Spacer, name: blank, widget: boolean, required: false, default: false }
+                          - label: Upgrades / Infusions
+                            name: subs
+                            widget: list
+                            required: false
+                            collapsed: true
+                            summary: "{{fields.text}}"
+                            fields:
+                              - { label: Text, name: text, widget: string }
+                              - { label: Icon Path, name: icon, widget: string, required: false }
+                              - { label: Tooltip Key, name: tt, widget: string, required: false }
+          - label: Notes (EN)
+            name: notes
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.anchor}} — {{fields.title}}"
+            fields:
+              - { label: Anchor, name: anchor, widget: string }
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Only on Tab, name: when, widget: string, required: false }
+              - { label: Group, name: group, widget: string, required: false }
+              - { label: Item, name: item, widget: string, required: false }
+              - { label: Body (HTML/Markdown), name: body, widget: text }
+          - label: Notes (ES)
+            name: notes_es
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.anchor}} — {{fields.title}}"
+            fields:
+              - { label: Anchor, name: anchor, widget: string }
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Only on Tab, name: when, widget: string, required: false }
+              - { label: Group, name: group, widget: string, required: false }
+              - { label: Item, name: item, widget: string, required: false }
+              - { label: Body (HTML/Markdown), name: body, widget: text }
+
+  - name: pages
+    label: Site Pages
+    files:
+      - name: home
+        label: Home Page
+        file: docs/index.md
+        fields:
+          - label: Content
+            name: body
+            widget: markdown
+            modes: [rich_text, raw]
+
+  - name: settings
+    label: Menu & Site Settings
+    files:
+      - name: site_settings
+        label: Site Text & Labels
+        file: data/site.yml
+        fields:
+          - { label: Site Title, name: site_title, widget: string }
+          - { label: Search Placeholder, name: search_placeholder, widget: string }
+          - { label: Search Aria Label, name: search_aria_label, widget: string }
+          - { label: Up-to-date Label, name: status_up_to_date_label, widget: string }
+          - { label: Outdated Label, name: status_outdated_label, widget: string }
+          - { label: Unavailable Label, name: unavailable_label, widget: string }
+
+      - name: build_menu
+        label: Sidebar Build Menu (Reorder Here)
+        file: data/menu.yml
+        fields:
+          - label: Categories
+            name: categories
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Category Name, name: name, widget: string }
+              - { label: Open by Default, name: open, widget: boolean, default: true }
+              - label: Builds
+                name: builds
+                widget: list
+                collapsed: true
+                summary: "{{fields.name}} ({{fields.status}})"
+                fields:
+                  - { label: Build Name, name: name, widget: string }
+                  - { label: Icon Path, name: icon, widget: string }
+                  - label: Status
+                    name: status
+                    widget: select
+                    options:
+                      - up-to-date
+                      - outdated
+                    default: outdated
+                  - label: Subtitles
+                    name: subtitles
+                    widget: list
+                    required: false
+                    field: { label: Subtitle, name: item, widget: string }
+                  - { label: Page URL, name: url, widget: string, required: false, hint: "e.g. builds/power-soulbeast/ (leave empty if unavailable)" }
+                  - label: Linked Markdown Pages
+                    name: pages
+                    widget: list
+                    required: false
+                    field: { label: Source Path, name: item, widget: string }
+                    hint: "e.g. builds/power-soulbeast.md"

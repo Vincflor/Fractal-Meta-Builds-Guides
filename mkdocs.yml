@@ -21,6 +21,7 @@ extra_javascript:
   - javascripts/section-nav.js
   - javascripts/build-menu.js
 hooks:
+  - hooks/site_data.py
   - hooks/gear.py
   - hooks/cache_bust.py
 markdown_extensions:
