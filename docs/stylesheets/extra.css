@@ -1876,7 +1876,7 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 .sb, .sb *, .sb *::before, .sb *::after { box-sizing: border-box; }
 .sb {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
   margin: 1rem 0 1.2rem;
   font-family: inherit;
@@ -1944,7 +1944,7 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 0.95rem 1rem 1rem;
+  padding: 0.85rem 1rem 0.9rem;
 }
 .sb .sb-radar {
   --sb-radar-g: #9bd66f;

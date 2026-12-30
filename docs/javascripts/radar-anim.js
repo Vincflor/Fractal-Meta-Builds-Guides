@@ -112,7 +112,7 @@
       info.classList.add('show');
       var r = n.text.getBoundingClientRect();
       var wrap = radar.getBoundingClientRect();
-      var host = (radar.parentElement || radar).getBoundingClientRect();
+      var bounds = ((radar.closest('.md-content') || radar.parentElement) || radar).getBoundingClientRect();
       var labelLeft = r.left - wrap.left;
       var labelRight = r.right - wrap.left;
       var labelTop = r.top - wrap.top;
@@ -126,14 +126,14 @@
       if (i === 4) {
         // Achieving mastery: the info panel opens to the left of its label.
         var leftSide = labelLeft - infoW - gap;
-        if (leftSide >= host.left - wrap.left + pad) {
+        if (wrap.left + leftSide >= bounds.left + pad) {
           left = leftSide;
           top = labelTop + (r.height - infoH) / 2;
         }
       } else if (i === 1) {
         // Dps: the info panel opens to the right of its label.
         var rightSide = labelRight + gap;
-        if (rightSide + infoW <= host.right - wrap.left - pad) {
+        if (wrap.left + rightSide + infoW <= bounds.right - pad) {
           left = rightSide;
           top = labelTop + (r.height - infoH) / 2;
         }

@@ -25,6 +25,38 @@ Power Damage Build
 ## Overview { .section-divider }
 
 <div class="sb">
+  <section>
+    <div class="sb-row"><strong>Up-to-date</strong>
+      <div class="sb-up">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M6.5 12.5l3.5 3.5 7.5-7.5"/></svg>
+        <span>updated for the 11/10/2026 patch</span>
+      </div>
+    </div>
+    <div class="sb-row"><strong>Used in</strong>
+      <ul class="sb-plain">
+        <li><span>Shattered Observatory CM</span></li>
+        <li><span>Nightmare CM</span></li>
+      </ul>
+    </div>
+    <div class="sb-row"><strong>Boons</strong>
+      <ul class="sb-boons">
+        <li><img class="sb-ic" src="../../icons/overview/quickness.png" alt=""><span><em>Quickness</em>: ~90% - self</span></li>
+        <li><img class="sb-ic" src="../../icons/overview/fury.png" alt=""><span><em>Fury</em>: ~100% - self, ~46% - group</span></li>
+        <li><img class="sb-ic" src="../../icons/overview/might.png" alt=""><span><em>Might</em>: ~8 stacks - self</span></li>
+        <li><img class="sb-ic" src="../../icons/gameplay/swiftness.png" alt=""><span><em>Swiftness</em>: ~100% - self</span></li>
+        <li><img class="sb-ic" src="../../icons/overview/resolution.png" alt=""><span><em>Resolution</em>: ~25% - self</span></li>
+      </ul>
+    </div>
+    <div class="sb-row"><strong>Conditions</strong>
+      <ul class="sb-conds">
+        <li><img class="sb-ic" src="../../icons/overview/vulnerability.png" alt=""><span><em>Vulnerability</em>: ~12 stacks</span></li>
+        <li><img class="sb-ic" src="../../icons/overview/bleeding.png" alt=""><span><em>Bleeding</em>: ~11 stacks</span></li>
+        <li><img class="sb-ic" src="../../icons/status/weakness.png" alt=""><span><em>Weakness</em>: ~85%</span></li>
+        <li><img class="sb-ic" src="../../icons/status/chilled.png" alt=""><span><em>Chilled</em>: ~60%</span></li>
+      </ul>
+    </div>
+  </section>
+
   <!-- Radar ratings are drawn by radar-anim.js from these data attributes. Each point is out of 5. -->
   <section class="sb-stats">
     <div class="sb-radar">
@@ -85,37 +117,6 @@ Power Damage Build
     <p><b>Synergy:</b> works great with other Soulbeasts. With the Leader of the Pack trait used in the Static pre-cast, stances like One Wolf Pack also buff nearby allies, and multiple Soulbeasts’ stances stack.</p>
   </section>
 
-  <section>
-    <div class="sb-row"><strong>Up-to-date</strong>
-      <div class="sb-up">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M6.5 12.5l3.5 3.5 7.5-7.5"/></svg>
-        <span>updated for the 11/10/2026 patch</span>
-      </div>
-    </div>
-    <div class="sb-row"><strong>Used in</strong>
-      <ul class="sb-plain">
-        <li><span>Shattered Observatory CM</span></li>
-        <li><span>Nightmare CM</span></li>
-      </ul>
-    </div>
-    <div class="sb-row"><strong>Boons</strong>
-      <ul class="sb-boons">
-        <li><img class="sb-ic" src="../../icons/overview/quickness.png" alt=""><span><em>Quickness</em>: ~90% - self</span></li>
-        <li><img class="sb-ic" src="../../icons/overview/fury.png" alt=""><span><em>Fury</em>: ~100% - self, ~46% - group</span></li>
-        <li><img class="sb-ic" src="../../icons/overview/might.png" alt=""><span><em>Might</em>: ~8 stacks - self</span></li>
-        <li><img class="sb-ic" src="../../icons/gameplay/swiftness.png" alt=""><span><em>Swiftness</em>: ~100% - self</span></li>
-        <li><img class="sb-ic" src="../../icons/overview/resolution.png" alt=""><span><em>Resolution</em>: ~25% - self</span></li>
-      </ul>
-    </div>
-    <div class="sb-row"><strong>Conditions</strong>
-      <ul class="sb-conds">
-        <li><img class="sb-ic" src="../../icons/overview/vulnerability.png" alt=""><span><em>Vulnerability</em>: ~12 stacks</span></li>
-        <li><img class="sb-ic" src="../../icons/overview/bleeding.png" alt=""><span><em>Bleeding</em>: ~11 stacks</span></li>
-        <li><img class="sb-ic" src="../../icons/status/weakness.png" alt=""><span><em>Weakness</em>: ~85%</span></li>
-        <li><img class="sb-ic" src="../../icons/status/chilled.png" alt=""><span><em>Chilled</em>: ~60%</span></li>
-      </ul>
-    </div>
-  </section>
 </div>
 
 The <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span> is a strong Power Dps build offering:
