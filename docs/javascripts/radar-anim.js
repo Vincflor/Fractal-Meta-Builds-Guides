@@ -140,7 +140,11 @@
       }
       if (left === null) {
         left = Math.max(0, Math.min(labelLeft + r.width / 2 - infoW / 2, wrap.width - infoW));
-        top = i === 0 ? labelTop - infoH - pad : labelBottom + pad;
+        var host = radar.closest('.sb-stats') || radar.parentElement || radar;
+        var hostRect = host.getBoundingClientRect();
+        var above = labelTop - infoH - pad;
+        var fitsAbove = wrap.top + above >= hostRect.top + 4;
+        top = i === 0 && fitsAbove ? above : labelBottom + pad;
       }
       info.style.left = Math.round(left) + 'px';
       info.style.top = Math.round(top) + 'px';
