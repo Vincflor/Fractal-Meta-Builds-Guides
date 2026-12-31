@@ -114,7 +114,7 @@ Power Damage Build
     </svg>
       <div id="info" class="sb-radar-info" aria-live="polite"></div>
     </div>
-    <p><b>Synergy:</b> works great with other Soulbeasts. With the Leader of the Pack trait used in the Static pre-cast, stances like One Wolf Pack also buff nearby allies, and multiple Soulbeasts’ stances stack.</p>
+    <p><b>Synergy:</b> works great with other <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt=""><span class="t-skill">Power Soulbeast</span>. With the <span class="tt" data-tt="leader-of-the-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Leader of the Pack</span></span> trait used in the Static pre-cast, stances like <span class="tt" data-tt="one-wolf-pack"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">One Wolf Pack</span></span> also buff nearby allies, and Soulbeasts’ stances duration stackable.</p>
   </section>
 
 </div>
