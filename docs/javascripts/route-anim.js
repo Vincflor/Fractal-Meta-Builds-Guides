@@ -4,7 +4,7 @@
   var HIDE_MS = 420;      // arrow pauses behind each hexagon
   var TELEPORT_MS = 520;  // hidden gap when jumping to the next encounter row
   var TRAVEL_TOTAL_MS = 6500;
-  var ARROW_HALF_W = 7;   // half of the 14px arrow width
+  var ARROW_HALF_W = 11;  // half of the 22px arrow width
 
   function init() {
     var box = document.querySelector('.sb-box');
