@@ -4,6 +4,8 @@ backend:
   branch: main
   # Cloudflare Worker OAuth endpoint (no secrets or passwords belong in this file).
   base_url: https://sveltia-cms-auth.jalaha1357912-b62.workers.dev
+  # Keep the Admin Preview on the published site; draft PR previews are linked from the PR.
+  preview_context: "__live_site_only__"
 
 publish_mode: editorial_workflow
 

@@ -57,7 +57,7 @@ Production stays on GitHub Pages. Cloudflare Pages is free and gives each draft 
    - **Production branch:** `main`
    - **Build command:** `pip install -r requirements.txt && mkdocs build`
    - **Build output directory:** `site`
-4. Save. When Sveltia opens a draft PR, Cloudflare Pages posts a preview link on the PR; open that link to see the real rebuilt site. Sveltia's own preview pane is also available while editing.
+4. Save. When Sveltia opens a draft PR, Cloudflare Pages posts a preview link on the PR; open that link to see the rebuilt draft site. The Admin **Preview** opens the currently published GitHub Pages page, so it shows the actual live page and does not include unmerged draft changes.
 5. Cost: Cloudflare Pages free tier; GitHub Pages remains the live site. No paid service is required.
 
 ---
@@ -74,7 +74,7 @@ Production stays on GitHub Pages. Cloudflare Pages is free and gives each draft 
 
 1. Edit a build/guide, click **Save**.
 2. The entry status is **Draft**. Use **In review / Ready** as your own checklist if you like.
-3. Open the draft PR preview (editor preview pane and/or Cloudflare Pages PR link), test the page.
+3. Use **Preview** to inspect the currently published page. To test draft changes, open the Cloudflare Pages preview link on the draft PR.
 4. Click **Publish** in Sveltia (or merge the PR on GitHub). Publishing merges to `main`; GitHub Pages redeploys automatically in about a minute.
 5. While a draft is open, the live site keeps showing the old published version.
 

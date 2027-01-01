@@ -152,6 +152,13 @@
   function init() {
     GROUPS.forEach(initGroup);
     syncRadioGroup(
+      document.querySelectorAll('input[name="gear-tab"]'),
+      /^gt/,
+      function (suffix) {
+        return document.getElementById('gp' + suffix);
+      }
+    );
+    syncRadioGroup(
       document.querySelectorAll('input[name="rotation-relic"]'),
       /^rotation-relic-/,
       function (suffix) {
