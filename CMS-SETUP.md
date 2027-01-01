@@ -22,24 +22,28 @@ No passwords, tokens, OAuth secrets, or GitHub credentials are stored in this re
 
 ### GitHub login (free Cloudflare Worker) — already configured in this repo
 
-`docs/admin/config.yml` points at the already-deployed Worker:
+`docs/admin/config.yml` points at the deployed Worker:
 
 `https://sveltia-cms-auth.jalaha1357912-b62.workers.dev`
 
-For reference, the Worker must have these Cloudflare **Settings → Runtime variables and secrets** (never put them in this repo):
+The GitHub sign-in uses the private GitHub App **Fractal Meta Builds CMS** (`fractal-meta-builds-cms`), whose callback URL is `https://sveltia-cms-auth.jalaha1357912-b62.workers.dev/callback`. It has **Contents: read/write** and **Pull requests: read/write** permissions so publishing and draft PRs work. The App is currently installed on the `Vincflor` account; you can restrict it further in the App's GitHub settings via **Only select repositories → Fractal-Meta-Builds-Guides** if you prefer.
 
-- `GITHUB_CLIENT_ID` — from the GitHub App / OAuth App
+The Cloudflare Worker stores these **Settings → Runtime variables and secrets** (never put them in this repo):
+
+- `GITHUB_CLIENT_ID` — public Client ID from the GitHub App
 - `GITHUB_CLIENT_SECRET` — secret value, marked as **Secret** in Cloudflare
 - `ALLOWED_DOMAINS` — `vincflor.github.io` (anti-abuse/security: only pages on this hostname can receive a token)
 
 If you ever rebuild the login Worker from scratch:
 
-1. Create a free Cloudflare account.
-2. Deploy `https://github.com/sveltia/sveltia-cms-auth` using its **Deploy to Cloudflare** button (or `wrangler deploy`).
-3. Register the GitHub App/OAuth app with redirect URL `https://<YOUR-WORKER-URL>/callback` and permissions **Contents: read/write** and **Pull requests: read/write** (needed for drafts).
-4. Install the app only on `Vincflor/Fractal-Meta-Builds-Guides`.
+1. Sign in to Cloudflare and run `npx wrangler login`.
+2. Clone `https://github.com/sveltia/sveltia-cms-auth`, then run `wrangler deploy` from that folder.
+3. Create/register a GitHub App with callback URL `https://<YOUR-WORKER-URL>/callback` and permissions **Contents: read/write** and **Pull requests: read/write** (needed for drafts).
+4. Install the app on `Vincflor/Fractal-Meta-Builds-Guides`.
 5. Add the three Cloudflare variables above, save/deploy.
 6. Put the Worker URL in `backend.base_url` in `docs/admin/config.yml`.
+
+If **Sign In with GitHub** shows a Cloudflare error (for example `error code: 1042`), the Worker is missing or not routed at the configured `base_url`; the Worker URL above must return a redirect to GitHub for `/auth?provider=github&site_id=vincflor.github.io`.
 
 **Who can log in/save:** only GitHub accounts with write access to `Vincflor/Fractal-Meta-Builds-Guides`. With only your account as owner/collaborator, that means only you. Do not add collaborators to the repo if you want to keep the admin single-user. The repo is public, so its published content is public either way.
 
@@ -61,7 +65,7 @@ Production stays on GitHub Pages. Cloudflare Pages is free and gives each draft 
 ## 2. Logging in and the editing workflow
 
 1. Open **https://vincflor.github.io/Fractal-Meta-Builds-Guides/admin/**.
-2. Click **Login with GitHub** and authorize your account.
+2. Click **Sign In with GitHub** and authorize your account.
 3. Pick **Builds**, **Guides**, **Site Pages**, or **Menu & Site Settings** in the left panel.
 
 ### Draft → review → publish
