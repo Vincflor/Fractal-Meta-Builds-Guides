@@ -1655,15 +1655,16 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 .mistlock-icon .gw2a-items-embed > span > div,
 .mistlock-icon img { transform: rotate(-15deg); }
 .gp-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 16.5rem);
-  gap: 1.4rem;
-  align-items: start;
-  margin-top: 0.9rem;
+  float: right;
+  width: min(20rem, 100%);
+  margin: 0 0 0.9rem 1.4rem;
+  clear: right;
 }
-@media (max-width: 900px) { .gp-layout { grid-template-columns: 1fr; } }
-.gp-layout.gp-layout-single { grid-template-columns: minmax(0, 20rem); }
-@media (max-width: 900px) { .gp-layout.gp-layout-single { grid-template-columns: 1fr; } }
+.gp-layout .gp-side + .gp-side { margin-top: 0.85rem; }
+.gp-layout ~ h2.section-divider { clear: both; }
+@media (max-width: 700px) {
+  .gp-layout { float: none; width: auto; margin: 0.75rem 0 0.9rem; }
+}
 .gp-layout .bld-defiance { margin-bottom: 0; }
 .gp-side {
   overflow: hidden;

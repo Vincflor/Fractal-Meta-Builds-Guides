@@ -1082,6 +1082,8 @@ This build benefits from slaying potions and slaying sigils such as {{slaying-po
 
 ## Gameplay { .section-divider }
 
+[[side-cards]]
+
 <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt="">{{text:skill|Power Soulbeast}} focuses on fitting damage into the 10 second burst window of {{sic-em}}. Stack these modifiers:
 
 - {{twice-as-vicious}} is gained for 10 seconds after using any hard CC skill. See the Defiance Bar Damage table above.
@@ -1092,8 +1094,6 @@ This build benefits from slaying potions and slaying sigils such as {{slaying-po
 You want to **always** be in {{beastmode}} when dealing damage. A lot of attributes and modifiers are tied to it. Besides manually using {{leave-beastmode}}, you will get kicked out of {{beastmode}} when your {{text:skill|Rigorous Certainty}} granted by {{mistlock-singularity}} activates.
 
 For your {{sic-em}} burst make sure you are in {{beastmode}} and, if possible, have all of the modifiers mentioned above. On top of that it is beneficial to align the burst with moments where the target takes increased damage, for example when {{exposed}} or {{stun}} are present on the target. {{text:cc|Stun}} increases your damage dealt when playing with {{sigil-impact}}. Your skills will also deal slightly more damage when hitting on a weapon set with Axe or Sword due to {{strider-strength}}.
-
-[[side-cards]]
 
 
 ## Rotation { .section-divider }

@@ -153,7 +153,7 @@ def _overview_card_section(overview, prefix):
 
 RADAR_CX = 220.0
 RADAR_CY = 162.0
-RADAR_R = 108.0
+RADAR_R = 100.0
 
 
 def _radar_points(stats):

@@ -232,6 +232,8 @@ Esta build se beneficia de pociones y sellos de exterminio, como {{slaying-potio
 
 ## Jugabilidad { .section-divider }
 
+[[side-cards]]
+
 <img class="inline-icon" src="../../icons/overview/soulbeast.png" alt="">{{text:skill|Power Soulbeast}} se centra en concentrar el daño en la ventana de ráfaga de 10 segundos de {{sic-em}}. Acumula estos modificadores:
 
 - {{twice-as-vicious}} se obtiene durante 10 segundos tras usar cualquier habilidad de control fuerte. Consulta la tabla de daño a la barra de desafío.
@@ -242,8 +244,6 @@ Esta build se beneficia de pociones y sellos de exterminio, como {{slaying-potio
 Procura estar **siempre** en {{beastmode}} al infligir daño, ya que muchas estadísticas y bonificaciones dependen de ello. Además de salir manualmente con {{leave-beastmode}}, también saldrás automáticamente de {{beastmode}} cuando se active tu {{text:skill|Certeza rigurosa}} otorgada por {{mistlock-singularity}}.
 
 Para tu {{sic-em}} asegúrate de estar en {{beastmode}} y, si es posible, tener todos los modificadores anteriores. También conviene sincronizar la ráfaga con momentos en los que el objetivo reciba más daño, por ejemplo cuando tenga {{exposed}} o {{stun|Aturdimiento}} activos. {{text:cc|Aturdimiento}} aumenta el daño que infliges al jugar con {{sigil-impact}}. Tus habilidades también infligen un poco más de daño al golpear con un conjunto de armas de hacha o espada gracias a {{strider-strength}}.
-
-[[side-cards]]
 
 
 ## Rotación { .section-divider }

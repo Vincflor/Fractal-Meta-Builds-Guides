@@ -3,7 +3,7 @@
 
   var CX = 220;
   var CY = 162;
-  var R = 108;
+  var R = 100;
 
   function init() {
     var radar = document.querySelector('.sb-radar');
