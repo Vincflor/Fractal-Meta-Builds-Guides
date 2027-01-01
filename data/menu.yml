@@ -99,3 +99,6 @@ categories:
         status: outdated
         subtitles:
           - All Fractal
+  - name: New builds
+    open: true
+    builds: []

@@ -1583,7 +1583,8 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 }
 #rotation-relic-dh:checked ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
 #rotation-relic-firework:checked ~ .rotation-relic-tabs label[for="rotation-relic-firework"],
-#rotation-relic-bloodstone:checked ~ .rotation-relic-tabs label[for="rotation-relic-bloodstone"] {
+#rotation-relic-bloodstone:checked ~ .rotation-relic-tabs label[for="rotation-relic-bloodstone"],
+.rotation-relic-tabs label.is-active {
   color: #fff;
   border-color: #3f9a4f;
   font-weight: 600;
@@ -1633,7 +1634,8 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 }
 .rotation-preset-tabs label:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
 #rotation-pug:checked ~ .rotation-preset-tabs label[for="rotation-pug"],
-#rotation-static:checked ~ .rotation-preset-tabs label[for="rotation-static"] {
+#rotation-static:checked ~ .rotation-preset-tabs label[for="rotation-static"],
+.rotation-preset-tabs label.is-active {
   color: #fff;
   border-color: #3f9a4f;
   font-weight: 600;
@@ -1855,7 +1857,9 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
 .scrapper-page #rotation-relic-firework:checked ~ .rotation-relic-tabs label[for="rotation-relic-firework"],
 .scrapper-page #rotation-relic-bloodstone:checked ~ .rotation-relic-tabs label[for="rotation-relic-bloodstone"],
 .scrapper-page #rotation-pug:checked ~ .rotation-preset-tabs label[for="rotation-pug"],
-.scrapper-page #rotation-static:checked ~ .rotation-preset-tabs label[for="rotation-static"] {
+.scrapper-page #rotation-static:checked ~ .rotation-preset-tabs label[for="rotation-static"],
+.scrapper-page .rotation-relic-tabs label.is-active,
+.scrapper-page .rotation-preset-tabs label.is-active {
   border-color: #c9763a;
 }
 .scrapper-page #rotation-relic-dh:focus-visible ~ .rotation-relic-tabs label[for="rotation-relic-dh"],
@@ -1951,21 +1955,19 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   --sb-radar-hi: #b5dd98;
   --sb-radar-grid: #2b303d;
   --sb-radar-fg: #c9ccd4;
-  --sb-radar-top: 5.4rem;
   position: relative;
   width: 100%;
   height: 100%;
   min-width: 0;
   min-height: 0;
   margin: 0;
-  padding-top: var(--sb-radar-top);
 }
 .sb .sb-radar #chart {
   position: absolute;
-  inset: var(--sb-radar-top) 0 0 0;
+  inset: 0;
   display: block;
   width: 100%;
-  height: calc(100% - var(--sb-radar-top));
+  height: 100%;
   overflow: visible;
 }
 .sb .sb-radar .grid {
@@ -2037,7 +2039,7 @@ span.tt-armory.t-sigil > .gw2a-items-embed > span {
   position: absolute;
   left: 0;
   top: 0;
-  z-index: 5;
+  z-index: 30;
   width: max-content;
   max-width: 190px;
   padding: 7px 9px;

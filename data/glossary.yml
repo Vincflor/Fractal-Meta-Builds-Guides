@@ -1,0 +1,515 @@
+# Tooltip / icon glossary used by the {{...}} shorthand in build pages.
+# Each key stores: label, kind (skill/boon/item/sigil/effect/cc/attr/trait/status-cc/status-cnd), icon, optional short/extra/tt_id/noicon.
+a-e-d:
+  label: A.E.D.
+  kind: skill
+  icon: icons/overview/a-e-d.png
+ancestral-grace:
+  label: Ancestral Grace
+  kind: skill
+artillery-barrage:
+  label: Artillery Barrage
+  kind: skill
+  icon: icons/gameplay/artillery-barrage.png
+barrage:
+  label: Barrage
+  kind: skill
+  icon: icons/gameplay/barrage.png
+beastmode:
+  label: Beastmode
+  kind: skill
+  icon: icons/gameplay/beastmode.png
+big-ol-bomb:
+  label: Big Ol’ Bomb
+  kind: skill
+  icon: icons/gameplay/big-ol-bomb.png
+bite:
+  label: Bite
+  kind: skill
+  tt_id: skills:40625
+blinded:
+  label: Blinded
+  kind: status-cnd
+  icon: icons/status/blinded.png
+bomb-kit:
+  label: Bomb Kit
+  kind: skill
+  icon: icons/overview/bomb-kit.png
+call-of-the-wild:
+  label: Call of the Wild
+  kind: skill
+  icon: icons/gameplay/call-of-the-wild.png
+chilled:
+  label: Chilled
+  kind: status-cnd
+  icon: icons/status/chilled.png
+daze:
+  label: Daze
+  kind: status-cc
+  icon: icons/status/daze.png
+demon-potion:
+  label: Powerful Potion of Demon Slaying
+  kind: item
+  icon: icons/overview/demon-potion.png
+detonate:
+  label: Detonate
+  kind: skill
+  icon: icons/overview/detonate.png
+detonate-mine-field:
+  label: Detonate Mine Field
+  kind: skill
+  icon: icons/overview/detonate.png
+electro-whirl:
+  label: Electro-whirl
+  kind: skill
+  icon: icons/gameplay/electro-whirl.png
+endless-choya-pinata-tonic:
+  label: Endless Choya Piñata Tonic
+  kind: item
+  icon: icons/gameplay/endless-choya-pinata-tonic.png
+endless-choya-piñata-tonic:
+  label: Endless Choya Piñata Tonic
+  kind: item
+  icon: icons/gameplay/endless-choya-pinata-tonic.png
+equalizing-blow:
+  label: Equalizing Blow
+  icon: icons/gameplay/equalizing-blow.png
+  kind: skill
+essence-of-speed:
+  label: Essence of Speed
+  kind: skill
+  icon: icons/overview/essence-of-speed.png
+explosive-temper:
+  label: Explosive Temper
+  kind: skill
+  icon: icons/gameplay/explosive-temper.png
+exposed:
+  label: Exposed
+  kind: effect
+  icon: icons/gameplay/exposed.png
+fire-bomb:
+  label: Fire Bomb
+  icon: icons/gameplay/fire-bomb.png
+  kind: skill
+fire-elemental-powder:
+  label: Fire Elemental Powder
+  kind: item
+  icon: icons/gameplay/fire-elemental-powder.png
+food-coriander:
+  label: Plate of Coriander Crusted Meat Dinner
+  kind: item
+  icon: icons/gear/food-coriander-dinner.png
+food-coriander-dinner:
+  label: Plate of Coriander Crusted Meat Dinner
+  kind: item
+  icon: icons/gear/food-coriander-dinner.png
+food-dragon-bun:
+  label: Dragon’s Breath Bun
+  kind: item
+  icon: icons/gear/food-dragon-bun.png
+food-steak:
+  label: Cilantro Lime Sous-Vide Steak
+  short: Cilantro Steak
+  kind: item
+  icon: icons/gear/food-steak.png
+food-steak-asparagus:
+  label: Plate of Steak and Asparagus Dinner
+  kind: item
+  icon: icons/gear/food-steak-asparagus.png
+food-tofu:
+  label: Block of Tofu
+  kind: item
+  icon: icons/gear/food-tofu.png
+freeze-grenade:
+  label: Freeze Grenade
+  icon: icons/gameplay/freeze-grenade.png
+  kind: skill
+frost-trap:
+  label: Frost Trap
+  kind: skill
+  icon: icons/skills/frost-trap.png
+function-gyro:
+  label: Function Gyro
+  icon: icons/gameplay/function-gyro.png
+  kind: skill
+galvanic-bomb:
+  label: Galvanic Bomb
+  kind: skill
+  icon: icons/gameplay/galvanic-bomb.png
+go-for-the-throat:
+  label: Go for the Throat
+  kind: skill
+  icon: icons/gameplay/go-for-the-throat.png
+grenade-barrage:
+  label: Grenade Barrage
+  kind: skill
+  icon: icons/gameplay/grenade-barrage.png
+grenade-kit:
+  label: Grenade Kit
+  kind: skill
+  icon: icons/gameplay/grenade-kit.png
+icebrood-potion:
+  label: Powerful Potion of Icebrood Slaying
+  kind: item
+  icon: icons/overview/icebrood-potion.png
+immobile:
+  label: Immobile
+  kind: status-cnd
+  icon: icons/status/immobile.png
+knockback:
+  label: Knockback
+  kind: status-cc
+  icon: icons/status/knockback.png
+knockdown:
+  label: Knockdown
+  kind: status-cc
+  icon: icons/status/knockdown.png
+leader-of-the-pack:
+  label: Leader of the Pack
+  kind: skill
+leave-beastmode:
+  label: Leave Beastmode
+  kind: skill
+  icon: icons/gameplay/leave-beastmode.png
+leave-transform:
+  label: Leave Transformation
+  kind: skill
+  icon: icons/gameplay/leave-transformation.png
+leave-transformation:
+  label: Leave Transformation
+  kind: skill
+  icon: icons/gameplay/leave-transformation.png
+lesser-sic-em:
+  label: Lesser “Sic ’Em!”
+  kind: skill
+  icon: icons/gameplay/lesser-sic-em.png
+live-fast:
+  label: Live Fast
+  kind: skill
+  icon: icons/overview/live-fast.png
+loud-whistle:
+  label: Loud Whistle
+  kind: skill
+  icon: icons/gameplay/loud-whistle.png
+mad-king-cackle:
+  label: Mad King Cackle
+  kind: skill
+  icon: icons/gameplay/mad-king-cackle.png
+magnetic-bomb:
+  label: Magnetic Bomb
+  kind: skill
+  icon: icons/gameplay/magnetic-bomb.png
+mass-momentum:
+  kind: trait
+  icon: icons/gameplay/mass-momentum.png
+maul:
+  label: Maul
+  kind: skill
+medic-gyro:
+  label: Medic Gyro
+  kind: skill
+  icon: icons/gameplay/medic-gyro.png
+might:
+  label: Might
+  kind: boon
+  icon: icons/overview/might.png
+mine-field:
+  label: Mine Field
+  kind: skill
+  icon: icons/gameplay/mine-field.png
+mistlock-singularity:
+  label: Mistlock Singularity
+  kind: item
+  icon: icons/gameplay/mistlock-singularity.png
+  extra: mistlock-icon
+negative-bash:
+  label: Negative Bash
+  icon: icons/gameplay/negative-bash.png
+  kind: skill
+object-in-motion:
+  label: Object in Motion
+  kind: skill
+  icon: icons/gameplay/object-in-motion.png
+ogre-pet-whistle:
+  label: Ogre Pet Whistle
+  kind: item
+  icon: icons/gameplay/ogre-pet-whistle.png
+one-wolf-pack:
+  label: One Wolf Pack
+  kind: skill
+  icon: icons/overview/one-wolf-pack.png
+oppressive-superiority:
+  label: Oppressive Superiority
+  kind: skill
+  icon: icons/gameplay/oppressive-superiority.png
+overbearing-smash:
+  label: Overbearing Smash
+  kind: skill
+path-of-scars:
+  label: Path of Scars
+  kind: skill
+point-blank-shot:
+  label: Point-Blank Shot
+  kind: skill
+poison-grenade:
+  label: Poison Grenade
+  icon: icons/gameplay/poison-grenade.png
+  kind: skill
+poisonous-cloud:
+  label: Poisonous Cloud
+  kind: skill
+positive-strike:
+  label: Positive Strike
+  icon: icons/gameplay/positive-strike.png
+  kind: skill
+potion-demon:
+  label: Powerful Potion of Demon Slaying
+  kind: item
+potion-icebrood:
+  label: Powerful Potion of Ice Brood Slaying
+  kind: item
+power:
+  label: 120 Power
+  kind: skill
+  noicon: true
+predators-cunning:
+  kind: trait
+protection:
+  label: Protection
+  kind: boon
+  icon: icons/overview/protection.png
+pull:
+  label: Pull
+  kind: status-cc
+  icon: icons/status/pull.png
+quickness:
+  label: Quickness
+  kind: boon
+  icon: icons/overview/quickness.png
+raven-spirit-shadow:
+  label: Raven Spirit Shadow
+  kind: item
+  icon: icons/gameplay/raven-spirit-shadow.png
+relic-bloodstone:
+  label: Relic of Bloodstone
+  kind: item
+  icon: icons/gear/relic-bloodstone.png
+relic-brawler:
+  label: Relic of the Brawler
+  kind: item
+relic-claw:
+  label: Relic of the Claw
+  kind: item
+  icon: icons/gear/relic-claw.png
+relic-director:
+  label: Relic of the Director
+  kind: item
+relic-dragonhunter:
+  label: Relic of the Dragonhunter
+  short: Relic of the Dragonhunter
+  kind: item
+  icon: icons/gear/relic-dragonhunter.png
+relic-firework:
+  label: Relic of the Firework
+  short: Relic of Fireworks
+  kind: item
+  icon: icons/gear/relic-firework.png
+relic-fireworks:
+  label: Relic of Fireworks
+  kind: item
+  icon: icons/gear/relic-firework.png
+resounding-timbre:
+  label: Resounding Timbre
+  kind: skill
+  icon: icons/overview/resounding-timbre.png
+return:
+  label: Return
+  kind: skill
+  icon: icons/gameplay/return.png
+scepter-of-thorn:
+  label: Scepter of Thorn
+  kind: item
+  icon: icons/gameplay/scepter-of-thorn.png
+scrapper:
+  label: Power Scrapper
+  kind: skill
+  icon: icons/overview/scrapper.png
+sharpening-stone:
+  label: Superior Sharpening Stone
+  short: Sharp Stone
+  kind: item
+  icon: icons/gear/sharpening-stone.png
+shrapnel-grenade:
+  label: Shrapnel Grenade
+  kind: skill
+  icon: icons/gameplay/shrapnel-grenade.png
+shredder-gyro:
+  label: Shredder Gyro
+  kind: skill
+  icon: icons/gameplay/shredder-gyro.png
+sic-em:
+  label: “Sic ’Em!”
+  kind: skill
+  icon: icons/overview/sic-em.png
+sigil-demon-slaying:
+  label: Superior Sigil of Demon Slaying
+  kind: sigil
+  icon: icons/overview/sigil-demon-slaying.png
+sigil-force:
+  label: Superior Sigil of Force
+  short: Force
+  kind: sigil
+  icon: icons/gear/sigil-force.png
+sigil-icebrood-slaying:
+  label: Superior Sigil of Icebrood Slaying
+  kind: sigil
+  icon: icons/overview/sigil-icebrood-slaying.png
+sigil-impact:
+  label: Superior Sigil of Impact
+  short: Impact
+  kind: sigil
+  icon: icons/gear/sigil-impact.png
+sigil-night:
+  label: Superior Sigil of the Night
+  kind: sigil
+  icon: icons/overview/sigil-night.png
+sigil-serpent-slaying:
+  label: Superior Sigil of Serpent Slaying
+  kind: sigil
+  icon: icons/overview/sigil-serpent-slaying.png
+  short: Serpent
+sigil-severance:
+  label: Superior Sigil of Severance
+  short: Severance
+  kind: sigil
+  icon: icons/gear/sigil-severance.png
+signet-of-the-wild:
+  label: Signet of the Wild
+  kind: skill
+  icon: icons/skills/signet-of-the-wild.png
+skill-serpent-strike:
+  label: Serpent’s Strike
+  kind: skill
+  icon: icons/gear/skill-serpent-strike.png
+slaying-potion:
+  label: Powerful Potion of Slaying Scarlet’s Armies
+  kind: item
+  icon: icons/overview/slaying-potion.png
+  short: Scarlet Potion
+soulbeast:
+  label: Power Soulbeast
+  kind: skill
+  icon: icons/overview/soulbeast.png
+splitblade:
+  label: Splitblade
+  kind: skill
+stability:
+  label: Stability
+  kind: boon
+  icon: icons/gameplay/stability.png
+static-shock:
+  label: Static Shock
+  kind: skill
+  icon: icons/gameplay/static-shock.png
+storm-spirit:
+  label: Storm Spirit
+  kind: skill
+  icon: icons/skills/storm-spirit.png
+strength-of-the-pack:
+  label: Strength of the Pack
+  kind: skill
+  icon: icons/skills/strength-of-the-pack.png
+  bar_label: Strength of the Pack!
+strider-strength:
+  label: Strider’s Strength
+  kind: skill
+  icon: icons/gear/trait-strider-strength.png
+stun:
+  label: Stun
+  kind: cc
+  icon: icons/gameplay/stun.png
+superspeed:
+  label: Superspeed
+  kind: boon
+  icon: icons/gameplay/superspeed.png
+supply-crate:
+  label: Supply Crate
+  kind: skill
+  icon: icons/overview/supply-crate.png
+swiftness:
+  label: Swiftness
+  kind: boon
+  icon: icons/gameplay/swiftness.png
+sword-3:
+  label: Serpent’s Strike
+  kind: skill
+  icon: icons/gear/skill-serpent-strike.png
+throw-mine:
+  label: Throw Mine
+  kind: skill
+  icon: icons/overview/throw-mine.png
+thump:
+  label: Thump
+  kind: skill
+  icon: icons/gameplay/thump.png
+thunderclap:
+  label: Thunderclap
+  kind: skill
+  icon: icons/gameplay/thunderclap.png
+trait-strider-strength:
+  label: Strider’s Strength
+  kind: skill
+  icon: icons/gear/trait-strider-strength.png
+twice-as-vicious:
+  label: Twice as Vicious
+  kind: skill
+  icon: icons/gameplay/twice-as-vicious.png
+unbreakable-choir-bell:
+  label: Unbreakable Choir Bell
+  kind: item
+  icon: icons/gameplay/unbreakable-choir-bell.png
+unleashed-overbearing-smash:
+  label: Unleashed Overbearing Smash
+  kind: skill
+unleashed-savage-shock-wave:
+  label: Unleashed Savage Shock Wave
+  kind: skill
+unleashed-thump:
+  label: Unleashed Thump
+  kind: skill
+  icon: icons/gameplay/unleashed-thump.png
+unleashed-wild-swing:
+  label: Unleashed Wild Swing
+  kind: skill
+  tt_id: skills:63335
+vulnerability:
+  label: Vulnerability
+  kind: effect
+  icon: icons/overview/vulnerability.png
+warband-support:
+  label: Warband Support
+  kind: skill
+  icon: icons/gameplay/warband-support.png
+we-heal-as-one:
+  label: “We Heal As One!”
+  kind: skill
+  icon: icons/overview/we-heal-as-one.png
+weakness:
+  label: Weakness
+  kind: status-cnd
+  icon: icons/status/weakness.png
+weapon-swap:
+  label: Weapon Swap
+  kind: skill
+  icon: icons/gameplay/weapon-swap.png
+whirling-defense:
+  label: Whirling Defense
+  kind: skill
+  icon: icons/overview/whirling-defense.png
+winters-bite:
+  label: Winter’s Bite
+  kind: skill
+worldly-impact:
+  label: Worldly Impact
+  kind: skill
+  icon: icons/gameplay/worldly-impact.png

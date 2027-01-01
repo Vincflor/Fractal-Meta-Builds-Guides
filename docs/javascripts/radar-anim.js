@@ -2,8 +2,8 @@
   'use strict';
 
   var CX = 220;
-  var CY = 145;
-  var R = 85;
+  var CY = 162;
+  var R = 108;
 
   function init() {
     var radar = document.querySelector('.sb-radar');
@@ -76,15 +76,6 @@
       });
     }
 
-    function setLabel(node, stat) {
-      if (!node.text) { return; }
-      node.text.textContent = stat.name + ' ';
-      var value = document.createElementNS('http://www.w3.org/2000/svg', 'tspan');
-      value.setAttribute('class', 'sb-radar-val');
-      value.textContent = stat.value;
-      node.text.appendChild(value);
-    }
-
     function reset() {
       active = -1;
       svg.classList.remove('spot');
@@ -92,7 +83,6 @@
       nodes.forEach(function (n, i) {
         n.g.classList.remove('on', 'near');
         if (n.ring) { n.ring.classList.remove('go'); }
-        setLabel(n, stats[i]);
       });
       draw(stats.map(function (s) { return s.value; }));
     }
@@ -140,11 +130,10 @@
       }
       if (left === null) {
         left = Math.max(0, Math.min(labelLeft + r.width / 2 - infoW / 2, wrap.width - infoW));
-        var host = radar.closest('.sb-stats') || radar.parentElement || radar;
-        var hostRect = host.getBoundingClientRect();
         var above = labelTop - infoH - pad;
-        var fitsAbove = wrap.top + above >= hostRect.top + 4;
-        top = i === 0 && fitsAbove ? above : labelBottom + pad;
+        // The top Synergy panel always sits above its label and is allowed to
+        // extend past the top edge of the card instead of shrinking the radar.
+        top = i === 0 ? above : labelBottom + pad;
       }
       info.style.left = Math.round(left) + 'px';
       info.style.top = Math.round(top) + 'px';

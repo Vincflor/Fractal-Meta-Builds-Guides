@@ -128,8 +128,59 @@
     });
   }
 
+  function syncRadioGroup(inputs, prefix, panelFor) {
+    var list = Array.prototype.slice.call(inputs);
+    if (!list.length) { return; }
+    var count = list.length;
+    function sync() {
+      list.forEach(function (input) {
+        var suffix = input.id.replace(prefix, '');
+        var panel = panelFor(suffix);
+        if (panel) { panel.style.display = input.checked ? 'block' : 'none'; }
+        var label = document.querySelector('label[for="' + input.id + '"]');
+        if (label && count > 1) {
+          label.classList.toggle('is-active', input.checked);
+        }
+      });
+    }
+    list.forEach(function (input) {
+      input.addEventListener('change', function () { if (input.checked) { sync(); } });
+    });
+    sync();
+  }
+
   function init() {
     GROUPS.forEach(initGroup);
+    syncRadioGroup(
+      document.querySelectorAll('input[name="rotation-relic"]'),
+      /^rotation-relic-/,
+      function (suffix) {
+        return document.querySelector('.rotation-relic-bar.rotation-relic-' + suffix + '-skills') ||
+          document.querySelector('.rotation-relic-' + suffix + '-skills');
+      }
+    );
+    /* Rotations are separate elements; sync them with the same selected input. */
+    var relics = Array.prototype.slice.call(document.querySelectorAll('input[name="rotation-relic"]'));
+    function syncRotations() {
+      relics.forEach(function (input) {
+        var suffix = input.id.replace(/^rotation-relic-/, '');
+        var rotation = document.querySelector('.rotation-' + suffix + '-rotation');
+        if (rotation) {
+          rotation.style.display = (relics.length > 1 && !input.checked) ? 'none' : '';
+        }
+      });
+    }
+    relics.forEach(function (input) {
+      input.addEventListener('change', function () { if (input.checked) { syncRotations(); } });
+    });
+    syncRotations();
+    syncRadioGroup(
+      document.querySelectorAll('input[name="rotation-preset"]'),
+      /^rotation-/,
+      function (suffix) {
+        return document.querySelector('.rotation-preset-' + suffix);
+      }
+    );
   }
 
   if (document.readyState === 'loading') {

@@ -1,141 +1,607 @@
 ---
+layout: build
 icon: gw2/scrapper
 title: Power Scrapper
+header_icon: icons/scrapper.svg
+subtitle: Power Damage Build
+body_class: scrapper-page
+gear:
+  art: assets/scrapper-art.png
+  art_alt: Scrapper
+  buffs:
+  - name: Fractal God
+    icon: icons/gear/fractal-god.png
+    tt: fractal-god
+  - name: Infinite Mist Omnipotion
+    icon: icons/gear/omnipotion.png
+    tt: omnipotion
+  - name: 'Jade Bot Core: Tier 10'
+    icon: icons/gear/jade-bot-core.png
+    tt: jade-bot-core
+  notes:
+  - title: Relic Note
+    anchor: relic
+    match: Relic of Bloodstone
+    body: '- Swap to {{relic-firework|Relic of Fireworks}} if you want to kill small adds faster. (e.g. Kinfall CM, Solidary
+      Throne CM).'
+  - title: Impact Sigil Note
+    anchor: sigil
+    when: '#1'
+    body: '- Swap to {{sigil-night}} for Dark AI, {{sigil-demon-slaying}} at Eparch/The Eternal Tyrant, or {{sigil-icebrood-slaying}}
+      for Kinfall.'
+  - title: Force Sigil Note
+    anchor: sigil-force
+    when: '#1'
+    group: Primary Weapon Set
+    item: Berserker's Hammer
+    body: '- Swap to {{sigil-severance}} for Dark AI.'
+  - title: Utility Note
+    anchor: utility
+    body: '- Swap to {{potion-demon}} at Eparch/The Eternal Tyrant or {{potion-icebrood}} for Kinfall.'
+  stats:
+  - label: Power
+    value: '4238'
+  - label: Tool Belt Recharge Rate
+    value: '0'
+  - label: Toughness
+    value: '1225'
+  - label: Armor
+    value: '2399'
+  - label: Vitality
+    value: '1742'
+  - label: Health
+    value: '23342'
+  - label: Precision
+    value: '1852'
+  - label: Critical Chance
+    value: 100.57%
+  - label: Ferocity
+    value: '1759'
+  - label: Critical Damage
+    value: 267.3%
+  - label: Condition Damage
+    value: '750'
+  - label: Healing Power
+    value: '0'
+  - label: Expertise
+    value: '0'
+  - label: Condition Duration
+    value: 0%
+  - label: Concentration
+    value: '225'
+  - label: Boon Duration
+    value: 15%
+  - label: Agony Resistance
+    value: '150'
+  - label: Magic Find
+    value: '0'
+  tabs:
+  - num: '#1'
+    label: Main
+    columns:
+    - blocks:
+      - items:
+        - name: Berserker's
+          slot: Helm
+          icon: icons/gear/helm.png
+          tt: b-helm
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Shoulders
+          icon: icons/gear/shoulders.png
+          tt: b-shoulders
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Coat
+          icon: icons/gear/coat.png
+          tt: b-coat
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Gloves
+          icon: icons/gear/gloves.png
+          tt: b-gloves
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Dragon's
+          slot: Leggings
+          icon: icons/gear/leggings.png
+          tt: dr-leggings
+          stat: 1697
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Boots
+          icon: icons/gear/boots.png
+          tt: b-boots
+          stat: 1077
+          subs:
+          - tt: rune-dragonhunter
+            icon: icons/gear/rune-dragonhunter.png
+            text: Superior Rune of the Dragonhunter
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+    - blocks:
+      - items:
+        - name: Dragon's
+          slot: Backpiece
+          icon: icons/gear/backpiece.png
+          tt: sc-backpiece
+          stat: 1697
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Dragon's
+          slot: Accessory
+          icon: icons/gear/accessory-1.png
+          tt: sc-accessory-1
+          stat: 1697
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Accessory
+          icon: icons/gear/accessory-2.png
+          tt: sc-accessory-2
+          stat: 1077
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Berserker's
+          slot: Amulet
+          icon: icons/gear/amulet.png
+          tt: sc-amulet
+          stat: 1077
+          subs: []
+        - name: Dragon's
+          slot: Ring
+          icon: icons/gear/ring-1.png
+          tt: sc-ring-1
+          stat: 1697
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Dragon's
+          slot: Ring
+          icon: icons/gear/ring-2.png
+          tt: sc-ring-2
+          stat: 1697
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Relic of Bloodstone
+          slot: Relic
+          icon: icons/gear/relic-bloodstone.png
+          tt: relic-bloodstone
+          subs: []
+    - blocks:
+      - heading: Primary Weapon Set
+      - items:
+        - name: Berserker's Hammer
+          slot: Main Hand
+          icon: icons/gear/hammer.png
+          tt: hammer
+          stat: 1077
+          subs:
+          - tt: sigil-force
+            icon: icons/gear/sigil-force.png
+            text: Superior Sigil of Force
+          - tt: sigil-impact
+            icon: icons/gear/sigil-impact.png
+            text: Superior Sigil of Impact
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+      - heading: Secondary Weapon Set
+      - items:
+        - name: Berserker's Hammer
+          slot: Main Hand
+          icon: icons/gear/hammer.png
+          tt: hammer
+          stat: 1077
+          subs:
+          - tt: sigil-force
+            icon: icons/gear/sigil-force.png
+            text: Superior Sigil of Force
+          - tt: sigil-bloodlust
+            icon: icons/gear/sigil-bloodlust.png
+            text: Superior Sigil of Bloodlust
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+      - heading: Other Items
+      - items:
+        - name: Food
+          slot: null
+          icon: icons/gear/food-steak.png
+          tt: null
+          subs:
+          - tt: food-steak
+            icon: icons/gear/food-steak.png
+            text: Cilantro Lime Sous-Vide Steak
+        - name: Utility
+          slot: null
+          icon: icons/gear/sharpening-stone.png
+          tt: null
+          subs:
+          - tt: sharpening-stone
+            icon: icons/gear/sharpening-stone.png
+            text: Superior Sharpening Stone
+  - num: '#2'
+    label: Pre-cast
+    stat: 1538
+    info: Must use the same Ascended Bloodlust Hammer as the Main Build
+    columns:
+    - blocks:
+      - items:
+        - name: Diviner's
+          slot: Helm
+          icon: icons/gear/helm.png
+          tt: d-helm
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Shoulders
+          icon: icons/gear/shoulders.png
+          tt: d-shoulders
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Coat
+          icon: icons/gear/coat.png
+          tt: d-coat
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Gloves
+          icon: icons/gear/gloves.png
+          tt: d-gloves
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Leggings
+          icon: icons/gear/leggings.png
+          tt: d-leggings
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Boots
+          icon: icons/gear/boots.png
+          tt: d-boots
+          subs:
+          - tt: rune-fireworks
+            icon: icons/gear/rune-fireworks.png
+            text: Superior Rune of Fireworks
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+    - blocks:
+      - items:
+        - name: Diviner's
+          slot: Backpiece
+          icon: icons/gear/backpiece.png
+          tt: d-backpiece
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Accessory
+          icon: icons/gear/accessory-1.png
+          tt: d-accessory-1
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Accessory
+          icon: icons/gear/accessory-2.png
+          tt: d-accessory-2
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Amulet
+          icon: icons/gear/amulet.png
+          tt: d-amulet
+          subs: []
+        - name: Diviner's
+          slot: Ring
+          icon: icons/gear/ring-1.png
+          tt: d-ring-1
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Diviner's
+          slot: Ring
+          icon: icons/gear/ring-2.png
+          tt: d-ring-2
+          subs:
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+        - name: Relic of the Claw
+          slot: Relic
+          icon: icons/gear/relic-claw.png
+          tt: relic-claw
+          subs: []
+    - blocks:
+      - heading: Primary Weapon Set
+      - items:
+        - name: Diviner's Short Bow
+          slot: Main Hand
+          icon: icons/gear/shortbow.png
+          tt: shortbow
+          subs:
+          - tt: sigil-celerity-major
+            icon: icons/gear/sigil-celerity-major.png
+            text: Major Sigil of Celerity
+          - tt: sigil-celerity-superior
+            icon: icons/gear/sigil-celerity.png
+            text: Superior Sigil of Celerity
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+      - heading: Secondary Weapon Set
+      - items:
+        - name: Berserker's Hammer
+          slot: Main Hand
+          icon: icons/gear/hammer.png
+          tt: hammer
+          stat: 1077
+          subs:
+          - tt: sigil-force
+            icon: icons/gear/sigil-force.png
+            text: Superior Sigil of Force
+          - tt: sigil-bloodlust
+            icon: icons/gear/sigil-bloodlust.png
+            text: Superior Sigil of Bloodlust
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+          - tt: infusion-mighty
+            icon: icons/gear/infusion-mighty.png
+            text: Mighty +9 Agony Infusion
+      - heading: Other Items
+      - items:
+        - name: Food
+          slot: null
+          icon: icons/gear/food-steak.png
+          tt: null
+          subs:
+          - tt: food-steak
+            icon: icons/gear/food-steak.png
+            text: Cilantro Lime Sous-Vide Steak
+        - name: Utility
+          slot: null
+          icon: icons/gear/sharpening-stone.png
+          tt: null
+          subs:
+          - tt: sharpening-stone
+            icon: icons/gear/sharpening-stone.png
+            text: Superior Sharpening Stone
+build:
+  layout: single
+  template_button:
+    show: false
+  skills_note: |-
+    - Swap {{a-e-d}} to {{medic-gyro}} and {{supply-crate}} to {{artillery-barrage}} for Dark AI.
+    - Swap {{bomb-kit}} to {{shredder-gyro}} if you want to kill small adds faster. (e.g. Kinfall CM, Solidary Throne CM).
+  copy_build: '[&DQMGOyYfKz0qDyoPhgCGAAcBBwEmASYBiQGJAQAAAAAAAAAAAAAAAAAAAAABMwAA]'
+  loading_label: Loading build…
+  trait_options:
+    title: Situational Trait Options
+    entries:
+    - key: mass-momentum
+      text: Situationally taken to provide {{plain:stability}}. In fast groups it is played as a DPS increase to increase
+        uptime on {{object-in-motion}}.
+  defiance:
+    title: Defiance Bar Damage
+    columns:
+    - Skill
+    - Defiance Damage
+    rows:
+    - skill: '{{thunderclap}} (Hammer)'
+      damage: 100 {{cc:stun|icon=icons/status/stun.png}}
+    - skill: '{{static-shock}} (A.E.D. Toolbelt)'
+      damage: 200 {{cc:stun|icon=icons/status/stun.png}}
+    - skill: '{{galvanic-bomb}} (Bomb Kit)'
+      damage: 100 {{cc:daze}}
+    - skill: '{{magnetic-bomb}} (Bomb Kit)'
+      damage: 150 {{cc:knockdown}}
+    - skill: '{{big-ol-bomb}} (Bomb Kit)'
+      damage: 300 {{cc:knockdown}}
+    - skill: '{{throw-mine}} (Utility)'
+      damage: 200 {{cc:stun|icon=icons/status/stun.png}}
+    - skill: '{{supply-crate}} (Alternate Elite)'
+      damage: 200 {{cc:stun|icon=icons/status/stun.png}}
+rotation:
+  warning: Golem rotations from Raids are generally suboptimal in Fractals due to being optimized for sustained DPS. In Fractals
+    players need to adapt their rotation to the amount of time a group needs to finish a phase or specific burst windows like
+    {{exposed}}.
+  loadout_aria: Burst relic loadout
+  burst_note: '**Note:** Always try to pre-trap {{throw-mine}} if possible'
+  burst_note_icon: true
+  loadouts:
+  - key: bloodstone
+    label: Relic of Bloodstone
+    current: true
+    sections:
+    - title: Burst
+      steps:
+      - '{{throw-mine}} → {{mine-field}} → {{bomb-kit}}[[tip: Tip: place {{throw-mine}} away from the Boss while moving to
+        it and **DO NOT** {{detonate}} yet]]'
+      - '{{icon:big-ol-bomb|Big Ol'' Bomb}} 5 {{icon:magnetic-bomb}} 4 {{icon:fire-bomb}} 2 {{icon:galvanic-bomb}} 3 → {{detonate}}
+        + {{detonate-mine-field}} → {{weapon-swap}}'
+      - '{{icon:thunderclap}} 5 {{icon:electro-whirl}} 2 → {{grenade-barrage}} + {{grenade-kit}}'
+      - '{{icon:shrapnel-grenade}} 2 {{icon:freeze-grenade}} 4 {{icon:poison-grenade}} 5 → {{weapon-swap}} → {{icon:positive-strike}}
+        1 {{icon:negative-bash}} 1 {{icon:equalizing-blow}} 1 → {{bomb-kit}}'
+      - '{{icon:static-shock}} F1 → {{icon:electro-whirl}} 2 → {{grenade-kit}} → {{icon:shrapnel-grenade}} 2'
+    - title: Dark AI Early Reflect
+      steps:
+      - '{{icon:function-gyro}} F5 + {{detonate}} → {{throw-mine}}'
+      - '{{icon:electro-whirl}} 2 (Reflect) - ***MOST IMPORTANT PART***'
+      - '{{grenade-kit}} → {{icon:shrapnel-grenade}} 2 {{icon:freeze-grenade}} 4 {{icon:poison-grenade}} 5 → {{mine-field}}
+        + {{bomb-kit}}'
+      - '{{icon:big-ol-bomb|Big Ol'' Bomb}} 5 {{icon:magnetic-bomb}} 4 {{icon:fire-bomb}} 2 {{icon:galvanic-bomb}} 3 → {{grenade-barrage}}
+        + {{detonate-mine-field}} → {{weapon-swap}}'
+      - '{{medic-gyro}} → {{supply-crate}} / {{artillery-barrage}} → {{icon:thunderclap}} 5 {{icon:electro-whirl}} 2 → {{grenade-kit}}'
+      - '{{icon:shrapnel-grenade}} 2 {{icon:freeze-grenade}} 4 {{icon:poison-grenade}} 5 → {{weapon-swap}}'
+      - '{{icon:electro-whirl}} 2 (Reflect) - ***MOST IMPORTANT PART***'
+  precasting:
+    title: Pre-casting
+    note: '**Note:** {{warband-support}} is an Elite skill from Charr'
+    blocks:
+    - type: steps
+      items:
+      - Start with {{relic-claw}} Template  {{warband-support}}
+      - '{{warband-support}}+{{fire-elemental-powder}}+{{ogre-pet-whistle}}+{{raven-spirit-shadow}} → {{mistlock-singularity}}
+        → **Swap** to {{supply-crate}}'
+      - '{{scepter-of-thorn}} → {{mad-king-cackle}} 2 → {{leave-transform}}[[tip: Tip: Be careful not to double tapping {{leave-transform}}
+        as it will swap you back to the other Hammer]]'
+      - '**Swap** to {{relic-bloodstone}} Template'
 ---
 
-<div class="build-header" markdown>
-
-![](../icons/scrapper.svg){ .build-icon }
-
-# Power Scrapper
-
-Power Damage Build
-{ .build-sub }
-
-</div>
+[[build-header]]
 
 ## Overview { .section-divider }
 
-The <img class="inline-icon" src="../../icons/overview/scrapper.png" alt=""><span class="t-skill">Power Scrapper</span> is a strong offensive class. It offers:
+The <img class="inline-icon" src="../../icons/overview/scrapper.png" alt="">{{text:skill|Power Scrapper}} is a strong offensive class. It offers:
 
 - High initial burst and strong sustained damage
 - A large amount of crowd control
-- Group support with high <span class="t-effect"><img class="inline-icon" src="../../icons/overview/vulnerability.png" alt="">Vulnerability</span> uptime, around 13 stacks of <span class="t-boon"><img class="inline-icon" src="../../icons/overview/might.png" alt="">Might</span> and some <span class="t-boon"><img class="inline-icon" src="../../icons/overview/protection.png" alt="">Protection</span>.
-- The ability to boonstrip with <span class="t-skill"><img class="inline-icon" src="../../icons/overview/detonate.png" alt="">Detonate</span> when running <span class="tt" data-tt="throw-mine"><img class="inline-icon" src="../../icons/overview/throw-mine.png" alt=""><span class="t-skill">Throw Mine</span></span>
+- Group support with high {{plain:vulnerability}} uptime, around 13 stacks of {{plain:might}} and some {{plain:protection}}.
+- The ability to boonstrip with {{plain:detonate}} when running {{throw-mine}}
 
-The build benefits from slaying potions such as <span class="t-item"><img class="inline-icon" src="../../icons/overview/icebrood-potion.png" alt="">Powerful Potion of Icebrood Slaying</span> or <span class="t-item"><img class="inline-icon" src="../../icons/overview/demon-potion.png" alt="">Powerful Potion of Demon Slaying</span> and <span class="tt" data-tt="sigil-icebrood-slaying"><img class="inline-icon" src="../../icons/overview/sigil-icebrood-slaying.png" alt=""><span class="t-sigil">Superior Sigil of Icebrood Slaying</span></span> or <span class="tt" data-tt="sigil-demon-slaying"><img class="inline-icon" src="../../icons/overview/sigil-demon-slaying.png" alt=""><span class="t-sigil">Superior Sigil of Demon Slaying</span></span> or <span class="tt" data-tt="sigil-night"><img class="inline-icon" src="../../icons/overview/sigil-night.png" alt=""><span class="t-sigil">Superior Sigil of the Night</span></span>.
+The build benefits from slaying potions such as {{plain:icebrood-potion}} or {{plain:demon-potion}} and {{sigil-icebrood-slaying}} or {{sigil-demon-slaying}} or {{sigil-night}}.
 
-<img class="inline-icon" src="../../icons/overview/scrapper.png" alt=""><span class="t-skill">Power Scrapper</span> is used in Dark AI Early Reflect, Lonely Tower CM, Solidary Throne CM, Kinfall CM.
+<img class="inline-icon" src="../../icons/overview/scrapper.png" alt="">{{text:skill|Power Scrapper}} is used in Dark AI Early Reflect, Lonely Tower CM, Solidary Throne CM, Kinfall CM.
+
 
 ## Equipment { .section-divider }
 
-<!-- gear: power-scrapper -->
+[[gear]]
+
 
 ## Build { .section-divider }
 
-<div class="bld-layout bld-layout-single">
-<div class="bld-left">
-<div class="bld-note bld-merged">
-<div class="bld-slot bld-slot-skills"></div>
-<div class="note-body">
-<ul>
-<li>Swap <span class="tt" data-tt="a-e-d"><img class="inline-icon" src="../../icons/overview/a-e-d.png" alt=""><span class="t-skill">A.E.D.</span></span> to <span class="tt" data-tt="medic-gyro"><img class="inline-icon" src="../../icons/gameplay/medic-gyro.png" alt=""><span class="t-skill">Medic Gyro</span></span> and <span class="tt" data-tt="supply-crate"><img class="inline-icon" src="../../icons/overview/supply-crate.png" alt=""><span class="t-skill">Supply Crate</span></span> to <span class="tt" data-tt="artillery-barrage"><img class="inline-icon" src="../../icons/gameplay/artillery-barrage.png" alt=""><span class="t-skill">Artillery Barrage</span></span> for Dark AI.</li>
-<li>Swap <span class="tt" data-tt="bomb-kit"><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt=""><span class="t-skill">Bomb Kit</span></span> to <span class="tt" data-tt="shredder-gyro"><img class="inline-icon" src="../../icons/gameplay/shredder-gyro.png" alt=""><span class="t-skill">Shredder Gyro</span></span> if you want to kill small adds faster. (e.g. Kinfall CM, Solidary Throne CM).</li>
-</ul>
-</div>
-</div>
-<div class="bld-auto" data-build="[&DQMGOyYfKz0qDyoPhgCGAAcBBwEmASYBiQGJAQAAAAAAAAAAAAAAAAAAAAABMwAA]">Loading build…</div>
-<div class="bld-note">
-<div class="note-title">Situational Trait Options</div>
-<div class="note-body">
-<div class="trait-row">
-<span class="tt trait-icon" data-tt="mass-momentum"><img class="trait-big" src="../../icons/gameplay/mass-momentum.png" alt=""></span>
-<div class="trait-text">Situationally taken to provide <span class="t-boon"><img class="inline-icon" src="../../icons/gameplay/stability.png" alt="">Stability</span>. In fast groups it is played as a DPS increase to increase uptime on <span class="tt" data-tt="object-in-motion"><img class="inline-icon" src="../../icons/gameplay/object-in-motion.png" alt=""><span class="t-skill">Object in Motion</span></span>.</div>
-</div>
-</div>
-</div>
-<div class="bld-defiance">
-<div class="bld-def-title">Defiance Bar Damage</div>
-<table class="bld-def-table">
-<tr><th>Skill</th><th>Defiance Damage</th></tr>
-<tr><td><span class="tt" data-tt="thunderclap"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Thunderclap</span></span> (Hammer)</td><td>100 <span class="cc"><img class="status-icon" src="../../icons/status/stun.png" alt="">Stun</span></td></tr>
-<tr><td><span class="tt" data-tt="static-shock"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Static Shock</span></span> (A.E.D. Toolbelt)</td><td>200 <span class="cc"><img class="status-icon" src="../../icons/status/stun.png" alt="">Stun</span></td></tr>
-<tr><td><span class="tt" data-tt="galvanic-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Galvanic Bomb</span></span> (Bomb Kit)</td><td>100 <span class="cc"><img class="status-icon" src="../../icons/status/daze.png" alt="">Daze</span></td></tr>
-<tr><td><span class="tt" data-tt="magnetic-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Magnetic Bomb</span></span> (Bomb Kit)</td><td>150 <span class="cc"><img class="status-icon" src="../../icons/status/knockdown.png" alt="">Knockdown</span></td></tr>
-<tr><td><span class="tt" data-tt="big-ol-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Big Ol’ Bomb</span></span> (Bomb Kit)</td><td>300 <span class="cc"><img class="status-icon" src="../../icons/status/knockdown.png" alt="">Knockdown</span></td></tr>
-<tr><td><span class="tt" data-tt="throw-mine"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Throw Mine</span></span> (Utility)</td><td>200 <span class="cc"><img class="status-icon" src="../../icons/status/stun.png" alt="">Stun</span></td></tr>
-<tr><td><span class="tt" data-tt="supply-crate"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Supply Crate</span></span> (Alternate Elite)</td><td>200 <span class="cc"><img class="status-icon" src="../../icons/status/stun.png" alt="">Stun</span></td></tr>
-</table>
-</div>
-</div>
-</div>
+[[build-layout]]
+
 
 ## Gameplay { .section-divider }
 
-<img class="inline-icon" src="../../icons/overview/scrapper.png" alt=""><span class="t-skill">Power Scrapper</span> has two style of dealing damage, one is related to <span class="tt" data-tt="bomb-kit"><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt=""><span class="t-skill">Bomb Kit</span></span> and <span class="tt" data-tt="relic-bloodstone"><img class="inline-icon" src="../../icons/gear/relic-bloodstone.png" alt=""><span class="t-item">Relic of Bloodstone</span></span> which basically use Bomb skills in every 20 seconds to maximize the relic buff and the other one is <span class="tt" data-tt="shredder-gyro"><img class="inline-icon" src="../../icons/gameplay/shredder-gyro.png" alt=""><span class="t-skill">Shredder Gyro</span></span> with <span class="tt" data-tt="relic-fireworks"><img class="inline-icon" src="../../icons/gear/relic-fireworks.png" alt=""><span class="t-item">Relic of Fireworks</span></span> which is priority based. It also tries to ensure high uptime on several modifiers to increase its damage:
+<img class="inline-icon" src="../../icons/overview/scrapper.png" alt="">{{text:skill|Power Scrapper}} has two style of dealing damage, one is related to {{bomb-kit}} and {{relic-bloodstone}} which basically use Bomb skills in every 20 seconds to maximize the relic buff and the other one is {{shredder-gyro}} with {{relic-fireworks}} which is priority based. It also tries to ensure high uptime on several modifiers to increase its damage:
 
-- <span class="tt" data-tt="object-in-motion"><img class="inline-icon" src="../../icons/gameplay/object-in-motion.png" alt=""><span class="t-skill">Object in Motion</span></span> is active while you have <span class="t-boon"><img class="inline-icon" src="../../icons/gameplay/swiftness.png" alt="">Swiftness</span>, <span class="t-boon"><img class="inline-icon" src="../../icons/gameplay/stability.png" alt="">Stability</span>, and <span class="t-boon"><img class="inline-icon" src="../../icons/gameplay/superspeed.png" alt="">Superspeed</span>. For each boon you have you will get a 5% multiplicative damage modifier.
-- <span class="tt" data-tt="explosive-temper"><img class="inline-icon" src="../../icons/gameplay/explosive-temper.png" alt=""><span class="t-skill">Explosive Temper</span></span> gives a stacking <span class="t-attr">Ferocity</span> bonus up to 10 stacks when explosions hit your foe.
-- <span class="tt" data-tt="relic-bloodstone"><img class="inline-icon" src="../../icons/gear/relic-bloodstone.png" alt=""><span class="t-item">Relic of Bloodstone</span></span> is activated when you blast 4 combo field (2 from <span class="tt" data-tt="big-ol-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Big Ol' Bomb</span></span>, 1 from <span class="tt" data-tt="galvanic-bomb"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Galvanic Bomb</span></span> and 1 from <span class="tt" data-tt="throw-mine"><img class="inline-icon auto-icon" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><span class="t-skill">Throw Mine</span></span>)
+- {{object-in-motion}} is active while you have {{plain:swiftness}}, {{plain:stability}}, and {{plain:superspeed}}. For each boon you have you will get a 5% multiplicative damage modifier.
+- {{explosive-temper}} gives a stacking {{text:attr|Ferocity}} bonus up to 10 stacks when explosions hit your foe.
+- {{relic-bloodstone}} is activated when you blast 4 combo field (2 from {{big-ol-bomb|Big Ol' Bomb}}, 1 from {{galvanic-bomb}} and 1 from {{throw-mine}})
 
-There is one main skill combination you want to prioritize above all others and do almost off cooldown where possible, this is <span class="tt" data-tt="electro-whirl"><img class="inline-icon" src="../../icons/gameplay/electro-whirl.png" alt=""><span class="t-skill">Electro-whirl</span></span> (Hammer&nbsp;2) into <span class="tt" data-tt="shrapnel-grenade"><img class="inline-icon" src="../../icons/gameplay/shrapnel-grenade.png" alt=""><span class="t-skill">Shrapnel Grenade</span></span> (<span class="tt" data-tt="grenade-kit"><img class="inline-icon" src="../../icons/gameplay/grenade-kit.png" alt=""><span class="t-skill">Grenade Kit</span></span>&nbsp;2) combo. Additionally, make sure to try to maintain the uptime of the Traits and Relic listed above to increase your damage as much as possible.
+There is one main skill combination you want to prioritize above all others and do almost off cooldown where possible, this is {{electro-whirl}} (Hammer&nbsp;2) into {{shrapnel-grenade}} ({{grenade-kit}}&nbsp;2) combo. Additionally, make sure to try to maintain the uptime of the Traits and Relic listed above to increase your damage as much as possible.
+
 
 ## Rotation { .section-divider }
 
-<div class="rotation-warning">
-<svg class="rotation-warning-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22L12 2zm0 6.2c.6 0 1 .4 1 1v5.1a1 1 0 0 1-2 0V9.2c0-.6.4-1 1-1zm0 10.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" fill="currentColor"/></svg>
-<p>Golem rotations from Raids are generally suboptimal in Fractals due to being optimized for sustained DPS. In Fractals players need to adapt their rotation to the amount of time a group needs to finish a phase or specific burst windows like <span class="tt" data-tt="exposed"><img class="inline-icon" src="../../icons/gameplay/exposed.png" alt=""><span class="t-effect">Exposed</span></span>.</p>
-</div>
-
-<div class="rotation-layout">
-<div class="rotation-opener">
-<div class="rotation-relic-select">
-<input class="rotation-relic-input" type="radio" id="rotation-relic-bloodstone" name="rotation-relic" checked>
-<div class="rotation-relic-tabs rotation-relic-tabs-single" role="group" aria-label="Burst relic loadout">
-<label for="rotation-relic-bloodstone">Relic of Bloodstone</label>
-</div>
-<div class="rotation-relic-bars">
-<div class="rotation-relic-bar rotation-relic-bloodstone-skills"></div>
-</div>
-</div>
-<div class="rotation-warning rotation-note rotation-burst-note">
-<svg class="rotation-warning-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22L12 2zm0 6.2c.6 0 1 .4 1 1v5.1a1 1 0 0 1-2 0V9.2c0-.6.4-1 1-1zm0 10.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" fill="currentColor"/></svg>
-<p><strong>Note:</strong> Always try to pre-trap <span class="tt" data-tt="throw-mine"><img class="inline-icon" src="../../icons/overview/throw-mine.png" alt=""><span class="t-skill">Throw Mine</span></span> if possible</p>
-</div>
-<div class="rotation-relic-rotations rotation-bloodstone-rotation">
-<h3>Burst</h3>
-<ol>
-<li><span class="tt" data-tt="throw-mine"><img class="inline-icon" src="../../icons/overview/throw-mine.png" alt=""><span class="t-skill">Throw Mine</span></span> → <span class="tt" data-tt="mine-field"><img class="inline-icon" src="../../icons/gameplay/mine-field.png" alt=""><span class="t-skill">Mine Field</span></span> → <span class="tt" data-tt="bomb-kit"><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt=""><span class="t-skill">Bomb Kit</span></span><div class="rotation-tip"><em>Tip: place <span class="tt" data-tt="throw-mine"><img class="inline-icon" src="../../icons/overview/throw-mine.png" alt=""><span class="t-skill">Throw Mine</span></span> away from the Boss while moving to it and <strong>DO NOT</strong> <span class="tt" data-tt="detonate"><img class="inline-icon" src="../../icons/overview/detonate.png" alt=""><span class="t-skill">Detonate</span></span> yet</em></div></li>
-<li><span class="tt rotation-icon-only" data-tt="big-ol-bomb" aria-label="Big Ol' Bomb"><img class="inline-icon" src="../../icons/gameplay/big-ol-bomb.png" alt=""></span> 5 <span class="tt rotation-icon-only" data-tt="magnetic-bomb" aria-label="Magnetic Bomb"><img class="inline-icon" src="../../icons/gameplay/magnetic-bomb.png" alt=""></span> 4 <span class="tt rotation-icon-only" data-tt="fire-bomb" aria-label="Fire Bomb"><img class="inline-icon" src="../../icons/gameplay/fire-bomb.png" alt=""></span> 2 <span class="tt rotation-icon-only" data-tt="galvanic-bomb" aria-label="Galvanic Bomb"><img class="inline-icon" src="../../icons/gameplay/galvanic-bomb.png" alt=""></span> 3 → <span class="tt" data-tt="detonate"><img class="inline-icon" src="../../icons/overview/detonate.png" alt=""><span class="t-skill">Detonate</span></span> + <span class="tt" data-tt="detonate-mine-field"><img class="inline-icon" src="../../icons/overview/detonate.png" alt=""><span class="t-skill">Detonate Mine Field</span></span> → <span class="tt" data-tt="weapon-swap"><img class="inline-icon" src="../../icons/gameplay/weapon-swap.png" alt=""><span class="t-skill">Weapon Swap</span></span></li>
-<li><span class="tt rotation-icon-only" data-tt="thunderclap" aria-label="Thunderclap"><img class="inline-icon" src="../../icons/gameplay/thunderclap.png" alt=""></span> 5 <span class="tt rotation-icon-only" data-tt="electro-whirl" aria-label="Electro-whirl"><img class="inline-icon" src="../../icons/gameplay/electro-whirl.png" alt=""></span> 2 → <span class="tt" data-tt="grenade-barrage"><img class="inline-icon" src="../../icons/gameplay/grenade-barrage.png" alt=""><span class="t-skill">Grenade Barrage</span></span> + <span class="tt" data-tt="grenade-kit"><img class="inline-icon" src="../../icons/gameplay/grenade-kit.png" alt=""><span class="t-skill">Grenade Kit</span></span></li>
-<li><span class="tt rotation-icon-only" data-tt="shrapnel-grenade" aria-label="Shrapnel Grenade"><img class="inline-icon" src="../../icons/gameplay/shrapnel-grenade.png" alt=""></span> 2 <span class="tt rotation-icon-only" data-tt="freeze-grenade" aria-label="Freeze Grenade"><img class="inline-icon" src="../../icons/gameplay/freeze-grenade.png" alt=""></span> 4 <span class="tt rotation-icon-only" data-tt="poison-grenade" aria-label="Poison Grenade"><img class="inline-icon" src="../../icons/gameplay/poison-grenade.png" alt=""></span> 5 → <span class="tt" data-tt="weapon-swap"><img class="inline-icon" src="../../icons/gameplay/weapon-swap.png" alt=""><span class="t-skill">Weapon Swap</span></span> → <span class="tt rotation-icon-only" data-tt="positive-strike" aria-label="Positive Strike"><img class="inline-icon" src="../../icons/gameplay/positive-strike.png" alt=""></span> 1 <span class="tt rotation-icon-only" data-tt="negative-bash" aria-label="Negative Bash"><img class="inline-icon" src="../../icons/gameplay/negative-bash.png" alt=""></span> 1 <span class="tt rotation-icon-only" data-tt="equalizing-blow" aria-label="Equalizing Blow"><img class="inline-icon" src="../../icons/gameplay/equalizing-blow.png" alt=""></span> 1 → <span class="tt" data-tt="bomb-kit"><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt=""><span class="t-skill">Bomb Kit</span></span></li>
-<li><span class="tt rotation-icon-only" data-tt="static-shock" aria-label="Static Shock"><img class="inline-icon" src="../../icons/gameplay/static-shock.png" alt=""></span> F1 → <span class="tt rotation-icon-only" data-tt="electro-whirl" aria-label="Electro-whirl"><img class="inline-icon" src="../../icons/gameplay/electro-whirl.png" alt=""></span> 2 → <span class="tt" data-tt="grenade-kit"><img class="inline-icon" src="../../icons/gameplay/grenade-kit.png" alt=""><span class="t-skill">Grenade Kit</span></span> → <span class="tt rotation-icon-only" data-tt="shrapnel-grenade" aria-label="Shrapnel Grenade"><img class="inline-icon" src="../../icons/gameplay/shrapnel-grenade.png" alt=""></span> 2</li>
-</ol>
-<h3>Dark AI Early Reflect</h3>
-<ol>
-<li><span class="tt rotation-icon-only" data-tt="function-gyro" aria-label="Function Gyro"><img class="inline-icon" src="../../icons/gameplay/function-gyro.png" alt=""></span> F5 + <span class="tt" data-tt="detonate"><img class="inline-icon" src="../../icons/overview/detonate.png" alt=""><span class="t-skill">Detonate</span></span> → <span class="tt" data-tt="throw-mine"><img class="inline-icon" src="../../icons/overview/throw-mine.png" alt=""><span class="t-skill">Throw Mine</span></span></li>
-<li><span class="tt rotation-icon-only" data-tt="electro-whirl" aria-label="Electro-whirl"><img class="inline-icon" src="../../icons/gameplay/electro-whirl.png" alt=""></span> 2 (Reflect) - <strong><em>MOST IMPORTANT PART</em></strong></li>
-<li><span class="tt" data-tt="grenade-kit"><img class="inline-icon" src="../../icons/gameplay/grenade-kit.png" alt=""><span class="t-skill">Grenade Kit</span></span> → <span class="tt rotation-icon-only" data-tt="shrapnel-grenade" aria-label="Shrapnel Grenade"><img class="inline-icon" src="../../icons/gameplay/shrapnel-grenade.png" alt=""></span> 2 <span class="tt rotation-icon-only" data-tt="freeze-grenade" aria-label="Freeze Grenade"><img class="inline-icon" src="../../icons/gameplay/freeze-grenade.png" alt=""></span> 4 <span class="tt rotation-icon-only" data-tt="poison-grenade" aria-label="Poison Grenade"><img class="inline-icon" src="../../icons/gameplay/poison-grenade.png" alt=""></span> 5 → <span class="tt" data-tt="mine-field"><img class="inline-icon" src="../../icons/gameplay/mine-field.png" alt=""><span class="t-skill">Mine Field</span></span> + <span class="tt" data-tt="bomb-kit"><img class="inline-icon" src="../../icons/overview/bomb-kit.png" alt=""><span class="t-skill">Bomb Kit</span></span></li>
-<li><span class="tt rotation-icon-only" data-tt="big-ol-bomb" aria-label="Big Ol' Bomb"><img class="inline-icon" src="../../icons/gameplay/big-ol-bomb.png" alt=""></span> 5 <span class="tt rotation-icon-only" data-tt="magnetic-bomb" aria-label="Magnetic Bomb"><img class="inline-icon" src="../../icons/gameplay/magnetic-bomb.png" alt=""></span> 4 <span class="tt rotation-icon-only" data-tt="fire-bomb" aria-label="Fire Bomb"><img class="inline-icon" src="../../icons/gameplay/fire-bomb.png" alt=""></span> 2 <span class="tt rotation-icon-only" data-tt="galvanic-bomb" aria-label="Galvanic Bomb"><img class="inline-icon" src="../../icons/gameplay/galvanic-bomb.png" alt=""></span> 3 → <span class="tt" data-tt="grenade-barrage"><img class="inline-icon" src="../../icons/gameplay/grenade-barrage.png" alt=""><span class="t-skill">Grenade Barrage</span></span> + <span class="tt" data-tt="detonate-mine-field"><img class="inline-icon" src="../../icons/overview/detonate.png" alt=""><span class="t-skill">Detonate Mine Field</span></span> → <span class="tt" data-tt="weapon-swap"><img class="inline-icon" src="../../icons/gameplay/weapon-swap.png" alt=""><span class="t-skill">Weapon Swap</span></span></li>
-<li><span class="tt" data-tt="medic-gyro"><img class="inline-icon" src="../../icons/gameplay/medic-gyro.png" alt=""><span class="t-skill">Medic Gyro</span></span> → <span class="tt" data-tt="supply-crate"><img class="inline-icon" src="../../icons/overview/supply-crate.png" alt=""><span class="t-skill">Supply Crate</span></span> / <span class="tt" data-tt="artillery-barrage"><img class="inline-icon" src="../../icons/gameplay/artillery-barrage.png" alt=""><span class="t-skill">Artillery Barrage</span></span> → <span class="tt rotation-icon-only" data-tt="thunderclap" aria-label="Thunderclap"><img class="inline-icon" src="../../icons/gameplay/thunderclap.png" alt=""></span> 5 <span class="tt rotation-icon-only" data-tt="electro-whirl" aria-label="Electro-whirl"><img class="inline-icon" src="../../icons/gameplay/electro-whirl.png" alt=""></span> 2 → <span class="tt" data-tt="grenade-kit"><img class="inline-icon" src="../../icons/gameplay/grenade-kit.png" alt=""><span class="t-skill">Grenade Kit</span></span></li>
-<li><span class="tt rotation-icon-only" data-tt="shrapnel-grenade" aria-label="Shrapnel Grenade"><img class="inline-icon" src="../../icons/gameplay/shrapnel-grenade.png" alt=""></span> 2 <span class="tt rotation-icon-only" data-tt="freeze-grenade" aria-label="Freeze Grenade"><img class="inline-icon" src="../../icons/gameplay/freeze-grenade.png" alt=""></span> 4 <span class="tt rotation-icon-only" data-tt="poison-grenade" aria-label="Poison Grenade"><img class="inline-icon" src="../../icons/gameplay/poison-grenade.png" alt=""></span> 5 → <span class="tt" data-tt="weapon-swap"><img class="inline-icon" src="../../icons/gameplay/weapon-swap.png" alt=""><span class="t-skill">Weapon Swap</span></span></li>
-<li><span class="tt rotation-icon-only" data-tt="electro-whirl" aria-label="Electro-whirl"><img class="inline-icon" src="../../icons/gameplay/electro-whirl.png" alt=""></span> 2 (Reflect) - <strong><em>MOST IMPORTANT PART</em></strong></li>
-</ol>
-</div>
-</div>
-<div class="rotation-panel">
-<div class="rotation-panel-title">Pre-casting</div>
-<div class="rotation-panel-body">
-<div class="rotation-warning rotation-note">
-<svg class="rotation-warning-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 1 22h22L12 2zm0 6.2c.6 0 1 .4 1 1v5.1a1 1 0 0 1-2 0V9.2c0-.6.4-1 1-1zm0 10.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z" fill="currentColor"/></svg>
-<p><strong>Note:</strong> <span class="tt" data-tt="warband-support"><img class="inline-icon" src="../../icons/gameplay/warband-support.png" alt=""><span class="t-skill">Warband Support</span></span> is an Elite skill from Charr</p>
-</div>
-<ol>
-<li>Start with <span class="tt" data-tt="relic-claw"><img class="inline-icon" src="../../icons/gear/relic-claw.png" alt=""><span class="t-item">Relic of the Claw</span></span> Template  <span class="tt" data-tt="warband-support"><img class="inline-icon" src="../../icons/gameplay/warband-support.png" alt=""><span class="t-skill">Warband Support</span></span></li>
-<li><span class="tt" data-tt="warband-support"><img class="inline-icon" src="../../icons/gameplay/warband-support.png" alt=""><span class="t-skill">Warband Support</span></span>+<span class="tt" data-tt="fire-elemental-powder"><img class="inline-icon" src="../../icons/gameplay/fire-elemental-powder.png" alt=""><span class="t-item">Fire Elemental Powder</span></span>+<span class="tt" data-tt="ogre-pet-whistle"><img class="inline-icon" src="../../icons/gameplay/ogre-pet-whistle.png" alt=""><span class="t-item">Ogre Pet Whistle</span></span>+<span class="tt" data-tt="raven-spirit-shadow"><img class="inline-icon" src="../../icons/gameplay/raven-spirit-shadow.png" alt=""><span class="t-item">Raven Spirit Shadow</span></span> → <span class="tt mistlock-icon" data-tt="mistlock-singularity"><img class="inline-icon" src="../../icons/gameplay/mistlock-singularity.png" alt=""><span class="t-item">Mistlock Singularity</span></span> → <strong>Swap</strong> to <span class="tt" data-tt="supply-crate"><img class="inline-icon" src="../../icons/overview/supply-crate.png" alt=""><span class="t-skill">Supply Crate</span></span></li>
-<li><span class="tt" data-tt="scepter-of-thorn"><img class="inline-icon" src="../../icons/gameplay/scepter-of-thorn.png" alt=""><span class="t-item">Scepter of Thorn</span></span> → <span class="tt" data-tt="mad-king-cackle"><img class="inline-icon" src="../../icons/gameplay/mad-king-cackle.png" alt=""><span class="t-skill">Mad King Cackle</span></span> 2 → <span class="tt" data-tt="leave-transform"><img class="inline-icon" src="../../icons/gameplay/leave-transformation.png" alt=""><span class="t-skill">Leave Transformation</span></span><div class="rotation-tip"><em>Tip: Be careful not to double tapping <span class="tt" data-tt="leave-transform"><img class="inline-icon" src="../../icons/gameplay/leave-transformation.png" alt=""><span class="t-skill">Leave Transformation</span></span> as it will swap you back to the other Hammer</em></div></li>
-<li><strong>Swap</strong> to <span class="tt" data-tt="relic-bloodstone"><img class="inline-icon" src="../../icons/gear/relic-bloodstone.png" alt=""><span class="t-item">Relic of Bloodstone</span></span> Template</li>
-</ol>
-</div>
-</div>
-</div>
+[[rotation]]

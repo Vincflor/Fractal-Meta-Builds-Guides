@@ -15,17 +15,34 @@ try:
 except ImportError:  # pragma: no cover
     yaml = None
 
+try:
+    from . import shorthands, snippets
+except Exception:  # pragma: no cover - hooks are loaded as top-level modules
+    import shorthands
+    import snippets
+
 MARKER = re.compile(r'<!--\s*gear:\s*([A-Za-z0-9_-]+)\s*-->')
 NOTE_MARKER = re.compile(
     r'<!--\s*gear-note:\s*([A-Za-z0-9_-]+)\s+([A-Za-z0-9_-]+)\s*-->')
-SPANISH_MENU_ITEM = re.compile(
-    r'\s*<li class="md-nav__item">\s*'
-    r'<a href="[^"]*power-soulbeast-es/" class="md-nav__link">.*?</a>\s*</li>',
-    re.DOTALL)
-MAIN_MENU_ITEM = re.compile(
-    r'\s*<li class="md-nav__item">\s*'
-    r'<a href="[^"]*power-soulbeast/" class="md-nav__link">.*?</a>\s*</li>',
-    re.DOTALL)
+
+
+BASE_PREFIX = '/Fractal-Meta-Builds-Guides/'
+
+
+def _asset(src, prefix):
+    """Normalize a CMS-uploaded or docs-root media path for the built page."""
+    if not src:
+        return ''
+    src = str(src).strip()
+    if src.startswith(('http://', 'https://', '//', 'data:')):
+        return src
+    if src.startswith(BASE_PREFIX):
+        src = src[len(BASE_PREFIX):]
+    if src.startswith('/'):
+        src = src[1:]
+    if src.startswith('../'):
+        return src
+    return prefix + src
 
 
 def _esc(value):
@@ -34,7 +51,7 @@ def _esc(value):
 
 def _img(src, prefix, cls=None):
     attr = ' class="%s"' % cls if cls else ''
-    return '<img%s src="%s%s" alt="">' % (attr, prefix, src.lstrip('/'))
+    return '<img%s src="%s" alt="">' % (attr, _asset(src, prefix))
 
 
 def _name_html(item, note=''):
@@ -65,14 +82,14 @@ def _item_content(item, prefix, sub_notes=None, name_note='', tab_stat=None):
     out = []
     if item.get('icon'):
         if _is_slot_icon(item):
-            out.append('<img class="gear-icon" src="%s%s" alt="">' %
-                       (prefix, item['icon'].lstrip('/')))
+            out.append('<img class="gear-icon" src="%s" alt="">' %
+                       _asset(item['icon'], prefix))
         elif item_id:
             out.append(_armory_slot(item_id, 'gear-icon-slot', 'gear',
                                     stat, upgrades, infusions))
         else:
-            out.append('<img class="gear-icon" src="%s%s" alt="">' %
-                       (prefix, item['icon'].lstrip('/')))
+            out.append('<img class="gear-icon" src="%s" alt="">' %
+                       _asset(item['icon'], prefix))
     out.append('<div class="gear-text"><div class="gear-name">')
     out.append('%s</div>' % _name_html(item, name_note))
     for sub in item.get('subs') or []:
@@ -85,10 +102,10 @@ def _item_content(item, prefix, sub_notes=None, name_note='', tab_stat=None):
                 out.append(
                     '<span class="tt gear-sub-name" data-tt="%s" '
                     'data-tt-id="items:%d" data-armory-size="32">'
-                    '<img class="gear-sub-icon" src="%s%s" alt="">'
+                    '<img class="gear-sub-icon" src="%s" alt="">'
                     '<span class="gear-sub-label">%s</span></span>' %
-                    (html.escape(stt, quote=True), sid, prefix,
-                     sub['icon'].lstrip('/'), name)
+                    (html.escape(stt, quote=True), sid,
+                     _asset(sub['icon'], prefix), name)
                 )
             else:
                 out.append(_img(sub['icon'], prefix))
@@ -128,8 +145,8 @@ def _buff_html(buff, prefix):
     if bid:
         return ('<span class="gear-buff-slot">%s</span>' %
                 _armory_embed(bid, _ARMORY_SIZES['buff']))
-    return ('<img class="gear-buff" src="%s%s" alt="%s" data-tt="%s">' %
-            (prefix, buff['icon'].lstrip('/'), name, tt))
+    return ('<img class="gear-buff" src="%s" alt="%s" data-tt="%s">' %
+            (_asset(buff['icon'], prefix), name, tt))
 
 
 def _col_items(col):
@@ -312,7 +329,7 @@ def _trinket_tile_html(item, prefix, tab_stat=None):
             if iid:
                 ic = _armory_embed(iid, _ARMORY_SIZES['sub'])
             else:
-                ic = '<img src="%s%s" alt="">' % (prefix, first['icon'].lstrip('/'))
+                ic = '<img src="%s" alt="">' % _asset(first['icon'], prefix)
         inf_title = (first.get('text') or 'Mighty +9 Agony Infusion').strip()
         inf_label = re.sub(r'\s*Agony Infusion$', '', inf_title) or 'Mighty +9'
         inf = ('<div class="gear-trinket-inf" aria-label="%s">'
@@ -322,14 +339,14 @@ def _trinket_tile_html(item, prefix, tab_stat=None):
     icon = ''
     if item.get('icon'):
         if _is_slot_icon(item):
-            icon = ('<img class="gear-trinket-icon" src="%s%s" alt="">' %
-                    (prefix, item['icon'].lstrip('/')))
+            icon = ('<img class="gear-trinket-icon" src="%s" alt="">' %
+                    _asset(item['icon'], prefix))
         elif item_id:
             icon = _armory_slot(item_id, 'gear-trinket-icon-slot', 'trinket',
                                 stat, upgrades, infusions)
         else:
-            icon = ('<img class="gear-trinket-icon" src="%s%s" alt="">' %
-                    (prefix, item['icon'].lstrip('/')))
+            icon = ('<img class="gear-trinket-icon" src="%s" alt="">' %
+                    _asset(item['icon'], prefix))
     name_html = '<div class="gear-trinket-name">%s</div>' % _esc(name)
     inner = name_html + icon + inf
     slot_cls = ' is-slot' if _is_slot_icon(item) else ''
@@ -347,8 +364,8 @@ def _cons_cell_html(item, prefix, kind, note_html=''):
             icon = _armory_slot(item_id, 'gear-cons-icon-slot', 'cons',
                                 None, upgrades, infusions)
         else:
-            icon = ('<img class="gear-cons-icon" src="%s%s" alt="">' %
-                    (prefix, item['icon'].lstrip('/')))
+            icon = ('<img class="gear-cons-icon" src="%s" alt="">' %
+                    _asset(item['icon'], prefix))
     label_icon = ''
     if type_icon:
         label_icon = ('<img class="gear-cons-type" src="%sicons/gear/%s.png" alt="">'
@@ -458,9 +475,17 @@ def _weapon_sub_note(notes, sub_tt, group_heading, item):
     return None
 
 
-def _note_body(note):
-    title = _esc(note.get('title') or 'Note')
-    body = (note.get('body') or '').strip().replace('\n', ' ')
+def _note_title(note):
+    return _esc(note.get('title') or 'Note')
+
+
+def _note_body(note, prefix=''):
+    title = _note_title(note)
+    raw = (note.get('body') or '').strip()
+    if isinstance(raw, str) and raw:
+        body = snippets.md_block(raw, prefix)
+    else:
+        body = ''
     return title, body
 
 
@@ -468,18 +493,18 @@ def _note_button(note, note_id):
     """Small NOTE toggle. The panel itself is rendered separately."""
     if not note:
         return ''
-    title, _body = _note_body(note)
+    title = _note_title(note)
     return ('<div class="gear-note-wrap">'
             '<button type="button" class="gear-note-btn" aria-expanded="false" '
             'aria-controls="%s" aria-label="Open %s" data-note-panel="%s">Note</button>'
             '</div>' % (note_id, title, note_id))
 
 
-def _note_panel(note, note_id):
+def _note_panel(note, note_id, prefix=''):
     """Anchored popover panel, rendered outside any tooltip owner."""
     if not note:
         return ''
-    title, body = _note_body(note)
+    title, body = _note_body(note, prefix)
     return ('<div class="gear-note-panel" id="%s" role="dialog" '
             'aria-label="%s" hidden>'
             '<div class="gear-note-panel-head">'
@@ -512,8 +537,9 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1,
 
     out = []
     note_panels = []
-    info = (tab.get('info') or '').strip().replace('\n', ' ')
-    if info:
+    info_raw = (tab.get('info') or '').strip()
+    if info_raw:
+        info = snippets.md_inline(info_raw, prefix)
         out.append('<div class="gear-info"><span class="gear-info-icon" aria-hidden="true">i</span>'
                    '<div class="gear-info-text">%s</div></div>' % info)
 
@@ -546,7 +572,7 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1,
                     anchor = 'sigil' if raw_anchor == 'sigil' else raw_anchor.replace('sigil-', '')
                     note_id = 'gn%d-%s-%d' % (panel_index, anchor, sub_note_count)
                     sub_notes[stt] = _note_button(note, note_id)
-                    note_panels.append(_note_panel(note, note_id))
+                    note_panels.append(_note_panel(note, note_id, prefix))
                 inner.append(_item_html(item, prefix, sub_notes=sub_notes,
                                         tab_stat=tab_stat))
         out.append(_box_html('', ''.join(inner)))
@@ -554,8 +580,8 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1,
     out.append('</div>')
 
     out.append('<div class="gear-col gear-col-mid">'
-               '<img class="gear-art" src="%s%s" alt="%s">'
-               '</div>' % (prefix, art.lstrip('/'), _esc(art_alt)))
+               '<img class="gear-art" src="%s" alt="%s">'
+               '</div>' % (_asset(art, prefix), _esc(art_alt)))
 
     # ---- right: attributes + trinkets + consumables ----
     out.append('<div class="gear-col gear-col-right">')
@@ -595,7 +621,7 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1,
             if note:
                 note_id = 'gn%d-%s' % (panel_index, kind)
                 note_html = _note_button(note, note_id)
-                note_panels.append(_note_panel(note, note_id))
+                note_panels.append(_note_panel(note, note_id, prefix))
             cells.append(_cons_cell_html(item, prefix, kind, note_html))
         out.append('<div class="gear-consumables"><div class="gear-box gear-box-plain gear-cons-strip">%s</div></div>'
                    % ''.join(cells))
@@ -609,6 +635,9 @@ def _panel_html(tab, prefix, notes=None, stats=None, panel_index=1,
 def render_gear(tabs, prefix, note='', buffs=None, notes=None, food_notes='', relic_note='', stats=None,
                 art='assets/soulbeast-art.png', art_alt='Soulbeast'):
     """Render the full gear-tabs block. No newlines: keeps Markdown parsing safe."""
+    tabs = [t for t in (tabs or []) if isinstance(t, dict)]
+    if not tabs:
+        return ''
     out = ['<div class="gear-tabs">']
     for i, tab in enumerate(tabs, 1):
         checked = ' checked' if i == 1 else ''
@@ -642,16 +671,47 @@ def _prefix_for(src_path):
     return '../' * (len(parts) + 1)
 
 
-def _load(config, name):
+FRONT_MATTER = re.compile(r'^---\r?\n(.*?)\r?\n---\r?\n', re.S)
+
+
+def _front_matter(path):
+    try:
+        with open(path, encoding='utf-8') as fh:
+            raw = fh.read()
+    except OSError:
+        return {}
+    m = FRONT_MATTER.match(raw)
+    if not m or yaml is None:
+        return {}
+    try:
+        return yaml.safe_load(m.group(1)) or {}
+    except Exception:
+        return {}
+
+
+def _gear_for(page, name, config):
+    """Prefer gear stored in the base build's front matter, then legacy YAML."""
+    meta = getattr(page, 'meta', None) or {}
+    if isinstance(meta.get('gear'), dict):
+        return meta['gear']
+    base = meta.get('base_slug') or name
+    abs_src = getattr(page.file, 'abs_src_path', None)
+    if abs_src:
+        candidate = os.path.join(os.path.dirname(abs_src), '%s.md' % base)
+        data = _front_matter(candidate)
+        if isinstance(data.get('gear'), dict):
+            return data['gear']
     config_path = config.get('config_file_path') or 'mkdocs.yml'
-    base = os.path.dirname(os.path.abspath(config_path))
-    path = os.path.join(base, 'data', 'builds', name + '.yml')
+    root = os.path.dirname(os.path.abspath(config_path))
+    path = os.path.join(root, 'data', 'builds', name + '.yml')
+    if not os.path.exists(path):
+        return {}
     with open(path, encoding='utf-8') as fh:
-        return yaml.safe_load(fh)
+        return (yaml.safe_load(fh) or {}).get('gear') or {}
 
 
-def _note_card_html(note):
-    title, body = _note_body(note)
+def _note_card_html(note, prefix=''):
+    title, body = _note_body(note, prefix)
     return ('<div class="bld-note bld-weapon-note">'
             '<div class="note-title">%s</div>'
             '<div class="note-body">%s</div></div>' % (title, body))
@@ -697,10 +757,11 @@ def on_page_markdown(markdown, page, config, files):
         return markdown
     spanish = page.file.src_path.endswith('-es.md')
 
+    prefix = _prefix_for(page.file.src_path)
+
     def replace(match):
         name = match.group(1)
-        data = _load(config, name)
-        gear = data.get('gear') or {}
+        gear = _gear_for(page, name, config)
         tabs = gear.get('tabs') or []
         note = gear.get('note') or ''
         buffs = gear.get('buffs') or []
@@ -710,47 +771,19 @@ def on_page_markdown(markdown, page, config, files):
         stats = gear.get('stats') or []
         art = gear.get('art') or 'assets/soulbeast-art.png'
         art_alt = gear.get('art_alt') or 'Soulbeast'
-        prefix = _prefix_for(page.file.src_path)
         markup = render_gear(tabs, prefix, note, buffs, notes, food_notes, relic_note, stats,
                              art, art_alt)
         return _translate_gear_html(markup) if spanish else markup
 
     def replace_note(match):
         name, anchor = match.group(1), match.group(2)
-        gear = _load(config, name).get('gear') or {}
+        gear = _gear_for(page, name, config)
         notes = (gear.get('notes_es') if spanish else gear.get('notes')) or []
         note = _note_lookup(notes, anchor)
         if not note:
             return ''
-        markup = _note_card_html(note)
+        markup = _note_card_html(note, prefix)
         return _translate_gear_html(markup) if spanish else markup
 
     markdown = MARKER.sub(replace, markdown)
     return NOTE_MARKER.sub(replace_note, markdown)
-
-
-def _add_body_class(output, class_name):
-    """Add a class to the page's <body> tag without disturbing existing attrs."""
-    def repl(match):
-        attrs = match.group(1)
-        if re.search(r'\bclass="', attrs):
-            attrs = re.sub(
-                r'\bclass="([^"]*)"',
-                lambda cm: 'class="%s %s"' % (cm.group(1), class_name),
-                attrs, count=1)
-        else:
-            attrs = ' class="%s"' % class_name + attrs
-        return '<body%s>' % attrs
-    return re.sub(r'<body\b([^>]*)>', repl, output, count=1, flags=re.IGNORECASE)
-
-
-def on_post_page(output, *, page, config):
-    """Show only one Power Soulbeast entry in the sidebar, per language."""
-    src = page.file.src_path.replace('\\', '/')
-    if src.endswith('power-soulbeast-es.md'):
-        output = MAIN_MENU_ITEM.sub('', output, count=1)
-    else:
-        output = SPANISH_MENU_ITEM.sub('', output, count=1)
-    if src.endswith('power-scrapper.md'):
-        output = _add_body_class(output, 'scrapper-page')
-    return output
