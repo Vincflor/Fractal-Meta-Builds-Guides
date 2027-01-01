@@ -6,6 +6,6 @@ order: 0
 
 # Guides
 
-Helpful guides for playing and building Fractal characters.
+Helpful guides for playing and building Fractal characters
 
 <!-- guide-list -->
