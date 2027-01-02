@@ -928,7 +928,7 @@ gear:
       match: ''
       body: '- Cámbiala por {{relic-firework}} si el encuentro requiere eliminar enemigos adicionales (por ejemplo, Arkk o MAMA).'
 overview:
-  updated: updated for the 11/10/2026 patch
+  updated: Updated for the 11/10/2026 patch
   used_in:
     - Shattered Observatory CM
     - Nightmare CM
@@ -967,7 +967,7 @@ overview:
       - name: Crowd control
         value: 1
         description: Little to none CC options
-      - name: Complexity
+      - name: Difficulty
         value: 3
         description: A bit fast-faced due to 90% of your dps come from stacking everything in burst but quite easy to learn
   note: <b>Synergy:</b> works great with other {{soulbeast}}. With the {{leader-of-the-pack}} trait used in the Static pre-cast, stances like {{one-wolf-pack}} also buff nearby allies, and Soulbeasts’ stances duration stackable.
