@@ -1,0 +1,559 @@
+backend:
+  name: github
+  repo: Vincflor/Fractal-Meta-Builds-Guides
+  branch: main
+  # Cloudflare Worker OAuth endpoint (no secrets or passwords belong in this file).
+  base_url: https://sveltia-cms-auth.jalaha1357912-b62.workers.dev
+  # Keep the Admin Preview on the published site; draft PR previews are linked from the PR.
+  preview_context: "__live_site_only__"
+
+publish_mode: editorial_workflow
+
+site_url: https://vincflor.github.io/Fractal-Meta-Builds-Guides
+display_url: https://vincflor.github.io/Fractal-Meta-Builds-Guides
+
+media_folder: docs/assets/uploads
+public_folder: /Fractal-Meta-Builds-Guides/assets/uploads
+
+collections:
+  - name: builds
+    label: Builds
+    label_singular: Build
+    folder: docs/builds
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{filename}}.md)"
+    preview_path: "builds/{{filename}}/"
+    fields:
+      - { label: Page Layout, name: layout, widget: hidden, default: build }
+      - { label: Title, name: title, widget: string }
+      - { label: Page Theme Icon, name: icon, widget: string, required: false, hint: "Optional theme icon id, e.g. gw2/soulbeast" }
+      - { label: Header Icon Image, name: header_icon, widget: string, required: false, hint: "Path to a square icon, e.g. icons/soulbeast.svg or an uploaded image path from Media" }
+      - { label: Subtitle, name: subtitle, widget: string, required: false, hint: "Shown under the page title, e.g. Power Damage Build" }
+      - { label: Body CSS Class, name: body_class, widget: string, required: false, hint: "Optional page-specific style class, e.g. scrapper-page" }
+      - { label: Language Selector Label, name: lang_label, widget: string, required: false, default: Language }
+      - label: Language Links
+        name: languages
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.label}} -> {{fields.url}}"
+        fields:
+          - { label: Label, name: label, widget: string, required: false }
+          - { label: URL, name: url, widget: string, required: false, hint: "e.g. ../power-soulbeast-es/" }
+          - { label: Is Current Page, name: current, widget: boolean, required: false, default: false }
+      - { label: Base Page Slug (translations only), name: base_slug, widget: string, required: false, hint: "For translated copies only, e.g. power-soulbeast. Shared gear is read from the base page." }
+      - { label: Menu Icon, name: menu_icon, widget: string, required: false, hint: "e.g. icons/builds/soulbeast.png (defaults to icons/builds/<filename>.png if present)" }
+      - { label: Menu Status, name: menu_status, widget: select, required: false, options: [up-to-date, outdated], default: up-to-date }
+      - label: Menu Subtitles
+        name: menu_subtitles
+        widget: list
+        required: false
+        field: { label: Subtitle, name: item, widget: string }
+      - { label: Menu Category for New Builds, name: menu_category, widget: string, required: false, default: "New builds" }
+
+      - label: Gear & Equipment
+        name: gear
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Artwork Path, name: art, widget: string, required: false, hint: "e.g. assets/soulbeast-art.png or an uploaded image path" }
+          - { label: Artwork Alt Text, name: art_alt, widget: string, required: false }
+          - { label: General Gear Note, name: note, widget: text, required: false }
+          - { label: Food Note, name: food_notes, widget: text, required: false }
+          - { label: Relic Note, name: relic_note, widget: text, required: false }
+          - label: Buffs
+            name: buffs
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string, required: false }
+              - { label: Icon Path, name: icon, widget: string, required: false }
+              - { label: Tooltip Key, name: tt, widget: string, required: false }
+          - label: Stats
+            name: stats
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.label}}: {{fields.value}}"
+            fields:
+              - { label: Label, name: label, widget: string, required: false }
+              - { label: Value, name: value, widget: string, required: false }
+          - label: Gear Tabs
+            name: tabs
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.num}} {{fields.label}}"
+            fields:
+              - { label: Tab Number, name: num, widget: string, required: false, hint: "e.g. #1" }
+              - { label: Tab Label, name: label, widget: string, required: false, hint: "e.g. Main or Pre-cast" }
+              - { label: Default Stat ID, name: stat, widget: number, required: false, value_type: int }
+              - { label: Info Banner, name: info, widget: text, required: false }
+              - label: Columns
+                name: columns
+                widget: list
+                required: false
+                collapsed: true
+                summary: "Column"
+                fields:
+                  - label: Blocks
+                    name: blocks
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.heading}}"
+                    fields:
+                      - { label: Heading, name: heading, widget: string, required: false, hint: "e.g. Weapons or Consumables" }
+                      - label: Items
+                        name: items
+                        widget: list
+                        required: false
+                        collapsed: true
+                        summary: "{{fields.name}} ({{fields.slot}})"
+                        fields:
+                          - { label: Name, name: name, widget: string, required: false }
+                          - { label: Slot, name: slot, widget: string, required: false, hint: "e.g. helm, coat, weapon, ring, relic, food, utility" }
+                          - { label: Tooltip / Armory Key, name: tt, widget: string, required: false }
+                          - { label: Icon Path, name: icon, widget: string, required: false }
+                          - { label: Stat Override ID, name: stat, widget: number, required: false, value_type: int }
+                          - { label: Blank Spacer, name: blank, widget: boolean, required: false, default: false }
+                          - label: Upgrades / Infusions
+                            name: subs
+                            widget: list
+                            required: false
+                            collapsed: true
+                            summary: "{{fields.text}}"
+                            fields:
+                              - { label: Text, name: text, widget: string, required: false }
+                              - { label: Icon Path, name: icon, widget: string, required: false }
+                              - { label: Tooltip Key, name: tt, widget: string, required: false }
+          - label: Gear Notes (English)
+            name: notes
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.anchor}} - {{fields.title}}"
+            fields:
+              - { label: Anchor, name: anchor, widget: string, required: false, hint: "e.g. sigil, relic, utility, food, situational-weapons" }
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Only on Tab, name: when, widget: string, required: false }
+              - { label: Group Heading, name: group, widget: string, required: false }
+              - { label: Item Name, name: item, widget: string, required: false }
+              - { label: Relic Match Name, name: match, widget: string, required: false }
+              - { label: Body, name: body, widget: text, required: false, hint: "Markdown + tooltip shorthand, e.g. {{relic-firework}} or ::note-label::" }
+          - label: Gear Notes (Spanish)
+            name: notes_es
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.anchor}} - {{fields.title}}"
+            fields:
+              - { label: Anchor, name: anchor, widget: string, required: false }
+              - { label: Title, name: title, widget: string, required: false }
+              - { label: Only on Tab, name: when, widget: string, required: false }
+              - { label: Group Heading, name: group, widget: string, required: false }
+              - { label: Item Name, name: item, widget: string, required: false }
+              - { label: Relic Match Name, name: match, widget: string, required: false }
+              - { label: Body, name: body, widget: text, required: false, hint: "Spanish Markdown + tooltip shorthand" }
+
+      - label: Overview (Info Card & Radar)
+        name: overview
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Updated Text, name: updated, widget: string, required: false, hint: "e.g. updated for the 11/10/2026 patch" }
+          - label: Used In
+            name: used_in
+            widget: list
+            required: false
+            field: { label: Scenario, name: item, widget: string }
+          - label: Label Overrides
+            name: labels
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Updated Label, name: updated, widget: string, required: false }
+              - { label: Used In Label, name: used_in, widget: string, required: false }
+              - { label: Boons Label, name: boons, widget: string, required: false }
+              - { label: Conditions Label, name: conditions, widget: string, required: false }
+          - label: Boons
+            name: boons
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.text}}"
+            fields:
+              - { label: Icon Path, name: icon, widget: string, required: false }
+              - { label: Text, name: text, widget: string, required: false }
+          - label: Conditions
+            name: conditions
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.text}}"
+            fields:
+              - { label: Icon Path, name: icon, widget: string, required: false }
+              - { label: Text, name: text, widget: string, required: false }
+          - label: Radar Chart
+            name: radar
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - label: Stats (5 recommended)
+                name: stats
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.name}}: {{fields.value}}"
+                fields:
+                  - { label: Name, name: name, widget: string, required: false }
+                  - { label: Value (0-5), name: value, widget: number, required: false, value_type: int, min: 0, max: 5 }
+                  - { label: Description, name: description, widget: string, required: false }
+          - { label: Bottom Note, name: note, widget: text, required: false }
+
+      - label: Build Section
+        name: build
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Layout, name: layout, widget: select, required: false, options: [split, single], default: split, hint: "split = left build column + right route reference; single = full-width left column" }
+          - label: Build Options
+            name: options
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.label}} {{fields.small}}"
+            fields:
+              - { label: Option ID, name: id, widget: string, required: false, hint: "e.g. bo1 (keep unique)" }
+              - { label: Option Label, name: label, widget: string, required: false }
+              - { label: Small Hint, name: small, widget: string, required: false }
+          - { label: Options Group Aria Label, name: options_aria, widget: string, required: false, default: Build options }
+          - label: Template Button
+            name: template_button
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Show Button, name: show, widget: boolean, required: false, default: true }
+              - { label: Button Label, name: label, widget: string, required: false, default: Build Template }
+              - { label: Copied Label, name: copied_label, widget: string, required: false }
+              - { label: Failed Label, name: failed_label, widget: string, required: false }
+          - { label: Skills Note, name: skills_note, widget: text, required: false, hint: "Markdown + tooltip shorthand" }
+          - { label: Pets Note, name: pets_note, widget: text, required: false, hint: "Markdown + tooltip shorthand" }
+          - { label: In-Game Build Template Code, name: copy_build, widget: string, required: false, hint: "Paste the [&...] in-game build code" }
+          - { label: Loading Label, name: loading_label, widget: string, required: false, default: "Loading build..." }
+          - label: Trait Options
+            name: trait_options
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string, required: false, default: Situational Trait Options }
+              - label: Entries
+                name: entries
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.key}}"
+                fields:
+                  - { label: Glossary Trait Key, name: key, widget: string, required: false, hint: "e.g. predators-cunning" }
+                  - { label: Icon Path Override, name: icon, widget: string, required: false }
+                  - { label: Tooltip Label Override, name: label, widget: string, required: false }
+                  - { label: Text, name: text, widget: text, required: false }
+          - label: Defiance Bar Damage Table
+            name: defiance
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string, required: false, default: Defiance Bar Damage }
+              - label: Column Headers
+                name: columns
+                widget: list
+                required: false
+                field: { label: Header, name: item, widget: string }
+              - label: Rows
+                name: rows
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.skill}}"
+                fields:
+                  - { label: Skill, name: skill, widget: string, required: false, hint: "Markdown + tooltip shorthand" }
+                  - { label: Defiance Damage, name: damage, widget: string, required: false }
+          - { label: Right Column Gear Note Anchor, name: side_note_anchor, widget: string, required: false, hint: "Optional gear note anchor shown under the route box, e.g. relic" }
+          - label: Fractal Route Reference
+            name: route
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string, required: false, default: Fractal Set-up Reference }
+              - { label: Aria Label, name: aria, widget: string, required: false }
+              - { label: Route Icon, name: arrow_icon, widget: string, required: false, hint: "e.g. icons/overview/soulbeast.png" }
+              - { label: Mini Event Label, name: mini_label, widget: string, required: false, default: Mini-event }
+              - label: Sections
+                name: sections
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Key, name: key, widget: string, required: false, hint: "Short key used in CSS, e.g. so or nm" }
+                  - { label: Title, name: title, widget: string, required: false }
+                  - label: Mini Events
+                    name: mini_events
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "left {{fields.left}}% at {{fields.delay}}"
+                    fields:
+                      - { label: Left Position (%), name: left, widget: number, required: false, value_type: float }
+                      - { label: Glow Delay, name: delay, widget: string, required: false, hint: "e.g. 0.97s" }
+                  - label: Bosses
+                    name: bosses
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.name}}"
+                    fields:
+                      - { label: Glow Delay, name: delay, widget: string, required: false, hint: "e.g. 0s or 1.98s" }
+                      - { label: Icon Path, name: icon, widget: string, required: false }
+                      - { label: Boss Name, name: name, widget: string, required: false }
+                      - label: Consumables
+                        name: consumables
+                        widget: list
+                        required: false
+                        field: { label: Glossary Key, name: item, widget: string, hint: "e.g. sigil-force, food-steak, relic-dragonhunter" }
+                      - label: Opener Skill Bars
+                        name: bars
+                        widget: list
+                        required: false
+                        field: { label: Glossary Key, name: item, widget: string, hint: "e.g. we-heal-as-one, sic-em" }
+
+      - label: Gameplay Side Cards
+        name: side_cards
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.title}}"
+        fields:
+          - { label: Title, name: title, widget: string, required: false }
+          - { label: Description, name: description, widget: text, required: false }
+          - label: Items
+            name: items
+            widget: list
+            required: false
+            field: { label: Item, name: item, widget: string, hint: "Markdown + tooltip shorthand" }
+
+      - label: Rotation
+        name: rotation
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { label: Rotation Warning, name: warning, widget: text, required: false }
+          - { label: Relic Loadout Aria Label, name: loadout_aria, widget: string, required: false, default: Burst relic loadout }
+          - { label: Burst Note, name: burst_note, widget: text, required: false }
+          - { label: Show Warning Icon in Burst Note, name: burst_note_icon, widget: boolean, required: false, default: true }
+          - label: Relic Loadouts
+            name: loadouts
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{fields.label}} ({{fields.key}})"
+            fields:
+              - { label: Key, name: key, widget: string, required: false, hint: "Short key used in CSS/JS, e.g. dh or firework (firework gets the Frost Trap/Signet swap)" }
+              - { label: Tab Label, name: label, widget: string, required: false }
+              - { label: Selected By Default, name: current, widget: boolean, required: false, default: false }
+              - label: Rotation Sections
+                name: sections
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Section Title, name: title, widget: string, required: false }
+                  - label: Steps
+                    name: steps
+                    widget: list
+                    required: false
+                    field: { label: Step, name: item, widget: text, hint: "Markdown + tooltip shorthand; supports [[tip: ...]]" }
+                  - label: Loops
+                    name: loops
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { label: Loop Title, name: title, widget: string, required: false }
+                      - label: Steps
+                        name: steps
+                        widget: list
+                        required: false
+                        field: { label: Step, name: item, widget: text }
+                      - { label: Final Burst Step, name: final_step, widget: text, required: false }
+          - label: Pre-casting
+            name: precasting
+            widget: object
+            required: false
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string, required: false, default: Pre-casting }
+              - { label: Preset Tabs Aria Label, name: aria, widget: string, required: false, default: Pre-casting setup }
+              - { label: Shared Warning Note, name: note, widget: text, required: false, hint: "Used when there are no preset tabs (single pre-cast panel)" }
+              - label: Presets (tabbed pre-cast, e.g. Pug / Static)
+                name: presets
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.label}} ({{fields.key}})"
+                fields:
+                  - { label: Key, name: key, widget: string, required: false, hint: "e.g. pug or static" }
+                  - { label: Tab Label, name: label, widget: string, required: false }
+                  - { label: Selected By Default, name: current, widget: boolean, required: false, default: false }
+                  - { label: Warning Note, name: note, widget: text, required: false }
+                  - label: Content Blocks
+                    name: blocks
+                    widget: list
+                    required: false
+                    collapsed: true
+                    summary: "{{fields.type}}"
+                    fields:
+                      - { label: Block Type, name: type, widget: select, required: false, options: [steps, tip, para, video] }
+                      - label: Steps (for type steps)
+                        name: items
+                        widget: list
+                        required: false
+                        field: { label: Step, name: item, widget: text }
+                      - { label: Start Number (for type steps), name: start, widget: number, required: false, value_type: int }
+                      - { label: Text (for type tip or para), name: text, widget: text, required: false }
+                      - { label: Video URL (for type video), name: url, widget: string, required: false }
+                      - { label: Video Title (for type video), name: title, widget: string, required: false }
+                  - { label: Video URL (legacy single video), name: video_url, widget: string, required: false }
+                  - { label: Video Title (legacy single video), name: video_title, widget: string, required: false }
+              - label: Content Blocks (single pre-cast panel)
+                name: blocks
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.type}}"
+                fields:
+                  - { label: Block Type, name: type, widget: select, required: false, options: [steps, tip, para, video] }
+                  - label: Steps (for type steps)
+                    name: items
+                    widget: list
+                    required: false
+                    field: { label: Step, name: item, widget: text }
+                  - { label: Start Number (for type steps), name: start, widget: number, required: false, value_type: int }
+                  - { label: Text (for type tip or para), name: text, widget: text, required: false }
+                  - { label: Video URL (for type video), name: url, widget: string, required: false }
+                  - { label: Video Title (for type video), name: title, widget: string, required: false }
+
+      - label: Page Content (Markdown + section markers)
+        name: body
+        widget: markdown
+        required: false
+        modes: [raw, rich_text]
+        hint: "Section markers like [[build-header]], [[overview]], [[gear]], [[build-layout]], [[side-cards]] and [[rotation]] place the structured fields above. Use Raw mode when the page contains custom HTML or tooltip shorthand. Leave empty to use the default section order."
+
+  - name: guides
+    label: Guides
+    label_singular: Guide
+    folder: docs/guides
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{filename}}.md)"
+    preview_path: "guides/{{filename}}/"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Summary, name: summary, widget: string, required: false, hint: "Short text shown in the sidebar and Guides list" }
+      - { label: Sort Order, name: order, widget: number, required: false, default: 100, value_type: int, hint: "Lower numbers appear first" }
+      - label: Content
+        name: body
+        widget: markdown
+        required: false
+        modes: [rich_text, raw]
+
+  - name: pages
+    label: Site Pages
+    files:
+      - name: home
+        label: Home Page
+        file: docs/index.md
+        fields:
+          - label: Content
+            name: body
+            widget: markdown
+            modes: [rich_text, raw]
+
+  - name: settings
+    label: Menu & Site Settings
+    files:
+      - name: site_settings
+        label: Site Text & Labels
+        file: data/site.yml
+        fields:
+          - { label: Site Title, name: site_title, widget: string, required: false }
+          - { label: Search Placeholder, name: search_placeholder, widget: string, required: false }
+          - { label: Search Aria Label, name: search_aria_label, widget: string, required: false }
+          - { label: Up-to-date Label, name: status_up_to_date_label, widget: string, required: false }
+          - { label: Outdated Label, name: status_outdated_label, widget: string, required: false }
+          - { label: Unavailable Label, name: unavailable_label, widget: string, required: false }
+          - { label: Guides Section Label, name: guides_label, widget: string, required: false, default: Guides }
+
+      - name: build_menu
+        label: Sidebar Build Menu (Reorder Here)
+        file: data/menu.yml
+        fields:
+          - label: Categories
+            name: categories
+            widget: list
+            required: false
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Category Name, name: name, widget: string, required: false }
+              - { label: Open by Default, name: open, widget: boolean, required: false, default: true }
+              - label: Builds
+                name: builds
+                widget: list
+                required: false
+                collapsed: true
+                summary: "{{fields.name}} ({{fields.status}})"
+                fields:
+                  - { label: Build Name, name: name, widget: string, required: false }
+                  - { label: Icon Path, name: icon, widget: string, required: false }
+                  - label: Status
+                    name: status
+                    widget: select
+                    required: false
+                    options:
+                      - up-to-date
+                      - outdated
+                    default: outdated
+                  - label: Subtitles
+                    name: subtitles
+                    widget: list
+                    required: false
+                    field: { label: Subtitle, name: item, widget: string }
+                  - { label: Page URL, name: url, widget: string, required: false, hint: "e.g. builds/power-soulbeast/ (leave empty if unavailable)" }
+                  - label: Linked Markdown Pages
+                    name: pages
+                    widget: list
+                    required: false
+                    field: { label: Source Path, name: item, widget: string }
+                    hint: "e.g. builds/power-soulbeast.md and builds/power-soulbeast-es.md"
