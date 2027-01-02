@@ -157,18 +157,26 @@ def _col_items(col):
 
 
 def _col_groups(col):
-    """Flatten a column into ordered (heading, items) groups."""
+    """Flatten a column into ordered (heading, items) groups.
+
+    Sveltia writes `heading: ''` for empty optional fields, so only a
+    non-empty heading starts a new group. Items on every block are kept.
+    """
     groups = []
     current = None
     for block in (col or {}).get('blocks') or []:
-        if 'heading' in block:
-            current = {'heading': block.get('heading'), 'items': []}
+        heading = block.get('heading')
+        if isinstance(heading, str):
+            heading = heading.strip()
+        if heading:
+            current = {'heading': heading, 'items': []}
             groups.append(current)
-        else:
-            if current is None:
-                current = {'heading': None, 'items': []}
-                groups.append(current)
-            current['items'].extend(block.get('items') or [])
+        elif current is None:
+            current = {'heading': None, 'items': []}
+            groups.append(current)
+        items = block.get('items') or []
+        if items:
+            current['items'].extend(items)
     return groups
 
 
